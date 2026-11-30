@@ -1,5 +1,41 @@
 # Changelog del registro
 
+## 2026-11-30
+
+Controllo di fal.ai/explore/recently-added, pagine 1 e 2 (48 modelli, 47 nuovi).
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**image**
+- `ideogram-v4-6` (ideogram/v4.6): $0,06 a immagine (medium, fino a 2K); da $0,008 (very_low) a $0,20 (high oltre 2K). Sfondo trasparente.
+- `ideogram-v4-6-edit` (ideogram/v4.6/edit): $0,06 (medium, fino a 2K), high $0,22; campo immagine `image_url`, maschera opzionale.
+- `recraft-v4-1-flash` (recraft/v4.1/flash/v2/text-to-image): $0,007 a immagine.
+- `mai-image-2-7` e `mai-image-2-7-edit` (Microsoft): a token, ~$0,035 / ~$0,043 per 1024×1024 (`usd: null`).
+- `mai-image-2-7-flash` e `mai-image-2-7-flash-edit`: a token, ~$0,010 / ~$0,013 per 1024×1024 (`usd: null`).
+- `kling-v4-image` e `kling-v4-image-edit`: $0,063 (2K), $0,094 (4K), $0,157 (8K); edit +$0,003 per riferimento.
+- `kling-v4-long-image` (layout lunghi web/e-commerce): $0,549 (1K), $0,596 (2K); output `image.url`.
+- `seedream-5-5` e `seedream-5-5-edit`: $0,03 (1K/1,5K), $0,0405 (2K); edit +$0,012 per immagine in input.
+- `seedream-5-pro-us` e `seedream-5-pro-us-edit` (endpoint USA): $0,0675 fino a 1536², $0,135 fino a 2048²; edit provvisorio +$0,0045 per immagine aggiuntiva.
+- `iris-z` ($0,10 fino a 1 MP) e `iris-z-small` ($0,03 fino a 1 MP); parametri non verificati.
+
+**video_image_to_video**
+- `seedance-2-5-flash` (bytedance/seedance-2.5/flash/image-to-video): ~$0,1442/s (480p), ~$0,3094/s (720p), audio incluso; max 720p, 4-30 s.
+
+### Prezzi ricontrollati
+- Nessuno: nessun modello ha `pricing.verified` più vecchio di 30 giorni.
+
+### Scartati per categoria
+- 3D: hunyuan-3d/v3.6 (image-to-3d, text-to-3d), hyper3d/lowpoly (mesh-to-3d, text-to-3d, image-to-3d), hyper3d/rigging, hyper3d/rigging/animations, speridlabs/idol/max, speridlabs/idol/max/turbo.
+- Training/LoRA: krea/v3/edit/lora, krea/v3/text-to-image/lora, krea/v3/trainer, krea/v3/trainer/edit.
+- Audio: bytedance/seed-tts/v3.
+- Text-to-video: heygen/avatar-6/identity-to-video, heygen/avatar-6/turbo/identity-to-video, bytedance/seedance-2.5/flash/text-to-video.
+- Video-to-video: heygen/avatar-6/ref-video-to-video, heygen/avatar-6/turbo/ref-video-to-video, bytedance/seedance-2.5/flash/reference-to-video (riferimenti multipli, non frame iniziale).
+- Avatar parlanti (richiedono traccia audio, non adatti all'image-to-video generico): heygen/avatar-6/image-to-video ($0,10/s 1080p), heygen/avatar-6/turbo/image-to-video ($0,05/s 1080p).
+- Altro: recraft/vectorize/pro (vettorializzazione), bria/rmbg-3 (rimozione sfondo), speridlabs/iris-z e iris-z/small (stima di profondità), iris-z depth-to-image e text-to-rgbd (normale e small).
+
+### Proposte
+- Nessuna nuova proposta. Restano aperte quelle del 2026-11-13.
+
 ## 2026-11-13
 
 Primo controllo di fal.ai/explore/recently-added (pagine 1 e 2, 48 modelli).

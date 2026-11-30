@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-13",
+  "last_updated": "2026-11-30",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -186,6 +186,284 @@
           "usd": null,
           "note": "Fatturazione a token: $23/10M token testo in input, $30/10M token immagine in input, $76/10M token immagine in output. Nessun prezzo fisso per immagine.",
           "verified": "2026-11-13"
+        }
+      },
+      "ideogram-v4-6": {
+        "fal_id": "ideogram/v4.6",
+        "best_for": "Ideogram 4.6: text-to-image con qualità regolabile e sfondo trasparente opzionale (background: transparent); tradizionalmente forte su testo e grafica. Usa image_size, non aspect_ratio.",
+        "default_args": {
+          "image_size": "landscape_16_9",
+          "quality": "medium",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.06,
+          "by_resolution": {
+            "2K": 0.06,
+            "4K": 0.12
+          },
+          "note": "Prezzo per immagine per qualità: fino a 2K very_low $0,008, low $0,03, medium $0,06, high $0,10; oltre 2K low $0,06, medium $0,12, high $0,20 (very_low max 2K).",
+          "verified": "2026-11-30"
+        }
+      },
+      "ideogram-v4-6-edit": {
+        "fal_id": "ideogram/v4.6/edit",
+        "best_for": "Editing Ideogram 4.6: modifiche testuali con maschera opzionale (mask_url), fino a 4 riferimenti e precisione regolabile (edit_precision regular/high). Da usare con --input-image (campo image_url, singolare).",
+        "default_args": {
+          "image_size": "auto",
+          "quality": "medium",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.06,
+          "by_resolution": {
+            "2K": 0.06
+          },
+          "note": "Fino a 2K: very_low $0,008, low $0,03, medium $0,06, high $0,22. Prezzi oltre 2K non letti dalla pagina.",
+          "verified": "2026-11-30"
+        }
+      },
+      "recraft-v4-1-flash": {
+        "fal_id": "recraft/v4.1/flash/v2/text-to-image",
+        "best_for": "Recraft V4.1 Flash: text-to-image economicissimo per foto, illustrazioni e composizioni miste, con palette colori (colors) e colore di sfondo. Buono per bozze in volume. Usa image_size.",
+        "default_args": {
+          "image_size": "landscape_16_9"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.007,
+          "verified": "2026-11-30"
+        }
+      },
+      "mai-image-2-7": {
+        "fal_id": "microsoft/mai-image-2.7/text-to-image",
+        "best_for": "MAI-Image-2.7 di Microsoft: text-to-image a 1K/2K con sfondo trasparente opzionale. Usa image_size (preset) e resolution.",
+        "default_args": {
+          "image_size": "landscape_16_9",
+          "resolution": "2K"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: $5/1M token testo in input, $34/1M token immagine in output. Un output 1024×1024 costa ~$0,0348 più i token del prompt.",
+          "verified": "2026-11-30"
+        }
+      },
+      "mai-image-2-7-edit": {
+        "fal_id": "microsoft/mai-image-2.7/edit",
+        "best_for": "Editing MAI-Image-2.7: modifiche da istruzioni testuali con fino a 5 immagini di input. Da usare con --input-image (campo image_urls).",
+        "default_args": {
+          "resolution": "1K"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: con 1.024 token immagine in input e 1.024 in output ~$0,043, più i token testo.",
+          "verified": "2026-11-30"
+        }
+      },
+      "mai-image-2-7-flash": {
+        "fal_id": "microsoft/mai-image-2.7/flash/text-to-image",
+        "best_for": "MAI-Image-2.7 Flash: variante economica di Microsoft, stessi parametri (image_size, resolution 1K/2K). Per bozze rapide.",
+        "default_args": {
+          "image_size": "landscape_16_9",
+          "resolution": "1K"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: $1,75/1M token testo in input, $10/1M token immagine in output. Un output 1024×1024 ~$0,0102 più i token del prompt.",
+          "verified": "2026-11-30"
+        }
+      },
+      "mai-image-2-7-flash-edit": {
+        "fal_id": "microsoft/mai-image-2.7/flash/edit",
+        "best_for": "Editing MAI-Image-2.7 Flash: versione economica dell'editing, fino a 5 immagini. Da usare con --input-image (campo image_urls).",
+        "default_args": {
+          "resolution": "1K"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: $1,75/1M testo in input, $2,50/1M immagine in input, $10/1M immagine in output. Con 1.024 token immagine in e out ~$0,0128 più testo.",
+          "verified": "2026-11-30"
+        }
+      },
+      "kling-v4-image": {
+        "fal_id": "kling/v4/text-to-image",
+        "best_for": "Kling Image V4: text-to-image ad alta risoluzione (2K, 4K, 8K nativi), anche serie coerenti di immagini (result_type: series). Buono per stampe e output grandi.",
+        "default_args": {
+          "aspect_ratio": "16:9",
+          "resolution": "2K",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.063,
+          "by_resolution": {
+            "2K": 0.063,
+            "4K": 0.094,
+            "8K": 0.157
+          },
+          "verified": "2026-11-30"
+        }
+      },
+      "kling-v4-image-edit": {
+        "fal_id": "kling/v4/image-to-image",
+        "best_for": "Editing Kling Image V4: modifica una foto mantenendo identità, posa e ambientazione (abiti, sfondo, testo), fino a 10 riferimenti, output fino a 8K. Da usare con --input-image (campo image_urls).",
+        "default_args": {
+          "aspect_ratio": "auto",
+          "resolution": "2K",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.063,
+          "by_resolution": {
+            "2K": 0.063,
+            "4K": 0.094,
+            "8K": 0.157
+          },
+          "extras": "+$0,003 per immagine di riferimento o elemento",
+          "verified": "2026-11-30"
+        }
+      },
+      "kling-v4-long-image": {
+        "fal_id": "kling/v4/long-image",
+        "best_for": "Kling V4 Long Image: genera layout lunghi a scorrimento (pagine web, schede e-commerce) da un prompt, con riferimenti di stile/soggetto opzionali. Solo per questo caso d'uso; costoso.",
+        "default_args": {
+          "resolution": "2K"
+        },
+        "output_path": "image.url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.596,
+          "by_resolution": {
+            "1K": 0.549,
+            "2K": 0.596
+          },
+          "note": "Prezzo per immagine lunga tipo webpage; +$0,003 per immagine di riferimento. Prezzi della variante e-commerce non letti. Nomi dei parametri non verificati sullo schema.",
+          "verified": "2026-11-30"
+        }
+      },
+      "seedream-5-5": {
+        "fal_id": "bytedance/seedream/v5.5/text-to-image",
+        "best_for": "Seedream 5.5 di ByteDance: text-to-image fino a ~4,6 MP con sfondo trasparente opzionale, economico. Usa image_size (es. auto_2K).",
+        "default_args": {
+          "image_size": "auto_2K",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.0405,
+          "by_resolution": {
+            "1K": 0.03,
+            "1.5K": 0.03,
+            "2K": 0.0405
+          },
+          "verified": "2026-11-30"
+        }
+      },
+      "seedream-5-5-edit": {
+        "fal_id": "bytedance/seedream/v5.5/edit",
+        "best_for": "Editing Seedream 5.5: modifiche e composizioni con fino a 10 immagini di riferimento. Da usare con --input-image (campo image_urls).",
+        "default_args": {
+          "image_size": "auto_2K",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.0405,
+          "by_resolution": {
+            "1K": 0.03,
+            "1.5K": 0.03,
+            "2K": 0.0405
+          },
+          "extras": "+$0,012 per immagine in input per output",
+          "verified": "2026-11-30"
+        }
+      },
+      "seedream-5-pro-us": {
+        "fal_id": "bytedance/seedream/v5/pro/us/text-to-image",
+        "best_for": "Seedream 5.0 Pro (endpoint di inferenza USA): text-to-image fino a 2K. Usa image_size.",
+        "default_args": {
+          "image_size": "auto_2K",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.135,
+          "by_resolution": {
+            "1.5K": 0.0675,
+            "2K": 0.135
+          },
+          "note": "$0,0675 fino a 1536×1536, $0,135 oltre e fino a 2048×2048.",
+          "verified": "2026-11-30"
+        }
+      },
+      "seedream-5-pro-us-edit": {
+        "fal_id": "bytedance/seedream/v5/pro/us/edit",
+        "best_for": "Editing Seedream 5.0 Pro (endpoint USA). Da usare con --input-image.",
+        "default_args": {
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.0675,
+          "by_resolution": {
+            "1.5K": 0.0675,
+            "2K": 0.135
+          },
+          "extras": "+$0,0045 per immagine aggiuntiva",
+          "note": "Prezzo indicato come provvisorio; +$0,0045 per ogni immagine di input aggiuntiva. Nome del campo immagine (image_urls) non confermato dallo schema.",
+          "verified": "2026-11-30"
+        }
+      },
+      "iris-z": {
+        "fal_id": "speridlabs/iris-z/text-to-image",
+        "best_for": "Iris-Z (basato su FLUX.2, modello congiunto RGB+profondità): text-to-image fino a 1,31 MP. Caro per la risoluzione; utile solo se serve coerenza con la variante RGB-D.",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.1,
+          "by_resolution": {
+            "1MP": 0.1,
+            "1.31MP": 0.2
+          },
+          "note": "Parametri non verificati (nomi non letti dallo schema).",
+          "verified": "2026-11-30"
+        }
+      },
+      "iris-z-small": {
+        "fal_id": "speridlabs/iris-z/small/text-to-image",
+        "best_for": "Iris-Z Small: variante leggera (circa 3 volte più veloce) di Iris-Z, fino a 1,31 MP.",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.03,
+          "by_resolution": {
+            "1MP": 0.03,
+            "1.31MP": 0.06
+          },
+          "note": "Parametri non verificati (nomi non letti dallo schema).",
+          "verified": "2026-11-30"
         }
       }
     }
@@ -378,6 +656,28 @@
           "extras": "+$0,01 per immagine in input",
           "verified": "2026-11-13"
         }
+      },
+      "seedance-2-5-flash": {
+        "fal_id": "bytedance/seedance-2.5/flash/image-to-video",
+        "best_for": "Seedance 2.5 Flash: tier veloce della nuova famiglia Seedance, image-to-video con audio generato, frame finale opzionale (end_image_url) e durata 4-30 s. Massimo 720p.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "720p",
+          "generate_audio": true
+        },
+        "unit_price_per_second_usd": 0.3094,
+        "price_last_verified": "2026-11-30",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.3094,
+          "by_resolution": {
+            "480p": 0.1442,
+            "720p": 0.3094
+          },
+          "note": "Prezzi indicativi ('roughly') di fal; la fatturazione reale è a token ($0,014 per 1.000 token).",
+          "verified": "2026-11-30"
+        }
       }
     }
   },
@@ -520,7 +820,16 @@
     "seen": [
       "blackforestlabs/flux-3/edit-image",
       "blackforestlabs/flux-3/text-to-image",
+      "bria/rmbg-3",
+      "bytedance/seed-tts/v3",
+      "bytedance/seedance-2.5/flash/image-to-video",
+      "bytedance/seedance-2.5/flash/reference-to-video",
+      "bytedance/seedance-2.5/flash/text-to-video",
+      "bytedance/seedream/v5.5/edit",
       "bytedance/seedream/v5.5/layerize",
+      "bytedance/seedream/v5.5/text-to-image",
+      "bytedance/seedream/v5/pro/us/edit",
+      "bytedance/seedream/v5/pro/us/text-to-image",
       "fal-ai/kandinsky6-lite/image-to-video",
       "fal-ai/kandinsky6-lite/text-to-video",
       "fal-ai/kandinsky6-pro/image-to-video",
@@ -532,6 +841,28 @@
       "fal-ai/vidu/q4/reference-to-video",
       "google/nano-banana-2.1",
       "google/nano-banana-2.1/edit",
+      "heygen/avatar-6/identity-to-video",
+      "heygen/avatar-6/image-to-video",
+      "heygen/avatar-6/ref-video-to-video",
+      "heygen/avatar-6/turbo/identity-to-video",
+      "heygen/avatar-6/turbo/image-to-video",
+      "heygen/avatar-6/turbo/ref-video-to-video",
+      "hunyuan-3d/v3.6/image-to-3d",
+      "hunyuan-3d/v3.6/text-to-3d",
+      "hyper3d/lowpoly/image-to-3d",
+      "hyper3d/lowpoly/mesh-to-3d",
+      "hyper3d/lowpoly/text-to-3d",
+      "hyper3d/rigging",
+      "hyper3d/rigging/animations",
+      "ideogram/v4.6",
+      "ideogram/v4.6/edit",
+      "kling/v4/image-to-image",
+      "kling/v4/long-image",
+      "kling/v4/text-to-image",
+      "krea/v3/edit/lora",
+      "krea/v3/text-to-image/lora",
+      "krea/v3/trainer",
+      "krea/v3/trainer/edit",
       "lightricks/ltx-2.5/alpha-gen",
       "lightricks/ltx-2.5/hdr",
       "lightricks/ltx-2.5/reframe",
@@ -545,6 +876,10 @@
       "meshy/t2/image-to-3d",
       "meshy/t2/text-to-3d",
       "meshy/v6-lite/retexture",
+      "microsoft/mai-image-2.7/edit",
+      "microsoft/mai-image-2.7/flash/edit",
+      "microsoft/mai-image-2.7/flash/text-to-image",
+      "microsoft/mai-image-2.7/text-to-image",
       "microsoft/moge-2",
       "microsoft/moge-3",
       "minimax/h3-image/edit",
@@ -562,9 +897,21 @@
       "openimaginglab/flashvsr-plus",
       "pixverse/v6/max/image-to-video",
       "pixverse/v6/max/text-to-video",
+      "recraft/v4.1/flash/v2/text-to-image",
+      "recraft/vectorize/pro",
+      "speridlabs/idol/max",
+      "speridlabs/idol/max/turbo",
+      "speridlabs/iris-z",
+      "speridlabs/iris-z/depth-to-image",
+      "speridlabs/iris-z/small",
+      "speridlabs/iris-z/small/depth-to-image",
+      "speridlabs/iris-z/small/text-to-image",
+      "speridlabs/iris-z/small/text-to-rgbd",
+      "speridlabs/iris-z/text-to-image",
+      "speridlabs/iris-z/text-to-rgbd",
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-11-13"
+    "last_checked": "2026-11-30"
   }
 }
