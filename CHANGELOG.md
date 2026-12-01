@@ -1,5 +1,34 @@
 # Changelog del registro
 
+## 2026-12-01
+
+Controllo di fal.ai/explore/recently-added, pagine 1 e 2 (48 modelli): 24 nuovi in pagina 1, pagina 2 tutta già vista.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**image**
+- `fibo-2` (bria/fibo-2/generate): $0,04 a immagine (~1 MP). Addestrato solo su dati con licenza, 21 formati, prompt strutturato VGL.
+- `fibo-2-edit` (bria/fibo-2/edit): $0,04 a immagine; campo `image_urls` (1-4 immagini), testo in `instruction`, maschera opzionale.
+- `ideogram-vector` (ideogram/vector/text-to-vector): output SVG; $0,13 (low), $0,16 (medium), $0,20 (high) per SVG, high con riferimenti $0,32.
+
+**video_image_to_video**
+- `kling-v4` (kling/v4/image-to-video): $0,157/s (720p), $0,235/s (1080p); 3-30 s, keyframe intermedi e finali, multi-shot. Audio non menzionato.
+- `heygen-video` (heygen/heygen-video/image-to-video): $0,02/s (480p/768p), $0,06/s (1080p/2K), con suono generato; 5-15 s. La pagina mostra ancora una promo -50% scaduta il 31/10/2026, non considerata.
+
+### Prezzi ricontrollati
+- Nessuno: nessun modello ha `pricing.verified` più vecchio di 30 giorni (il più vecchio è del 2026-11-09).
+
+### Scartati per categoria
+- Training/LoRA: blackforestlabs/flux-3/klein edit-image/lora, text-to-image/lora, base/edit-image/lora, base/text-to-image/lora, base/trainer, base/trainer/edit.
+- Realtime/mondi interattivi: vast/eden-live-5b-game, vast/eden-live-14b-game.
+- Video-to-video: vast/eden-live-5b-video, vast/eden-live-14b-video, kling/v4/video-to-video/edit, kling/v4/reference-to-video, minimax/h3-max/reframe-video, heygen/heygen-video/reference-to-video (nuova scena da riferimenti multipli, non frame iniziale).
+- Text-to-video: heygen/heygen-video/text-to-video, kling/v4/text-to-video.
+- Audio: heygen/heygen-voice, heygen/heygen-voice/turbo.
+- Altro: ideogram/vector/image-to-vector (vettorializzazione).
+
+### Proposte
+- Nessuna nuova proposta. Restano aperte quelle del 2026-11-13. `kling-v4` ($0,235/s a 1080p) e `heygen-video` ($0,06/s a 1080p) sono candidati da confrontare con `seedance-2-pro` ($0,682/s) insieme a `vidu-q4`, ma la qualità non è verificata.
+
 ## 2026-11-30
 
 Controllo di fal.ai/explore/recently-added, pagine 1 e 2 (48 modelli, 47 nuovi).

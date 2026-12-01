@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-01",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -465,6 +465,53 @@
           "note": "Parametri non verificati (nomi non letti dallo schema).",
           "verified": "2026-11-30"
         }
+      },
+      "fibo-2": {
+        "fal_id": "bria/fibo-2/generate",
+        "best_for": "Bria FIBO 2.0: text-to-image addestrato solo su dati con licenza, con diritti commerciali chiari; forte sui prompt che richiedono ragionamento e restituisce un prompt strutturato VGL riutilizzabile. Utile per uso commerciale a basso costo; output ~1 MP, un'immagine per richiesta.",
+        "default_args": {
+          "aspect_ratio": "1:1"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.04,
+          "note": "Prezzo fisso a immagine (~1 MP). Niente num_images né scelta di risoluzione. Usare images[0].url: image.url è vuoto negli esempi.",
+          "verified": "2026-12-01"
+        }
+      },
+      "fibo-2-edit": {
+        "fal_id": "bria/fibo-2/edit",
+        "best_for": "Bria FIBO 2.0 Edit: editing a istruzioni da 1 a 4 immagini (cambio sfondo, nuova ambientazione per prodotti), maschera opzionale (mask_url), dati di addestramento con licenza. Da usare con --input-image (campo image_urls, lista; testo nel campo instruction, prompt accettato come alias).",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.04,
+          "note": "Prezzo fisso a immagine (~1 MP). L'output mantiene il formato della prima immagine se aspect_ratio non è impostato.",
+          "verified": "2026-12-01"
+        }
+      },
+      "ideogram-vector": {
+        "fal_id": "ideogram/vector/text-to-vector",
+        "best_for": "Ideogram Vector: genera grafica vettoriale SVG modificabile da testo (loghi, icone, illustrazioni piatte), fino a 8 SVG per richiesta e fino a 5 immagini di riferimento (image_urls). Da usare solo quando serve un file SVG, non per foto.",
+        "default_args": {
+          "quality": "medium",
+          "aspect_ratio": "auto",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.16,
+          "by_quality": {
+            "low": 0.13,
+            "medium": 0.16,
+            "high": 0.2
+          },
+          "note": "Prezzo per SVG generato. Con immagini di riferimento la qualità high costa $0,32 per SVG; low e medium invariati. Output in formato image/svg+xml.",
+          "verified": "2026-12-01"
+        }
       }
     }
   },
@@ -678,6 +725,50 @@
           "note": "Prezzi indicativi ('roughly') di fal; la fatturazione reale è a token ($0,014 per 1.000 token).",
           "verified": "2026-11-30"
         }
+      },
+      "kling-v4": {
+        "fal_id": "kling/v4/image-to-video",
+        "best_for": "Kling 4.0: anima un'immagine di partenza in clip da 3 a 30 s a 720p o 1080p, con frame finale (end_image_url), fino a 8 keyframe intermedi (middle_image_urls) e prompt per inquadratura (multi_prompt). La pagina non menziona l'audio. Campo immagine start_image_url.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p"
+        },
+        "unit_price_per_second_usd": 0.235,
+        "price_last_verified": "2026-12-01",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.235,
+          "by_resolution": {
+            "720p": 0.157,
+            "1080p": 0.235
+          },
+          "note": "La pagina non dice se l'audio cambia il prezzo. Il default di resolution nello schema è 1080p (il playground mostra 720p).",
+          "verified": "2026-12-01"
+        }
+      },
+      "heygen-video": {
+        "fal_id": "heygen/heygen-video/image-to-video",
+        "best_for": "HeyGen Video (basato su MiniMax H3, post-addestrato da HeyGen): image-to-video generico da 5 a 15 s con suono generato dal prompt, fino a 2K. Molto economico; non è un avatar parlante e non richiede audio. Campo immagine image_url.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "768p"
+        },
+        "unit_price_per_second_usd": 0.02,
+        "price_last_verified": "2026-12-01",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.02,
+          "by_resolution": {
+            "480p": 0.02,
+            "768p": 0.02,
+            "1080p": 0.06,
+            "2k": 0.06
+          },
+          "note": "Prezzi di listino. La pagina mostra ancora una promo -50% ($0,01 e $0,03/s) valida fino al 31 ottobre 2026, quindi scaduta: non usata qui.",
+          "verified": "2026-12-01"
+        }
       }
     }
   },
@@ -819,7 +910,15 @@
     "_doc": "Endpoint ids already reviewed from fal.ai/explore/recently-added, so the daily task only looks at new ones.",
     "seen": [
       "blackforestlabs/flux-3/edit-image",
+      "blackforestlabs/flux-3/klein/base/edit-image/lora",
+      "blackforestlabs/flux-3/klein/base/text-to-image/lora",
+      "blackforestlabs/flux-3/klein/base/trainer",
+      "blackforestlabs/flux-3/klein/base/trainer/edit",
+      "blackforestlabs/flux-3/klein/edit-image/lora",
+      "blackforestlabs/flux-3/klein/text-to-image/lora",
       "blackforestlabs/flux-3/text-to-image",
+      "bria/fibo-2/edit",
+      "bria/fibo-2/generate",
       "bria/rmbg-3",
       "bytedance/seed-tts/v3",
       "bytedance/seedance-2.5/flash/image-to-video",
@@ -847,6 +946,11 @@
       "heygen/avatar-6/turbo/identity-to-video",
       "heygen/avatar-6/turbo/image-to-video",
       "heygen/avatar-6/turbo/ref-video-to-video",
+      "heygen/heygen-video/image-to-video",
+      "heygen/heygen-video/reference-to-video",
+      "heygen/heygen-video/text-to-video",
+      "heygen/heygen-voice",
+      "heygen/heygen-voice/turbo",
       "hunyuan-3d/v3.6/image-to-3d",
       "hunyuan-3d/v3.6/text-to-3d",
       "hyper3d/lowpoly/image-to-3d",
@@ -856,9 +960,15 @@
       "hyper3d/rigging/animations",
       "ideogram/v4.6",
       "ideogram/v4.6/edit",
+      "ideogram/vector/image-to-vector",
+      "ideogram/vector/text-to-vector",
       "kling/v4/image-to-image",
+      "kling/v4/image-to-video",
       "kling/v4/long-image",
+      "kling/v4/reference-to-video",
       "kling/v4/text-to-image",
+      "kling/v4/text-to-video",
+      "kling/v4/video-to-video/edit",
       "krea/v3/edit/lora",
       "krea/v3/text-to-image/lora",
       "krea/v3/trainer",
@@ -888,6 +998,7 @@
       "minimax/h3-image/text-to-image",
       "minimax/h3-max-turbo/extend-video",
       "minimax/h3-max/recast",
+      "minimax/h3-max/reframe-video",
       "minimax/h3-max/relight",
       "mureka/api/generate/instrumental",
       "mureka/api/generate/lyrics",
@@ -909,9 +1020,13 @@
       "speridlabs/iris-z/small/text-to-rgbd",
       "speridlabs/iris-z/text-to-image",
       "speridlabs/iris-z/text-to-rgbd",
+      "vast/eden-live-14b-game",
+      "vast/eden-live-14b-video",
+      "vast/eden-live-5b-game",
+      "vast/eden-live-5b-video",
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-11-30"
+    "last_checked": "2026-12-01"
   }
 }
