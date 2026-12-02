@@ -1,5 +1,24 @@
 # Changelog del registro
 
+## 2026-12-02
+
+Controllo di fal.ai/explore/recently-added, pagina 1 (24 modelli): 5 nuovi, 19 già visti. La pagina 2 non è stata aperta.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**upscale_image**
+- `bria-upscale-exact` (bria/upscale/image/exact): $0,08 a immagine fino a 24 MP di output, $0,16 fino a 48 MP, $0,24 fino a 72 MP. Upscale fedele che conserva volti, testo e colori; output `image.url`. La pagina non indica i valori ammessi per `upscale_factor` (l'esempio è 4x), quindi `default_args` è vuoto.
+
+### Prezzi ricontrollati
+- Nessuno: nessun modello ha `pricing.verified` più vecchio di 30 giorni (il più vecchio è del 2026-11-09).
+
+### Scartati per categoria
+- Audio: bytedance/seed-audio-1.5/stem-separation, bytedance/seed-audio-1.5/text-to-audio, bytedance/seed-audio-1.5/video-dubbing.
+- Video-to-video: bytedance/seed-audio-1.5/video-translation (traduzione e doppiaggio di video).
+
+### Proposte
+- Nessuna nuova proposta. `bria-upscale-exact` costa come `topaz-image` fino a 48 MP ($0,08 / $0,16) e meno tra 48 e 72 MP ($0,24 contro $0,32), ma la qualità non è verificata e non ha la scelta del modello di Topaz: resta un'alternativa, non un sostituto.
+
 ## 2026-12-01
 
 Controllo di fal.ai/explore/recently-added, pagine 1 e 2 (48 modelli): 24 nuovi in pagina 1, pagina 2 tutta già vista.

@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-01",
+  "last_updated": "2026-12-02",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -903,6 +903,32 @@
           ],
           "verified": "2026-11-09"
         }
+      },
+      "bria-upscale-exact": {
+        "fal_id": "bria/upscale/image/exact",
+        "best_for": "Bria Upscale Exact: aumenta la risoluzione conservando fedelmente il contenuto originale (volti, testo e colori) e recupera dettagli da immagini piccole o compresse. Utile quando serve un ingrandimento fedele senza reinterpretazioni creative, ad es. foto prodotto o immagini con scritte; licenza commerciale Bria.",
+        "default_args": {},
+        "output_path": "image.url",
+        "pricing": {
+          "unit": "image_tier",
+          "usd": 0.08,
+          "tiers": [
+            {
+              "max_mp": 24,
+              "usd": 0.08
+            },
+            {
+              "max_mp": 48,
+              "usd": 0.16
+            },
+            {
+              "max_mp": 72,
+              "usd": 0.24
+            }
+          ],
+          "note": "Prezzo per immagine in base ai megapixel di output (max 72 MP). Input: image_url (jpg, png, webp, gif, avif, heic) e upscale_factor; la pagina non indica i valori ammessi né il default (l'esempio passa da 1408x792 a 5632x3168, cioè 4x). fal_id preso dall'URL e dallo schema, la pagina non mostra il codice di esempio.",
+          "verified": "2026-12-02"
+        }
       }
     }
   },
@@ -920,6 +946,11 @@
       "bria/fibo-2/edit",
       "bria/fibo-2/generate",
       "bria/rmbg-3",
+      "bria/upscale/image/exact",
+      "bytedance/seed-audio-1.5/stem-separation",
+      "bytedance/seed-audio-1.5/text-to-audio",
+      "bytedance/seed-audio-1.5/video-dubbing",
+      "bytedance/seed-audio-1.5/video-translation",
       "bytedance/seed-tts/v3",
       "bytedance/seedance-2.5/flash/image-to-video",
       "bytedance/seedance-2.5/flash/reference-to-video",
@@ -1027,6 +1058,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-01"
+    "last_checked": "2026-12-02"
   }
 }
