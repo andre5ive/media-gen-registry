@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-04",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -107,10 +107,14 @@
           "unit": "image",
           "usd": 0.048,
           "by_resolution": {
-            "1K": 0.048
+            "768x768": 0.041,
+            "1K": 0.048,
+            "1.5K": 0.07,
+            "2K": 0.1,
+            "4K": 0.607
           },
-          "note": "La pagina dà solo il prezzo 1K (1 MP); 2K/4K costano di più ma il prezzo non è indicato. Parametri non verificati (schema non leggibile).",
-          "verified": "2026-11-13"
+          "note": "Prezzo per immagine in base alla risoluzione. Parametri non verificati (schema non leggibile).",
+          "verified": "2026-12-04"
         }
       },
       "flux-3-edit": {
@@ -511,6 +515,23 @@
           },
           "note": "Prezzo per SVG generato. Con immagini di riferimento la qualità high costa $0,32 per SVG; low e medium invariati. Output in formato image/svg+xml.",
           "verified": "2026-12-01"
+        }
+      },
+      "flux-3-1": {
+        "fal_id": "blackforestlabs/flux-3.1/text-to-image",
+        "best_for": "FLUX 3.1 di Black Forest Labs, l'ultimo modello della famiglia: output nativo 1K/2K/4K, controllo preciso del layout (regioni con descrizione), texture più realistiche e testo migliorato. Più economico di FLUX 3 a parità di risoluzione: buona scelta per grafica, composizioni curate e immagini con testo.",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.03,
+          "by_resolution": {
+            "1K": 0.03,
+            "2K": 0.06,
+            "4K": 0.28
+          },
+          "note": "Il prezzo dipende solo da `resolution` (1K/2K/4K), non dall'aspect ratio. La pagina non mostra nomi e valori ammessi dei parametri (schema OpenAPI non leggibile), quindi default_args è vuoto.",
+          "verified": "2026-12-04"
         }
       }
     }
@@ -935,6 +956,7 @@
   "recently_added": {
     "_doc": "Endpoint ids already reviewed from fal.ai/explore/recently-added, so the daily task only looks at new ones.",
     "seen": [
+      "blackforestlabs/flux-3.1/text-to-image",
       "blackforestlabs/flux-3/edit-image",
       "blackforestlabs/flux-3/klein/base/edit-image/lora",
       "blackforestlabs/flux-3/klein/base/text-to-image/lora",
@@ -1005,6 +1027,7 @@
       "krea/v3/trainer",
       "krea/v3/trainer/edit",
       "lightricks/ltx-2.5/alpha-gen",
+      "lightricks/ltx-2.5/compositing",
       "lightricks/ltx-2.5/hdr",
       "lightricks/ltx-2.5/reframe",
       "lightricks/ltx-2.5/upscale",
@@ -1055,9 +1078,10 @@
       "vast/eden-live-14b-video",
       "vast/eden-live-5b-game",
       "vast/eden-live-5b-video",
+      "veed/reframe",
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-02"
+    "last_checked": "2026-12-04"
   }
 }

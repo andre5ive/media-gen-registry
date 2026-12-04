@@ -1,5 +1,27 @@
 # Changelog del registro
 
+## 2026-12-04
+
+Controllo di fal.ai/explore/recently-added, pagina 1 (24 modelli): 6 nuovi, 18 già visti. La pagina 2 non è stata aperta.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**image**
+- `flux-3-1` (blackforestlabs/flux-3.1/text-to-image): $0,03 a immagine (1K), $0,06 (2K), $0,28 (4K); il prezzo dipende solo dalla risoluzione. Layout controllabile per regioni, texture più realistiche, testo migliorato; output `images[0].url`. Parametri non verificati, `default_args` vuoto.
+
+### Da riprovare al prossimo controllo
+- blackforestlabs/flux-3.1/fast/text-to-image, blackforestlabs/flux-3.1/edit-image, blackforestlabs/flux-3.1/fast/edit-image: categorie text-to-image e image editing, ma le pagine dei modelli non erano raggiungibili da questa esecuzione. Non sono stati aggiunti a `seen`, così il prossimo controllo li riprende.
+
+### Prezzi ricontrollati
+- `flux-3`: la pagina ora indica tutti i livelli: $0,041 (768×768), $0,048 (1K, invariato), $0,07 (1,5K), $0,10 (2K), $0,607 (4K). Aggiornati `by_resolution` e `verified`.
+- Nessun modello ha `pricing.verified` più vecchio di 30 giorni (il più vecchio è del 2026-11-09).
+
+### Scartati per categoria
+- Video-to-video: lightricks/ltx-2.5/compositing, veed/reframe.
+
+### Proposte
+- Nessuna nuova proposta. `flux-3-1` costa molto meno di `nano-banana-pro` ($0,03 contro $0,15 a 1K; $0,28 contro $0,30 a 4K) ed è più economico di `flux-3` a ogni risoluzione, ma la qualità fotografica non è verificata e l'editing 3.1 non è ancora nel registro.
+
 ## 2026-12-02
 
 Controllo di fal.ai/explore/recently-added, pagina 1 (24 modelli): 5 nuovi, 19 già visti. La pagina 2 non è stata aperta.
