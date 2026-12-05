@@ -1,5 +1,34 @@
 # Changelog del registro
 
+## 2026-12-05
+
+Controllo di fal.ai/explore/recently-added, pagina 1 (24 modelli): 11 nuovi, 13 già visti. La pagina 2 non è stata aperta. Nota: la prima lettura della pagina ha restituito una versione vecchia dell'elenco (tutti modelli già visti); una seconda lettura con `?page=1` ha mostrato quella aggiornata, usata qui.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**image**
+- `flux-3-1-edit` (blackforestlabs/flux-3.1/edit-image): $0,03 a immagine (1K), $0,06 (2K), $0,28 (4K); fino a 10 riferimenti, controllo del layout; output `images[0].url`. Ripreso dal controllo del 2026-12-04.
+- `flux-3-1-fast` (blackforestlabs/flux-3.1/fast/text-to-image): $0,015 (1K), $0,04 (2K), $0,11 (4K); modalità veloce per volumi alti; output `images[0].url`.
+- `flux-3-1-fast-edit` (blackforestlabs/flux-3.1/fast/edit-image): $0,015 (1K), $0,04 (2K), $0,11 (4K); fino a 10 riferimenti; output `images[0].url`.
+- Per tutti e tre il prezzo dipende solo dalla risoluzione; la pagina non elenca i parametri (schema OpenAPI bloccato), quindi `default_args` è vuoto.
+
+**upscale_video**
+- `kandinsky-vsr-v2` (kandinsky/video-sr/v2): $0,0003 per megapixel di output × frame (1920×1080 con 121 frame ~ $0,075, circa $0,015/s a 24 fps); output `video.url`. `usd` lasciato a null perché il prezzo non è al secondo.
+
+**upscale_image**
+- `kandinsky-isr-v2` (kandinsky/image-sr/v2): $0,001 per megapixel di output, arrotondato al MP intero (output 4096×2304 ~ $0,009); ~2 s; output `image.url`. `usd` lasciato a null perché il prezzo è a megapixel.
+
+### Prezzi ricontrollati
+- Nessuno: nessun modello ha `pricing.verified` più vecchio di 30 giorni (il più vecchio è del 2026-11-09, 26 giorni fa).
+
+### Scartati per categoria
+- 3D: tripo3d/h3.5/multiview-to-3d, tripo3d/h3.5/image-to-3d, tripo3d/h3.5/text-to-3d.
+- Video-to-video: lightricks/ltx-2.5/shot-edit, fal-ai/rife/exr (interpolazione fotogrammi).
+- Altro: baidu/unlimited-svg (vettorializzazione da immagine a SVG).
+
+### Proposte
+- Nessuna nuova proposta. `kandinsky-isr-v2` costa circa un decimo di `topaz-image` (~$0,009 contro $0,08 per un output di 9 MP) e `kandinsky-vsr-v2` costa meno di `topaz-video` (~$0,015/s contro $0,02/s a 1080p), ma la qualità non è verificata e mancano i parametri (fattore di scala, modello): restano alternative economiche da provare. `flux-3-1-fast` ($0,015 a 1K) è la scelta più economica della famiglia FLUX, non un sostituto di `nano-banana-pro`.
+
 ## 2026-12-04
 
 Controllo di fal.ai/explore/recently-added, pagina 1 (24 modelli): 6 nuovi, 18 già visti. La pagina 2 non è stata aperta.

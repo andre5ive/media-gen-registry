@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-04",
+  "last_updated": "2026-12-05",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -533,6 +533,57 @@
           "note": "Il prezzo dipende solo da `resolution` (1K/2K/4K), non dall'aspect ratio. La pagina non mostra nomi e valori ammessi dei parametri (schema OpenAPI non leggibile), quindi default_args è vuoto.",
           "verified": "2026-12-04"
         }
+      },
+      "flux-3-1-edit": {
+        "fal_id": "blackforestlabs/flux-3.1/edit-image",
+        "best_for": "Editing di FLUX 3.1: modifiche guidate da prompt con fino a 10 immagini di riferimento, controllo del layout per regioni e output 1K/2K/4K. Più economico di flux-3-edit a 1K. Da usare con --input-image.",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.03,
+          "by_resolution": {
+            "1K": 0.03,
+            "2K": 0.06,
+            "4K": 0.28
+          },
+          "note": "Il prezzo dipende solo da `resolution` (1K/2K/4K); aspect ratio e numero di riferimenti (fino a 10) non lo cambiano. Campo immagine mostrato come 'Image Urls' (probabilmente image_urls, non confermato); schema OpenAPI non leggibile, quindi default_args è vuoto. fal_id preso dall'URL della pagina.",
+          "verified": "2026-12-05"
+        }
+      },
+      "flux-3-1-fast": {
+        "fal_id": "blackforestlabs/flux-3.1/fast/text-to-image",
+        "best_for": "Modalità veloce di FLUX 3.1, pensata per volumi alti a basso costo: 1K/2K/4K con controllo del layout e buon testo. Utile per bozze, varianti e molte immagini; per la massima qualità preferire flux-3-1.",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.015,
+          "by_resolution": {
+            "1K": 0.015,
+            "2K": 0.04,
+            "4K": 0.11
+          },
+          "note": "Il prezzo dipende solo da `resolution` (1K/2K/4K), non dall'aspect ratio. Parametri non elencati dalla pagina (schema OpenAPI non leggibile), quindi default_args è vuoto. fal_id preso dall'URL della pagina.",
+          "verified": "2026-12-05"
+        }
+      },
+      "flux-3-1-fast-edit": {
+        "fal_id": "blackforestlabs/flux-3.1/fast/edit-image",
+        "best_for": "Editing veloce ed economico di FLUX 3.1 per modifiche in quantità; mantiene persone e oggetti coerenti con fino a 10 riferimenti. Da usare con --input-image.",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.015,
+          "by_resolution": {
+            "1K": 0.015,
+            "2K": 0.04,
+            "4K": 0.11
+          },
+          "note": "Il prezzo dipende solo da `resolution` (1K/2K/4K); aspect ratio e numero di riferimenti (fino a 10) non lo cambiano. Campo immagine mostrato come 'Image Urls' (non confermato); default_args vuoto perché lo schema OpenAPI non è leggibile.",
+          "verified": "2026-12-05"
+        }
       }
     }
   },
@@ -889,6 +940,20 @@
           "note": "$0,00036 per megapixel di output × frame a 5 step (5 s 480p→1080p ~ $0,09). Parametri non verificati: pagina API non leggibile.",
           "verified": "2026-11-13"
         }
+      },
+      "kandinsky-vsr-v2": {
+        "fal_id": "kandinsky/video-sr/v2",
+        "best_for": "Kandinsky Video SR v2 (basato su Kandinsky 6.0): super-risoluzione che ricostruisce i dettagli di video esistenti. Molto economico (circa $0,075 per 5 s in 1080p): alternativa a basso costo a Topaz per clip generate o reali.",
+        "default_args": {},
+        "unit_price_per_second_usd": null,
+        "price_last_verified": "2026-12-05",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": null,
+          "note": "$0,0003 per megapixel di output × frame (larghezza × altezza × frame). Esempio della pagina: 1920×1080 con 121 frame ~ $0,075 (circa $0,015/s a 24 fps). Input video_url (mp4, mov, webm, m4v, gif); fattore di scala e altri parametri non indicati, quindi default_args è vuoto.",
+          "verified": "2026-12-05"
+        }
       }
     }
   },
@@ -950,12 +1015,28 @@
           "note": "Prezzo per immagine in base ai megapixel di output (max 72 MP). Input: image_url (jpg, png, webp, gif, avif, heic) e upscale_factor; la pagina non indica i valori ammessi né il default (l'esempio passa da 1408x792 a 5632x3168, cioè 4x). fal_id preso dall'URL e dallo schema, la pagina non mostra il codice di esempio.",
           "verified": "2026-12-02"
         }
+      },
+      "kandinsky-isr-v2": {
+        "fal_id": "kandinsky/image-sr/v2",
+        "best_for": "Kandinsky Image SR v2: upscale che ricostruisce dettagli fini e texture mantenendo struttura e composizione dell'originale. Rapido (~2 s) e molto economico (circa $0,01 per un output 4K): adatto a ingrandimenti in quantità.",
+        "default_args": {},
+        "output_path": "image.url",
+        "pricing": {
+          "unit": "image",
+          "usd": null,
+          "note": "$0,001 per megapixel di output (1024×1024), arrotondato al megapixel intero successivo: es. output 4096×2304 = 9 MP = $0,009. Fattore di scala e risoluzione massima non indicati; nome del campo immagine (image_url) non confermato, quindi default_args è vuoto.",
+          "verified": "2026-12-05"
+        }
       }
     }
   },
   "recently_added": {
     "_doc": "Endpoint ids already reviewed from fal.ai/explore/recently-added, so the daily task only looks at new ones.",
     "seen": [
+      "baidu/unlimited-svg",
+      "blackforestlabs/flux-3.1/edit-image",
+      "blackforestlabs/flux-3.1/fast/edit-image",
+      "blackforestlabs/flux-3.1/fast/text-to-image",
       "blackforestlabs/flux-3.1/text-to-image",
       "blackforestlabs/flux-3/edit-image",
       "blackforestlabs/flux-3/klein/base/edit-image/lora",
@@ -989,6 +1070,7 @@
       "fal-ai/kandinsky6-vsr",
       "fal-ai/kandinsky6-vsr/lite",
       "fal-ai/marigold-v2",
+      "fal-ai/rife/exr",
       "fal-ai/vidu/q4/image-to-video",
       "fal-ai/vidu/q4/reference-to-video",
       "google/nano-banana-2.1",
@@ -1015,6 +1097,8 @@
       "ideogram/v4.6/edit",
       "ideogram/vector/image-to-vector",
       "ideogram/vector/text-to-vector",
+      "kandinsky/image-sr/v2",
+      "kandinsky/video-sr/v2",
       "kling/v4/image-to-image",
       "kling/v4/image-to-video",
       "kling/v4/long-image",
@@ -1030,6 +1114,7 @@
       "lightricks/ltx-2.5/compositing",
       "lightricks/ltx-2.5/hdr",
       "lightricks/ltx-2.5/reframe",
+      "lightricks/ltx-2.5/shot-edit",
       "lightricks/ltx-2.5/upscale",
       "meshy/n1/retexture",
       "meshy/relief",
@@ -1064,6 +1149,7 @@
       "pixverse/v6/max/text-to-video",
       "recraft/v4.1/flash/v2/text-to-image",
       "recraft/vectorize/pro",
+      "rife/exr",
       "speridlabs/idol/max",
       "speridlabs/idol/max/turbo",
       "speridlabs/iris-z",
@@ -1074,6 +1160,9 @@
       "speridlabs/iris-z/small/text-to-rgbd",
       "speridlabs/iris-z/text-to-image",
       "speridlabs/iris-z/text-to-rgbd",
+      "tripo3d/h3.5/image-to-3d",
+      "tripo3d/h3.5/multiview-to-3d",
+      "tripo3d/h3.5/text-to-3d",
       "vast/eden-live-14b-game",
       "vast/eden-live-14b-video",
       "vast/eden-live-5b-game",
@@ -1082,6 +1171,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-04"
+    "last_checked": "2026-12-05"
   }
 }
