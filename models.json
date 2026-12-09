@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-07",
+  "last_updated": "2026-12-09",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -584,6 +584,18 @@
           "note": "Il prezzo dipende solo da `resolution` (1K/2K/4K); aspect ratio e numero di riferimenti (fino a 10) non lo cambiano. Campo immagine mostrato come 'Image Urls' (non confermato); default_args vuoto perché lo schema OpenAPI non è leggibile.",
           "verified": "2026-12-05"
         }
+      },
+      "nano-banana-3": {
+        "fal_id": "google/nano-banana-3",
+        "best_for": "Nuova generazione Google (successore di Nano Banana Pro e 2.1): text-to-image con output fino a 8K, sfondi trasparenti, controllo di colori e font e livelli SVG modificabili. Da usare per immagini di alta qualità con testo o grafica; solo text-to-image (l'endpoint edit non è ancora nel registro).",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: input testo e immagine $1,764/1M, output testo e ragionamento $8,823/1M, output immagine $35,294/1M. La pagina non indica un costo per immagine (varia con risoluzione, ragionamento e ritagli generati). Parametri: la pagina mostra solo aspect_ratio 1:1 e resolution 4K nell'esempio, quindi default_args è vuoto.",
+          "verified": "2026-12-09"
+        }
       }
     }
   },
@@ -1075,6 +1087,9 @@
       "fal-ai/vidu/q4/reference-to-video",
       "google/nano-banana-2.1",
       "google/nano-banana-2.1/edit",
+      "google/nano-banana-3",
+      "google/nano-banana-3/svg-layering",
+      "google/nano-banana-3/video-to-image",
       "heygen/avatar-6/identity-to-video",
       "heygen/avatar-6/image-to-video",
       "heygen/avatar-6/ref-video-to-video",
@@ -1125,6 +1140,9 @@
       "meshy/t2/image-to-3d",
       "meshy/t2/text-to-3d",
       "meshy/v6-lite/retexture",
+      "meshy/v7.5/image-to-3d",
+      "meshy/v7.5/multi-image-to-3d",
+      "meshy/v7.5/text-to-3d",
       "microsoft/mai-image-2.7/edit",
       "microsoft/mai-image-2.7/flash/edit",
       "microsoft/mai-image-2.7/flash/text-to-image",
@@ -1147,6 +1165,7 @@
       "openimaginglab/flashvsr-plus",
       "pixverse/v6/max/image-to-video",
       "pixverse/v6/max/text-to-video",
+      "recast-pro",
       "recraft/v4.1/flash/v2/text-to-image",
       "recraft/vectorize/pro",
       "rife/exr",
@@ -1171,6 +1190,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-07"
+    "last_checked": "2026-12-09"
   }
 }

@@ -1,5 +1,28 @@
 # Changelog del registro
 
+## 2026-12-09
+
+fal.ai/explore/recently-added non era leggibile in versione aggiornata: WebFetch restituiva solo una copia salvata del 27 ottobre (tutti modelli già visti) e la pagina `?page=1` richiedeva un permesso che in un'esecuzione automatica non arriva. È stata usata la sezione "Recently Added" di fal.ai/models (letta in diretta), che mostra solo 8 modelli, tutti nuovi; a questi si aggiunge `google/nano-banana-3` (text-to-image), trovato con una ricerca. I controlli del 2026-12-06 e 2026-12-07 ("nessuna novità") potrebbero aver letto la stessa copia vecchia e quindi aver perso modelli usciti in quei giorni.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**image**
+- `nano-banana-3` (google/nano-banana-3): nuova generazione Google, output fino a 8K, sfondi trasparenti, controllo di colori e font, livelli SVG modificabili; output `images[0].url`. Prezzo a token: output immagine $35,294/1M (come Nano Banana 2.1), input testo e immagine $1,764/1M, output testo e ragionamento $8,823/1M; la pagina non dà un costo per immagine, quindi `usd` è null. La pagina mostra solo `aspect_ratio` 1:1 e `resolution` 4K nell'esempio: `default_args` vuoto.
+
+### Da riprovare al prossimo controllo
+- google/nano-banana-3/edit (image editing) e google/nano-banana-3/upsample (upscale immagini): categorie da tenere, ma le pagine dei modelli non erano raggiungibili da questa esecuzione. Non sono stati aggiunti a `seen`, così il prossimo controllo li riprende.
+
+### Prezzi ricontrollati
+- Nessuno: nessun modello ha `pricing.verified` più vecchio di 30 giorni (i più vecchi sono del 2026-11-09, esattamente 30 giorni fa; il prossimo controllo li ricontrolla).
+
+### Scartati per categoria
+- 3D: meshy/v7.5/multi-image-to-3d, meshy/v7.5/image-to-3d, meshy/v7.5/text-to-3d.
+- Video-to-video: recast-pro (motion transfer; id come mostrato nell'elenco).
+- Altro: google/nano-banana-3/svg-layering (scomposizione in livelli SVG), google/nano-banana-3/video-to-image (video-to-image).
+
+### Proposte
+- Vedi la proposta del 2026-12-09 in "## Proposte": valutare `nano-banana-3` come default di `image`.
+
 ## 2026-12-05
 
 Controllo di fal.ai/explore/recently-added, pagina 1 (24 modelli): 11 nuovi, 13 già visti. La pagina 2 non è stata aperta. Nota: la prima lettura della pagina ha restituito una versione vecchia dell'elenco (tutti modelli già visti); una seconda lettura con `?page=1` ha mostrato quella aggiornata, usata qui.
@@ -192,3 +215,4 @@ Vedi sotto: Nano Banana 2.1 per "image" e Vidu Q4 per "video_image_to_video".
 
 - **2026-11-13, image: valutare `nano-banana-2-1` come default al posto di `nano-banana-pro`.** È il modello Google più recente, forte sul testo nelle immagini e sui formati larghi, e costa molto meno: ~$0,059 a 2K contro $0,15 (4K: $0,134 contro $0,30). Da provare prima su qualche prompt realistico, perché la qualità fotografica rispetto al Pro non è verificata.
 - **2026-11-13, video_image_to_video: valutare `vidu-q4` al posto di `seedance-2-pro`.** Audio nativo, fino a 4K e 16 s, a $0,084/s a 1080p contro $0,682/s (circa 8 volte meno: clip 5 s ~$0,42 contro ~$3,41). Da confrontare sulla qualità del movimento prima di cambiare.
+- **2026-12-09, image: valutare `nano-banana-3` come default al posto di `nano-banana-pro`.** È il successore diretto di Nano Banana Pro: output fino a 8K (il Pro arriva a 4K), sfondi trasparenti, controllo di colori e font. Prezzo: il Pro costa $0,15 a immagine ($0,30 a 4K); Nano Banana 3 è a token con lo stesso prezzo dell'output immagine di Nano Banana 2.1 ($35,294/1M), ma fal non pubblica un costo per immagine, quindi va misurato con una generazione di prova a 2K. Prima di cambiare servono anche l'endpoint edit (non ancora nel registro) e i valori ammessi di `aspect_ratio` e `resolution`.
