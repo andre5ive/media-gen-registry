@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-10",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -20,7 +20,7 @@
             "4K": 0.3
           },
           "extras": "Web search +$0.015",
-          "verified": "2026-11-09"
+          "verified": "2026-12-10"
         }
       },
       "nano-banana-pro-edit": {
@@ -39,7 +39,7 @@
             "4K": 0.3
           },
           "extras": "Web search +$0.015",
-          "verified": "2026-11-09"
+          "verified": "2026-12-10"
         }
       },
       "gpt-image-2": {
@@ -52,8 +52,8 @@
         "pricing": {
           "unit": "tokens",
           "usd": null,
-          "note": "Token-based: image output $30/1M tokens, input $8/1M; quality=high by default. No fixed per-image price.",
-          "verified": "2026-11-09"
+          "note": "Token-based: image output $30/1M tokens, input $8/1M; quality=high by default. No fixed per-image price. La pagina fal ora usa l'id openai/gpt-image-2; fal_id non modificato.",
+          "verified": "2026-12-10"
         }
       },
       "nano-banana-2-1": {
@@ -587,14 +587,90 @@
       },
       "nano-banana-3": {
         "fal_id": "google/nano-banana-3",
-        "best_for": "Nuova generazione Google (successore di Nano Banana Pro e 2.1): text-to-image con output fino a 8K, sfondi trasparenti, controllo di colori e font e livelli SVG modificabili. Da usare per immagini di alta qualità con testo o grafica; solo text-to-image (l'endpoint edit non è ancora nel registro).",
+        "best_for": "Nuova generazione Google (successore di Nano Banana Pro e 2.1): text-to-image con output fino a 8K, sfondi trasparenti (background=transparent con output_format png), controllo di colori e font. Da usare per immagini di alta qualità con testo o grafica; solo text-to-image, per modificare immagini usa nano-banana-3-edit.",
+        "default_args": {
+          "aspect_ratio": "auto",
+          "resolution": "2K",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: input testo e immagine $1,764/1M, output testo e ragionamento $8,823/1M, output immagine $35,294/1M. Nessun costo per immagine indicato; cambia molto con `resolution`. La risposta contiene usage.cost con il costo di listino in USD. Valori ammessi: resolution 1K/2K/4K/8K (default 1K); aspect_ratio auto, 21:9, 16:9, 3:2, 4:3, 5:4, 1:1, 4:5, 3:4, 2:3, 9:16, 4:1, 1:4, 8:1, 1:8.",
+          "verified": "2026-12-10"
+        }
+      },
+      "nano-banana-3-edit": {
+        "fal_id": "google/nano-banana-3/edit",
+        "best_for": "Editing di Nano Banana 3: modifica immagini esistenti con istruzioni in linguaggio naturale, stessa famiglia di nano-banana-3. Da usare con --input-image.",
         "default_args": {},
         "output_path": "images[0].url",
         "pricing": {
           "unit": "tokens",
           "usd": null,
-          "note": "Fatturazione a token: input testo e immagine $1,764/1M, output testo e ragionamento $8,823/1M, output immagine $35,294/1M. La pagina non indica un costo per immagine (varia con risoluzione, ragionamento e ritagli generati). Parametri: la pagina mostra solo aspect_ratio 1:1 e resolution 4K nell'esempio, quindi default_args è vuoto.",
-          "verified": "2026-12-09"
+          "note": "Fatturazione a token: input testo e immagine $1,764/1M, output testo e ragionamento $8,823/1M, output immagine $35,294/1M. Nessun costo per immagine indicato; cambia molto con `resolution`. La pagina letta mostra solo il prezzo: fal_id preso dalla pagina fal.ai/nano-banana-3; campo immagine (probabilmente image_urls), parametri e output_path non confermati, dedotti dalla famiglia, quindi default_args è vuoto.",
+          "verified": "2026-12-10"
+        }
+      },
+      "gpt-image-2-6-flare": {
+        "fal_id": "openai/gpt-image-2.6/flare/text-to-image",
+        "best_for": "GPT Image 2.6 Flare: versione standard di GPT Image 2.6 (OpenAI), text-to-image. Alternativa aggiornata a gpt-image-2 per scene complesse con più soggetti e testo. Solo text-to-image: per modificare immagini usa gpt-image-2-6-flare-edit.",
+        "default_args": {
+          "quality": "high"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: testo $5/1M input, $1,25 cached, $10 output; immagini $8/1M input, $2 cached, $30 output. Nessun prezzo fisso per immagine; `quality` incide molto (default high). fal_id preso dall'URL della pagina; output_path dedotto dagli altri endpoint GPT Image 2.6.",
+          "verified": "2026-12-10"
+        }
+      },
+      "gpt-image-2-6-flare-edit": {
+        "fal_id": "openai/gpt-image-2.6/flare/edit",
+        "best_for": "Editing con GPT Image 2.6 Flare: fino a 16 immagini di riferimento, maschera o annotazioni opzionali, sfondo trasparente. Da usare con --input-image (campo image_urls).",
+        "default_args": {
+          "image_size": "auto",
+          "quality": "high",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: testo $5/1M input, $1,25 cached, $10 output; immagini $8/1M input, $2 cached, $30 output. Nessun prezzo fisso per immagine; `quality` incide molto (default high). Misure indipendenti (dev.to, novembre 2026, non fal): quality high con una foto in input ~$0,048 (1K), ~$0,089 (2K), ~$0,142 (4K).",
+          "verified": "2026-12-10"
+        }
+      },
+      "gpt-image-2-6-sunburst": {
+        "fal_id": "openai/gpt-image-2.6/sunburst/text-to-image",
+        "best_for": "GPT Image 2.6 Sunburst: versione di precisione, più fedele sui dettagli fini ma più lenta. Per lavori grafici di pregio; esporta anche SVG e GIF (output_format). Solo text-to-image.",
+        "default_args": {
+          "image_size": "landscape_4_3",
+          "quality": "high",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: testo $5/1M input, $1,25 cached, $10 output; immagini $8/1M input, $2 cached, $30 output. Nessun prezzo fisso per immagine; `quality` incide molto (default high). Stesse tariffe a token di Flare.",
+          "verified": "2026-12-10"
+        }
+      },
+      "gpt-image-2-6-sunburst-edit": {
+        "fal_id": "openai/gpt-image-2.6/sunburst/edit",
+        "best_for": "Editing con GPT Image 2.6 Sunburst: modifiche limitate a quanto richiesto, soggetto e composizione conservati anche dopo molte revisioni; fino a 16 riferimenti, più lento di Flare. Da usare con --input-image.",
+        "default_args": {
+          "quality": "high"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: testo $5/1M input, $1,25 cached, $10 output; immagini $8/1M input, $2 cached, $30 output. Nessun prezzo fisso per immagine; `quality` incide molto (default high). Campo immagine mostrato come 'Image URLs' (image_urls, come in Flare Edit).",
+          "verified": "2026-12-10"
         }
       }
     }
@@ -611,7 +687,7 @@
         },
         "unit_price_per_second_usd": 0.682,
         "pricing_note": "Resolution-tiered: 720p = $0.3034/s, 1080p (default) = $0.682/s. 5s ~ $3.41 at 1080p, ~ $1.52 at 720p.",
-        "price_last_verified": "2026-11-09",
+        "price_last_verified": "2026-12-10",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
@@ -621,7 +697,8 @@
             "1080p": 0.682
           },
           "extras": "Audio included",
-          "verified": "2026-11-09"
+          "verified": "2026-12-10",
+          "note": "2026-12-10: confermata la tariffa a token su fal.ai/pricing ($0,014 per 1.000 token), da cui derivano i prezzi al secondo; i valori al secondo non sono stati riletti su una pagina aggiornata."
         }
       },
       "seedance-2-fast": {
@@ -853,6 +930,103 @@
           "note": "Prezzi di listino. La pagina mostra ancora una promo -50% ($0,01 e $0,03/s) valida fino al 31 ottobre 2026, quindi scaduta: non usata qui.",
           "verified": "2026-12-01"
         }
+      },
+      "happy-wan": {
+        "fal_id": "alibaba/happy-wan/image-to-video",
+        "best_for": "HappyWan (Alibaba, uscito il 7 dicembre 2026): image-to-video con audio incluso, frame iniziale e/o finale, clip lunghe fino a 45 s in un'unica generazione. Buona scelta economica per clip lunghe. ATTENZIONE: il campo immagine è start_image_url e non image_url, facoltativo: lo script attuale invia image_url, quindi l'immagine rischia di essere ignorata.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p",
+          "audio": true
+        },
+        "unit_price_per_second_usd": 0.2,
+        "price_last_verified": "2026-12-10",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.2,
+          "by_resolution": {
+            "480p": 0.05,
+            "720p": 0.1,
+            "1080p": 0.2
+          },
+          "extras": "Audio e immagini di input inclusi",
+          "note": "Prezzi di listino. Promo -50% fino al 14 dicembre 2026 00:00 UTC, non usata qui. Nomi dei parametri ricavati dallo schema di Prime e reference-to-video.",
+          "verified": "2026-12-10"
+        }
+      },
+      "happy-wan-prime": {
+        "fal_id": "alibaba/happy-wan/prime/image-to-video",
+        "best_for": "HappyWan Prime: versione di qualità superiore di HappyWan, image-to-video con audio, frame iniziale e/o finale, fino a 1080p. ATTENZIONE: il campo immagine è start_image_url e non image_url, facoltativo: lo script attuale invia image_url, quindi l'immagine rischia di essere ignorata.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p",
+          "audio": true
+        },
+        "unit_price_per_second_usd": 0.28,
+        "price_last_verified": "2026-12-10",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.28,
+          "by_resolution": {
+            "480p": 0.068,
+            "720p": 0.14,
+            "1080p": 0.28
+          },
+          "extras": "Immagini di input incluse",
+          "note": "Prezzi di listino. La pagina indica una promo -50% 'until January 14, 2026', data già passata (forse un refuso): non usata qui.",
+          "verified": "2026-12-10"
+        }
+      },
+      "happy-wan-us-prime": {
+        "fal_id": "alibaba/happy-wan/us/prime/image-to-video",
+        "best_for": "HappyWan Prime su endpoint USA: stesse funzioni e stesso prezzo di happy-wan-prime, da usare solo se serve l'elaborazione negli Stati Uniti. ATTENZIONE: il campo immagine è start_image_url e non image_url, facoltativo: lo script attuale invia image_url, quindi l'immagine rischia di essere ignorata.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p",
+          "audio": true
+        },
+        "unit_price_per_second_usd": 0.28,
+        "price_last_verified": "2026-12-10",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.28,
+          "by_resolution": {
+            "480p": 0.068,
+            "720p": 0.14,
+            "1080p": 0.28
+          },
+          "extras": "Immagini di input incluse",
+          "note": "Prezzi di listino. La pagina indica una promo -50% 'until January 14, 2026', data già passata (forse un refuso): non usata qui. Nomi dei parametri ricavati dallo schema di HappyWan Prime.",
+          "verified": "2026-12-10"
+        }
+      },
+      "gemini-omni-flash-1-2": {
+        "fal_id": "google/gemini-omni-flash/v1.2/image-to-video",
+        "best_for": "Gemini Omni Flash 1.2 (Google): image-to-video con audio nativo, da 3 a 15 s, da 360p a 4K, 16:9 o 9:16; frame finale opzionale (end_image_url, massimo 10 s). Ottimo rapporto qualità/prezzo a 1080p e 4K. Campo immagine image_url.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p",
+          "aspect_ratio": "16:9"
+        },
+        "unit_price_per_second_usd": 0.1229,
+        "price_last_verified": "2026-12-10",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.1229,
+          "by_resolution": {
+            "360p": 0.0273,
+            "720p": 0.0819,
+            "1080p": 0.1229,
+            "4k": 0.2457
+          },
+          "extras": "Audio nativo incluso",
+          "note": "Le immagini di input non si pagano; token di input $1,50/1M. In resolution il 4K si scrive '4k' minuscolo.",
+          "verified": "2026-12-10"
+        }
       }
     }
   },
@@ -966,6 +1140,27 @@
           "note": "$0,0003 per megapixel di output × frame (larghezza × altezza × frame). Esempio della pagina: 1920×1080 con 121 frame ~ $0,075 (circa $0,015/s a 24 fps). Input video_url (mp4, mov, webm, m4v, gif); fattore di scala e altri parametri non indicati, quindi default_args è vuoto.",
           "verified": "2026-12-05"
         }
+      },
+      "gemini-omni-flash-1-2-upscale": {
+        "fal_id": "google/gemini-omni-flash/v1.2/upscale",
+        "best_for": "Gemini Omni Flash 1.2 Upscale: porta video fino a 15 s a 1080p o 4K, con istruzione testuale per guidare il risultato. ATTENZIONE: usa `resolution` (non upscale_factor) e un campo prompt segnato come obbligatorio, che lo script attuale non invia.",
+        "default_args": {
+          "resolution": "1080p"
+        },
+        "unit_price_per_second_usd": 0.041,
+        "price_last_verified": "2026-12-10",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.041,
+          "by_resolution": {
+            "720p": 0.041,
+            "1080p": 0.041,
+            "4K": 0.1638
+          },
+          "note": "Prezzo al secondo di output, dipende da origine e destinazione: 360p→720p e 720p→1080p $0,041; 360p→1080p $0,0819; 720p o 1080p→4K $0,1638. La destinazione deve superare l'origine.",
+          "verified": "2026-12-10"
+        }
       }
     }
   },
@@ -999,7 +1194,7 @@
               "usd": 1.36
             }
           ],
-          "verified": "2026-11-09"
+          "verified": "2026-12-10"
         }
       },
       "bria-upscale-exact": {
@@ -1039,17 +1234,45 @@
           "note": "$0,001 per megapixel di output (1024×1024), arrotondato al megapixel intero successivo: es. output 4096×2304 = 9 MP = $0,009. Fattore di scala e risoluzione massima non indicati; nome del campo immagine (image_url) non confermato, quindi default_args è vuoto.",
           "verified": "2026-12-05"
         }
+      },
+      "nano-banana-3-upsample": {
+        "fal_id": "google/nano-banana-3/upsample",
+        "best_for": "Nano Banana 3 Upsample: ingrandisce immagini fino a 4K o 8K migliorando dettagli e texture, guidato da un prompt. ATTENZIONE: richiede prompt e un elenco di immagini (Image URLs), mentre lo script attuale invia solo image_url e upscale_factor.",
+        "default_args": {
+          "resolution": "4K"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "tokens",
+          "usd": null,
+          "note": "Fatturazione a token: input testo e immagine $1,764/1M, output testo e ragionamento $8,823/1M, output immagine $35,294/1M. Nessun costo per immagine indicato; cambia molto con `resolution`. Default di resolution 2K; la pagina fal.ai/nano-banana-3 indica 4K e 8K per l'upscale.",
+          "verified": "2026-12-10"
+        }
       }
     }
   },
   "recently_added": {
     "_doc": "Endpoint ids already reviewed from fal.ai/explore/recently-added, so the daily task only looks at new ones.",
     "seen": [
+      "alibaba/happy-wan/edit-video",
+      "alibaba/happy-wan/extend-video",
+      "alibaba/happy-wan/image-to-video",
+      "alibaba/happy-wan/prime/image-to-video",
+      "alibaba/happy-wan/prime/reference-to-video",
+      "alibaba/happy-wan/prime/text-to-video",
+      "alibaba/happy-wan/reference-to-video",
+      "alibaba/happy-wan/text-to-video",
+      "alibaba/happy-wan/us/prime/extend-video",
+      "alibaba/happy-wan/us/prime/image-to-video",
+      "alibaba/happy-wan/us/prime/reference-to-video",
+      "alibaba/happy-wan/us/prime/text-to-video",
       "baidu/unlimited-svg",
       "blackforestlabs/flux-3.1/edit-image",
       "blackforestlabs/flux-3.1/fast/edit-image",
       "blackforestlabs/flux-3.1/fast/text-to-image",
+      "blackforestlabs/flux-3.1/reference-to-video",
       "blackforestlabs/flux-3.1/text-to-image",
+      "blackforestlabs/flux-3.1/text-to-video",
       "blackforestlabs/flux-3/edit-image",
       "blackforestlabs/flux-3/klein/base/edit-image/lora",
       "blackforestlabs/flux-3/klein/base/text-to-image/lora",
@@ -1085,10 +1308,19 @@
       "fal-ai/rife/exr",
       "fal-ai/vidu/q4/image-to-video",
       "fal-ai/vidu/q4/reference-to-video",
+      "google/gemini-omni-flash/v1.2/edit",
+      "google/gemini-omni-flash/v1.2/image-to-video",
+      "google/gemini-omni-flash/v1.2/reference-to-video",
+      "google/gemini-omni-flash/v1.2/upscale",
       "google/nano-banana-2.1",
       "google/nano-banana-2.1/edit",
       "google/nano-banana-3",
+      "google/nano-banana-3/dense-perception",
+      "google/nano-banana-3/edit",
+      "google/nano-banana-3/layer-decomposition",
+      "google/nano-banana-3/segment",
       "google/nano-banana-3/svg-layering",
+      "google/nano-banana-3/upsample",
       "google/nano-banana-3/video-to-image",
       "heygen/avatar-6/identity-to-video",
       "heygen/avatar-6/image-to-video",
@@ -1162,10 +1394,15 @@
       "mureka/api/generate/lyrics-video",
       "mureka/api/generate/podcast",
       "mureka/api/generate/song",
+      "openai/gpt-image-2.6/flare/edit",
+      "openai/gpt-image-2.6/flare/text-to-image",
+      "openai/gpt-image-2.6/sunburst/edit",
+      "openai/gpt-image-2.6/sunburst/text-to-image",
       "openimaginglab/flashvsr-plus",
       "pixverse/v6/max/image-to-video",
       "pixverse/v6/max/text-to-video",
       "recast-pro",
+      "recraft/remove-background",
       "recraft/v4.1/flash/v2/text-to-image",
       "recraft/vectorize/pro",
       "rife/exr",
@@ -1190,6 +1427,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-09"
+    "last_checked": "2026-12-10"
   }
 }

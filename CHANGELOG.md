@@ -1,5 +1,54 @@
 # Changelog del registro
 
+## 2026-12-10
+
+fal.ai/explore/recently-added restituiva ancora una copia salvata del 27 ottobre. La sezione "Recently Added" di oggi è stata letta da `fal.ai/explore?categories=image-to-video`: mostra 8 modelli, tutti nuovi. Altri modelli mancanti dal registro (Nano Banana 3, GPT Image 2.6, HappyWan, Gemini Omni Flash 1.2) sono stati trovati con la ricerca web. L'elenco completo non era leggibile, quindi potrebbe essere sfuggito qualche modello uscito nelle ultime settimane.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**image**
+- `nano-banana-3-edit` (google/nano-banana-3/edit): a token, stesse tariffe di `nano-banana-3` (`usd: null`). Parametri non verificati, `default_args` vuoto.
+- `gpt-image-2-6-flare` e `gpt-image-2-6-flare-edit` (openai/gpt-image-2.6/flare): a token, output immagine $30/1M, input $8/1M (`usd: null`).
+- `gpt-image-2-6-sunburst` e `gpt-image-2-6-sunburst-edit` (openai/gpt-image-2.6/sunburst): stesse tariffe, più precisi e più lenti.
+
+**video_image_to_video**
+- `happy-wan` (alibaba/happy-wan/image-to-video): $0,05/s (480p), $0,10/s (720p), $0,20/s (1080p), audio incluso, fino a 45 s. Promo -50% fino al 14/12/2026, non considerata.
+- `happy-wan-prime` (alibaba/happy-wan/prime/image-to-video): $0,068/s (480p), $0,14/s (720p), $0,28/s (1080p).
+- `happy-wan-us-prime` (alibaba/happy-wan/us/prime/image-to-video): stessi prezzi, endpoint USA.
+- `gemini-omni-flash-1-2` (google/gemini-omni-flash/v1.2/image-to-video): $0,0273/s (360p), $0,0819/s (720p), $0,1229/s (1080p), $0,2457/s (4K), audio incluso, 3-15 s.
+
+**upscale_video**
+- `gemini-omni-flash-1-2-upscale` (google/gemini-omni-flash/v1.2/upscale): $0,041/s (da 720p a 1080p), $0,0819/s (da 360p a 1080p), $0,1638/s (a 4K); video fino a 15 s.
+
+**upscale_image**
+- `nano-banana-3-upsample` (google/nano-banana-3/upsample): fino a 8K, a token (`usd: null`); output `images[0].url`.
+
+### Voci aggiornate
+- `nano-banana-3`: ora sono noti i parametri; `default_args` = aspect_ratio auto, resolution 2K, num_images 1. Prezzo invariato.
+
+### Limiti dello script media-gen
+- `generate.py` invia sempre l'immagine come `image_url`. `happy-wan`, `happy-wan-prime`, `happy-wan-us-prime` e il già presente `kling-v4` usano `start_image_url`: l'immagine rischia di essere ignorata e la clip pagata lo stesso.
+- `gemini-omni-flash-1-2-upscale` e `nano-banana-3-upsample` richiedono un prompt e usano `resolution` invece di `upscale_factor`: con lo script attuale probabilmente falliscono.
+
+### Da riprovare al prossimo controllo
+- blackforestlabs/flux-3.1/image-to-video e kling/v4/flash/image-to-video: pagine non raggiungibili da questa esecuzione. Non aggiunti né al registro né a `seen`.
+
+### Prezzi ricontrollati (nessuna variazione)
+- `nano-banana-pro`: $0,15 a 1K/2K, $0,30 a 4K (pagina letta oggi).
+- `nano-banana-pro-edit`: $0,15 confermato su fal.ai/pricing (copia del 9 dicembre); 4K il doppio.
+- `gpt-image-2`: tariffe a token confermate (copia del 10 dicembre). La pagina ora usa l'id `openai/gpt-image-2`; `fal_id` non modificato.
+- `topaz-image`: $0,08 / $0,16 / $0,32 / $1,36 (copia del 9 dicembre).
+- `seedance-2-pro`: confermata solo la tariffa a token da cui derivano i prezzi ($0,014 per 1.000 token, copia del 9 dicembre); i valori al secondo non sono stati riletti su una pagina aggiornata.
+
+### Scartati per categoria
+- Text-to-video: alibaba/happy-wan/text-to-video, alibaba/happy-wan/prime/text-to-video, alibaba/happy-wan/us/prime/text-to-video, blackforestlabs/flux-3.1/text-to-video.
+- Reference-to-video (riferimenti multipli, non frame iniziale): alibaba/happy-wan/reference-to-video, alibaba/happy-wan/prime/reference-to-video, alibaba/happy-wan/us/prime/reference-to-video, blackforestlabs/flux-3.1/reference-to-video, google/gemini-omni-flash/v1.2/reference-to-video.
+- Video-to-video: alibaba/happy-wan/edit-video, alibaba/happy-wan/extend-video, alibaba/happy-wan/us/prime/extend-video, google/gemini-omni-flash/v1.2/edit.
+- Altro: google/nano-banana-3/segment (ritaglio oggetti), google/nano-banana-3/layer-decomposition (scomposizione in livelli), google/nano-banana-3/dense-perception (segmentazione e profondità), recraft/remove-background (rimozione sfondo).
+
+### Proposte
+- Vedi la proposta del 2026-12-10 in "## Proposte": valutare `gemini-omni-flash-1-2` come default di `video_image_to_video`. Per `nano-banana-3` ora ci sono l'endpoint edit e i valori dei parametri: manca solo misurare il costo reale.
+
 ## 2026-12-09
 
 fal.ai/explore/recently-added non era leggibile in versione aggiornata: WebFetch restituiva solo una copia salvata del 27 ottobre (tutti modelli già visti) e la pagina `?page=1` richiedeva un permesso che in un'esecuzione automatica non arriva. È stata usata la sezione "Recently Added" di fal.ai/models (letta in diretta), che mostra solo 8 modelli, tutti nuovi; a questi si aggiunge `google/nano-banana-3` (text-to-image), trovato con una ricerca. I controlli del 2026-12-06 e 2026-12-07 ("nessuna novità") potrebbero aver letto la stessa copia vecchia e quindi aver perso modelli usciti in quei giorni.
@@ -216,3 +265,4 @@ Vedi sotto: Nano Banana 2.1 per "image" e Vidu Q4 per "video_image_to_video".
 - **2026-11-13, image: valutare `nano-banana-2-1` come default al posto di `nano-banana-pro`.** È il modello Google più recente, forte sul testo nelle immagini e sui formati larghi, e costa molto meno: ~$0,059 a 2K contro $0,15 (4K: $0,134 contro $0,30). Da provare prima su qualche prompt realistico, perché la qualità fotografica rispetto al Pro non è verificata.
 - **2026-11-13, video_image_to_video: valutare `vidu-q4` al posto di `seedance-2-pro`.** Audio nativo, fino a 4K e 16 s, a $0,084/s a 1080p contro $0,682/s (circa 8 volte meno: clip 5 s ~$0,42 contro ~$3,41). Da confrontare sulla qualità del movimento prima di cambiare.
 - **2026-12-09, image: valutare `nano-banana-3` come default al posto di `nano-banana-pro`.** È il successore diretto di Nano Banana Pro: output fino a 8K (il Pro arriva a 4K), sfondi trasparenti, controllo di colori e font. Prezzo: il Pro costa $0,15 a immagine ($0,30 a 4K); Nano Banana 3 è a token con lo stesso prezzo dell'output immagine di Nano Banana 2.1 ($35,294/1M), ma fal non pubblica un costo per immagine, quindi va misurato con una generazione di prova a 2K. Prima di cambiare servono anche l'endpoint edit (non ancora nel registro) e i valori ammessi di `aspect_ratio` e `resolution`.
+- **2026-12-10, video_image_to_video: valutare `gemini-omni-flash-1-2` come default al posto di `seedance-2-pro`.** Audio nativo, frame finale opzionale, fino a 4K e 15 s, a $0,1229/s a 1080p contro $0,682/s (circa 5,5 volte meno: clip 5 s ~$0,61 contro ~$3,41). Usa `image_url`, quindi è compatibile con lo script attuale. `vidu-q4` resta più economico ($0,084/s a 1080p). La qualità non è verificata: conviene confrontare i tre sulla stessa immagine prima di cambiare.
