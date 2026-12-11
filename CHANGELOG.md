@@ -1,5 +1,34 @@
 # Changelog del registro
 
+## 2026-12-11
+
+fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (tutti modelli già visti). I modelli nuovi sono stati presi dalla sezione "Recently Added" di fal.ai/models e dal banner in cima alla stessa pagina (FLUX 3 Max Image to Video); `flux-3/image-to-video` e la sua modalità draft, mai entrati nel registro, sono emersi da una ricerca sullo stesso tema. Ripresi anche i due modelli rimasti in sospeso ieri.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**video_image_to_video**
+- `flux-3-max-video` (blackforestlabs/flux-3-max/image-to-video): $0,17/s (720p), $0,29/s (1080p), $0,40/s (2K), $0,80/s (4K); audio nativo, frame finale opzionale, 5-20 s. Campo immagine `image_url`.
+- `flux-3-video` (blackforestlabs/flux-3/image-to-video): $0,17/s (720p), $0,29/s (1080p), $0,32/s (1440p), $0,47/s (4K); audio nativo, 5-20 s.
+- `flux-3-video-draft` (blackforestlabs/flux-3/image-to-video/draft): $0,06/s, solo 720p; anteprima economica.
+- `flux-3-1-video` (blackforestlabs/flux-3.1/image-to-video): $0,12/s (720p), $0,22/s (1080p), $0,28/s (1440p), $0,41/s (4K); audio incluso, 5-20 s. Era in sospeso dal 2026-12-10.
+- `flux-3-1-video-fast` (blackforestlabs/flux-3.1/fast/image-to-video): $0,10/s (720p), $0,20/s (1080p), $0,26/s (1440p), $0,39/s (4K).
+- `kling-v4-flash` (kling/v4/flash/image-to-video): $0,094/s, solo 720p, 3-20 s. Era in sospeso dal 2026-12-10.
+- Per tutti i FLUX la generazione avviene a 720p: le risoluzioni superiori sono ottenute con un upscale.
+
+### Limiti dello script media-gen
+- `kling-v4-flash` usa `start_image_url` come `kling-v4` e gli HappyWan: con `generate.py` l'immagine rischia di essere ignorata. I modelli FLUX usano `image_url` e sono compatibili.
+
+### Prezzi ricontrollati
+- Nessuno: nessun modello ha `pricing.verified` più vecchio di 30 giorni (i più vecchi sono del 2026-11-13, 28 giorni fa).
+
+### Scartati per categoria
+- Text-to-video: blackforestlabs/flux-3.1/fast/text-to-video.
+- Reference-to-video: blackforestlabs/flux-3.1/fast/reference-to-video.
+- Altro (più fotogrammi chiave, non un singolo frame iniziale): blackforestlabs/flux-3/keyframes-to-video, blackforestlabs/flux-3/keyframes-to-video/draft, blackforestlabs/flux-3/first-last-frame-to-video.
+
+### Proposte
+- Nessuna nuova proposta. `flux-3-max-video` costa $0,29/s a 1080p contro $0,682/s di `seedance-2-pro`, ma è più caro di `gemini-omni-flash-1-2` ($0,1229/s, già proposto) e la qualità non è verificata: conviene includerlo nel confronto sulla stessa immagine.
+
 ## 2026-12-10
 
 fal.ai/explore/recently-added restituiva ancora una copia salvata del 27 ottobre. La sezione "Recently Added" di oggi è stata letta da `fal.ai/explore?categories=image-to-video`: mostra 8 modelli, tutti nuovi. Altri modelli mancanti dal registro (Nano Banana 3, GPT Image 2.6, HappyWan, Gemini Omni Flash 1.2) sono stati trovati con la ricerca web. L'elenco completo non era leggibile, quindi potrebbe essere sfuggito qualche modello uscito nelle ultime settimane.

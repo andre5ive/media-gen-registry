@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-10",
+  "last_updated": "2026-12-11",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -1027,6 +1027,151 @@
           "note": "Le immagini di input non si pagano; token di input $1,50/1M. In resolution il 4K si scrive '4k' minuscolo.",
           "verified": "2026-12-10"
         }
+      },
+      "flux-3-max-video": {
+        "fal_id": "blackforestlabs/flux-3-max/image-to-video",
+        "best_for": "FLUX 3 Max (Black Forest Labs, post-addestrato da fal): versione migliorata di FLUX 3 Video con più aderenza al prompt, qualità visiva superiore e latenza più bassa. Audio nativo, frame finale opzionale (end_image_url), 5-20 s, generazione a 720p con upscale fino a 4K. Campo immagine image_url, compatibile con lo script.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p",
+          "aspect_ratio": "auto",
+          "generate_audio": true
+        },
+        "unit_price_per_second_usd": 0.29,
+        "price_last_verified": "2026-12-11",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.29,
+          "by_resolution": {
+            "720p": 0.17,
+            "1080p": 0.29,
+            "2K": 0.4,
+            "4K": 0.8
+          },
+          "extras": "Audio nativo incluso",
+          "verified": "2026-12-11",
+          "note": "Sopra 720p il video è generato a 720p e poi upscalato. reasoning_level 'high' (default) espande il prompt ed è più lento."
+        }
+      },
+      "flux-3-video": {
+        "fal_id": "blackforestlabs/flux-3/image-to-video",
+        "best_for": "FLUX 3 Video (Black Forest Labs): image-to-video di punta con movimento coerente, adatto anche a stili e lipsync. Audio nativo, 5-20 s, generazione a 720p con upscale fino a 4K. Campo immagine image_url. FLUX 3 Max costa uguale a 720p e 1080p ed è dichiarato migliore: preferire quello.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p",
+          "aspect_ratio": "auto",
+          "generate_audio": true
+        },
+        "unit_price_per_second_usd": 0.29,
+        "price_last_verified": "2026-12-11",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.29,
+          "by_resolution": {
+            "720p": 0.17,
+            "1080p": 0.29,
+            "1440p": 0.32,
+            "2160p": 0.47
+          },
+          "extras": "Audio nativo incluso",
+          "verified": "2026-12-11",
+          "note": "Sopra 720p il video è generato a 720p e poi upscalato."
+        }
+      },
+      "flux-3-video-draft": {
+        "fal_id": "blackforestlabs/flux-3/image-to-video/draft",
+        "best_for": "FLUX 3 Video in modalità draft: anteprima rapida ed economica a 720p con audio, 5-20 s, per provare prompt e movimento prima del render finale. Campo immagine image_url. Restituisce anche draft_cache per l'endpoint draft-enhance (non gestito dallo script).",
+        "default_args": {
+          "duration": 5,
+          "aspect_ratio": "auto",
+          "generate_audio": true
+        },
+        "unit_price_per_second_usd": 0.06,
+        "price_last_verified": "2026-12-11",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.06,
+          "by_resolution": {
+            "720p": 0.06
+          },
+          "extras": "Audio incluso",
+          "verified": "2026-12-11",
+          "note": "Solo 720p, nessun parametro resolution."
+        }
+      },
+      "flux-3-1-video": {
+        "fal_id": "blackforestlabs/flux-3.1/image-to-video",
+        "best_for": "FLUX 3.1 Video (Black Forest Labs, il più recente): anima un'immagine iniziale in un video con audio, 5-20 s, generazione a 720p con upscale fino a 4K. Campo immagine image_url, compatibile con lo script.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p",
+          "aspect_ratio": "auto"
+        },
+        "unit_price_per_second_usd": 0.22,
+        "price_last_verified": "2026-12-11",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.22,
+          "by_resolution": {
+            "720p": 0.12,
+            "1080p": 0.22,
+            "1440p": 0.28,
+            "2160p": 0.41
+          },
+          "extras": "Audio incluso (nessun parametro per disattivarlo)",
+          "verified": "2026-12-11",
+          "note": "Sopra 720p il video è generato a 720p e poi upscalato."
+        }
+      },
+      "flux-3-1-video-fast": {
+        "fal_id": "blackforestlabs/flux-3.1/fast/image-to-video",
+        "best_for": "FLUX 3.1 Video Fast: modalità veloce e più economica di FLUX 3.1 Video per volumi alti; audio incluso, 5-20 s, fino a 4K (upscale da 720p). Campo immagine image_url, compatibile con lo script.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p",
+          "aspect_ratio": "auto"
+        },
+        "unit_price_per_second_usd": 0.2,
+        "price_last_verified": "2026-12-11",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.2,
+          "by_resolution": {
+            "720p": 0.1,
+            "1080p": 0.2,
+            "1440p": 0.26,
+            "2160p": 0.39
+          },
+          "extras": "Audio incluso (nessun parametro per disattivarlo)",
+          "verified": "2026-12-11",
+          "note": "Sopra 720p il video è generato a 720p e poi upscalato."
+        }
+      },
+      "kling-v4-flash": {
+        "fal_id": "kling/v4/flash/image-to-video",
+        "best_for": "Kling 4.0 Flash: versione veloce ed economica di Kling 4.0, solo 720p, 3-20 s, prompt facoltativo. Buona per bozze e clip brevi a basso costo. ATTENZIONE: il campo immagine è start_image_url e non image_url: lo script attuale invia image_url, quindi la chiamata rischia di fallire o ignorare l'immagine.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "720p"
+        },
+        "unit_price_per_second_usd": 0.094,
+        "price_last_verified": "2026-12-11",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.094,
+          "by_resolution": {
+            "720p": 0.094
+          },
+          "extras": "Nessun parametro audio documentato",
+          "verified": "2026-12-11",
+          "note": "Nessun aspect_ratio: segue l'immagine (rapporto tra 0,40 e 2,50)."
+        }
       }
     }
   },
@@ -1267,13 +1412,23 @@
       "alibaba/happy-wan/us/prime/reference-to-video",
       "alibaba/happy-wan/us/prime/text-to-video",
       "baidu/unlimited-svg",
+      "blackforestlabs/flux-3-max/image-to-video",
       "blackforestlabs/flux-3.1/edit-image",
       "blackforestlabs/flux-3.1/fast/edit-image",
+      "blackforestlabs/flux-3.1/fast/image-to-video",
+      "blackforestlabs/flux-3.1/fast/reference-to-video",
       "blackforestlabs/flux-3.1/fast/text-to-image",
+      "blackforestlabs/flux-3.1/fast/text-to-video",
+      "blackforestlabs/flux-3.1/image-to-video",
       "blackforestlabs/flux-3.1/reference-to-video",
       "blackforestlabs/flux-3.1/text-to-image",
       "blackforestlabs/flux-3.1/text-to-video",
       "blackforestlabs/flux-3/edit-image",
+      "blackforestlabs/flux-3/first-last-frame-to-video",
+      "blackforestlabs/flux-3/image-to-video",
+      "blackforestlabs/flux-3/image-to-video/draft",
+      "blackforestlabs/flux-3/keyframes-to-video",
+      "blackforestlabs/flux-3/keyframes-to-video/draft",
       "blackforestlabs/flux-3/klein/base/edit-image/lora",
       "blackforestlabs/flux-3/klein/base/text-to-image/lora",
       "blackforestlabs/flux-3/klein/base/trainer",
@@ -1346,6 +1501,7 @@
       "ideogram/vector/text-to-vector",
       "kandinsky/image-sr/v2",
       "kandinsky/video-sr/v2",
+      "kling/v4/flash/image-to-video",
       "kling/v4/image-to-image",
       "kling/v4/image-to-video",
       "kling/v4/long-image",
@@ -1427,6 +1583,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-10"
+    "last_checked": "2026-12-11"
   }
 }
