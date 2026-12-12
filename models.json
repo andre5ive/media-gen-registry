@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-12",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -1172,6 +1172,104 @@
           "verified": "2026-12-11",
           "note": "Nessun aspect_ratio: segue l'immagine (rapporto tra 0,40 e 2,50)."
         }
+      },
+      "minimax-h3": {
+        "fal_id": "minimax/h3/image-to-video",
+        "best_for": "MiniMax H3: modello video open-weight, anima l'immagine come primo frame (frame finale opzionale con end_image_url), aspetto segue l'immagine. Economico anche ad alta risoluzione: 2K e 4K sono upscale di una generazione nativa a 768P. Campo immagine image_url, compatibile con lo script. Buono per consegne sopra i 768p a basso costo.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "2K",
+          "prompt_expansion_mode": "balanced"
+        },
+        "unit_price_per_second_usd": 0.13,
+        "price_last_verified": "2026-12-12",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.13,
+          "by_resolution": {
+            "480P": 0.05,
+            "768P": 0.06,
+            "2K": 0.13,
+            "4K": 0.16
+          },
+          "extras": "Nessuna generazione audio: target_audio_url opzionale sostituisce la colonna sonora",
+          "verified": "2026-12-12",
+          "note": "Prezzi dalla pagina del modello (copia salvata del 26 ottobre 2026) e dal confronto fal H3 vs H3 Max (prezzi al 31 agosto 2026), concordanti; la pagina API non riporta cifre. Valori di resolution in maiuscolo (480P, 768P, 2K, 4K)."
+        }
+      },
+      "minimax-h3-max": {
+        "fal_id": "minimax/h3-max/image-to-video",
+        "best_for": "MiniMax H3 Max: variante di H3 post-addestrata da fal, migliore aderenza al prompt ed estetica più curata, inferenza veloce. Massimo 1080P (refinement da 768P nativo). Campo immagine image_url, frame finale opzionale. Adatto a iterazioni e batch rapidi a basso costo.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "768P",
+          "prompt_expansion_mode": "balanced"
+        },
+        "unit_price_per_second_usd": 0.08,
+        "price_last_verified": "2026-12-12",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.08,
+          "by_resolution": {
+            "480P": 0.05,
+            "768P": 0.08,
+            "1080P": 0.16
+          },
+          "extras": "Nessuna generazione audio: target_audio_url opzionale sostituisce la colonna sonora",
+          "verified": "2026-12-12",
+          "note": "Prezzi dopo la fine della promo del 31 ottobre, dalla pagina del modello (copia salvata del 27 ottobre 2026) e dal confronto fal H3 vs H3 Max; la pagina API non riporta cifre. prompt_expansion_mode è obbligatorio."
+        }
+      },
+      "seedance-2-5": {
+        "fal_id": "bytedance/seedance-2.5/image-to-video",
+        "best_for": "Seedance 2.5 (ByteDance): successore di Seedance 2.0, clip da 4 a 30 s, fino a 4K, audio nativo con lip-sync multilingua, frame finale opzionale (end_image_url). Campo immagine image_url, compatibile con lo script. Costa più di seedance-2-pro a pari risoluzione: usarlo quando servono durate lunghe o 4K.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "720p",
+          "generate_audio": true
+        },
+        "unit_price_per_second_usd": 0.473,
+        "price_last_verified": "2026-12-12",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.473,
+          "by_resolution": {
+            "480p": 0.2205,
+            "720p": 0.473,
+            "1080p": 1.164,
+            "4k": 1.84
+          },
+          "extras": "Audio incluso (stesso prezzo con o senza)",
+          "verified": "2026-12-12",
+          "note": "Prezzi dalla pagina fal.ai/seedance-2.5 (aggiornata il 25 novembre 2026), tabella unica per il modello; la fatturazione reale è a token. La pagina API del singolo endpoint non riporta cifre."
+        }
+      },
+      "seedance-2-5-us": {
+        "fal_id": "bytedance/seedance-2.5/us/image-to-video",
+        "best_for": "Seedance 2.5 US (ByteDance, hosting negli Stati Uniti): successore di Seedance 2.0, clip da 4 a 30 s, fino a 4K, audio nativo con lip-sync multilingua, frame finale opzionale (end_image_url). Campo immagine image_url, compatibile con lo script. Costa più di seedance-2-pro a pari risoluzione: usarlo quando servono durate lunghe o 4K.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "720p",
+          "generate_audio": true
+        },
+        "unit_price_per_second_usd": 0.473,
+        "price_last_verified": "2026-12-12",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.473,
+          "by_resolution": {
+            "480p": 0.2205,
+            "720p": 0.473,
+            "1080p": 1.164
+          },
+          "extras": "Audio sincronizzato opzionale",
+          "verified": "2026-12-12",
+          "note": "Prezzi dalla pagina del modello (copia salvata del 26 ottobre 2026), uguali a quelli standard secondo fal.ai/seedance-2.5; a token: ~$0,0214/1.000 token (480p, 720p), ~$0,0234/1.000 token (1080p). Parametri presunti uguali a seedance-2-5 (la pagina non mostra i nomi API); 4K dichiarato ma senza prezzo sulla pagina US."
+        }
       }
     }
   },
@@ -1448,6 +1546,8 @@
       "bytedance/seedance-2.5/flash/image-to-video",
       "bytedance/seedance-2.5/flash/reference-to-video",
       "bytedance/seedance-2.5/flash/text-to-video",
+      "bytedance/seedance-2.5/image-to-video",
+      "bytedance/seedance-2.5/us/image-to-video",
       "bytedance/seedream/v5.5/edit",
       "bytedance/seedream/v5.5/layerize",
       "bytedance/seedream/v5.5/text-to-image",
@@ -1542,9 +1642,12 @@
       "minimax/h3-image/highspeed/text-to-image",
       "minimax/h3-image/text-to-image",
       "minimax/h3-max-turbo/extend-video",
+      "minimax/h3-max/image-to-video",
       "minimax/h3-max/recast",
       "minimax/h3-max/reframe-video",
       "minimax/h3-max/relight",
+      "minimax/h3-max/text-to-video",
+      "minimax/h3/image-to-video",
       "mureka/api/generate/instrumental",
       "mureka/api/generate/lyrics",
       "mureka/api/generate/lyrics-video",
@@ -1583,6 +1686,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-11"
+    "last_checked": "2026-12-12"
   }
 }

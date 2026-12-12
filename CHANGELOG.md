@@ -1,5 +1,27 @@
 # Changelog del registro
 
+## 2026-12-12
+
+fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre. La sezione "Recently Added" di fal.ai/explore (letta oggi) contiene gli stessi 8 modelli di ieri, già visti. I modelli nuovi vengono dal carosello in evidenza della stessa pagina: MiniMax H3, MiniMax H3 Max e Seedance 2.5 US non erano mai entrati nel registro. La versione globale di Seedance 2.5 image-to-video è stata aggiunta insieme alla versione US. Non sono modelli usciti oggi: sono disponibili su fal almeno da fine ottobre.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**video_image_to_video**
+- `minimax-h3` (minimax/h3/image-to-video): $0,05/s (480P), $0,06/s (768P), $0,13/s (2K), $0,16/s (4K). 2K e 4K sono upscale da 768P. Niente audio generato. Usa `image_url`.
+- `minimax-h3-max` (minimax/h3-max/image-to-video): $0,05/s (480P), $0,08/s (768P), $0,16/s (1080P). Variante post-addestrata, più fedele al prompt. Usa `image_url`.
+- `seedance-2-5` (bytedance/seedance-2.5/image-to-video): $0,2205/s (480p), $0,473/s (720p), $1,164/s (1080p), $1,84/s (4K). Audio incluso, 4-30 s, frame finale opzionale.
+- `seedance-2-5-us` (bytedance/seedance-2.5/us/image-to-video): stessi prezzi (4K senza prezzo sulla pagina US), hosting negli Stati Uniti.
+- I prezzi MiniMax vengono da copie salvate della pagina (26-27 ottobre) e da un articolo fal di settembre: sono concordanti, ma non sono stati letti su una pagina aggiornata oggi. Le pagine API non riportano cifre.
+
+### Prezzi ricontrollati
+- Nessuno: nessun modello ha `pricing.verified` più vecchio di 30 giorni (i più vecchi sono del 2026-11-13, 29 giorni fa). Da domani le voci del 2026-11-13 entrano nel ricontrollo.
+
+### Scartati per categoria
+- Text-to-video: minimax/h3-max/text-to-video.
+
+### Proposte
+- Nessuna nuova proposta. `seedance-2-5` costa più di `seedance-2-pro` a pari risoluzione ($1,164/s contro $0,682/s a 1080p; $0,473/s contro $0,3034/s a 720p): conviene solo per clip oltre 15 s o in 4K. `minimax-h3` costa $0,13/s a 2K, ma `gemini-omni-flash-1-2` e `vidu-q4` sono già proposti a un prezzo simile o inferiore: conviene includerlo nel confronto sulla stessa immagine.
+
 ## 2026-12-11
 
 fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (tutti modelli già visti). I modelli nuovi sono stati presi dalla sezione "Recently Added" di fal.ai/models e dal banner in cima alla stessa pagina (FLUX 3 Max Image to Video); `flux-3/image-to-video` e la sua modalità draft, mai entrati nel registro, sono emersi da una ricerca sullo stesso tema. Ripresi anche i due modelli rimasti in sospeso ieri.
