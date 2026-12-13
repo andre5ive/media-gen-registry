@@ -1,5 +1,30 @@
 # Changelog del registro
 
+## 2026-12-13
+
+fal.ai/explore/recently-added restituisce di nuovo un elenco aggiornato (24 modelli, senza date). Nuovi rispetto a `seen`: i tre endpoint Magi-2 di Sand AI (usciti il 24 novembre 2026). `fal-ai/recast-pro` era già in `seen` come `recast-pro`: aggiunto l'id completo. La pagina 1 conteneva modelli già visti, quindi la pagina 2 non è stata letta.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**video_image_to_video**
+- `magi-2` (sand-ai/magi-2/image-to-video): $0,10/s, solo 1080p a 25 fps, audio incluso allo stesso prezzo, 4-30 s, frame finale opzionale. Clip da 5 s circa $0,50. Il campo immagine `image_url` è dedotto dal modulo della pagina: lo schema API non era leggibile.
+
+### Prezzi ricontrollati (nessuna variazione)
+- `nano-banana-2-1`: $0,040 (1K), $0,059 (2K), $0,134 (4K).
+- `nano-banana-2-1-edit`: $0,044 (1K), $0,063 (2K), $0,138 (4K).
+- `seedance-2-fast`: $0,2419/s a 720p.
+- `kling-v3-pro`: $0,112/s senza audio, $0,168/s con audio, $0,196/s con controllo voce.
+- `kling-v3-4k`: $0,42/s con o senza audio.
+- Le pagine lette sono copie salvate da fal del 26-27 ottobre 2026: i valori coincidono con il registro, ma non sono stati letti su una pagina aggiornata oggi. Restano da ricontrollare le altre voci del 2026-11-13 (tra cui `flux-3-edit`, `pixverse-v6-max`, `vidu-q4` e gli upscaler video).
+
+### Scartati per categoria
+- Text-to-video: sand-ai/magi-2/text-to-video.
+- Reference-to-video: sand-ai/magi-2/reference-to-video.
+- Video-to-video: fal-ai/recast-pro (trasferimento di movimento, già scartato come `recast-pro`).
+
+### Proposte
+- Nessuna nuova proposta. `magi-2` costa $0,10/s a 1080p con audio contro $0,682/s di `seedance-2-pro` (clip 5 s: ~$0,50 contro ~$3,41). Costa anche meno di `gemini-omni-flash-1-2` ($0,1229/s, già proposto), ma più di `vidu-q4` ($0,084/s). Mancano benchmark pubblici, quindi la qualità non è verificata: conviene includerlo nel confronto sulla stessa immagine, soprattutto per clip oltre 15 s.
+
 ## 2026-12-12
 
 fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre. La sezione "Recently Added" di fal.ai/explore (letta oggi) contiene gli stessi 8 modelli di ieri, già visti. I modelli nuovi vengono dal carosello in evidenza della stessa pagina: MiniMax H3, MiniMax H3 Max e Seedance 2.5 US non erano mai entrati nel registro. La versione globale di Seedance 2.5 image-to-video è stata aggiunta insieme alla versione US. Non sono modelli usciti oggi: sono disponibili su fal almeno da fine ottobre.

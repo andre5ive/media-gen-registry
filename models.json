@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-12",
+  "last_updated": "2026-12-13",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -73,8 +73,8 @@
             "2K": 0.059,
             "4K": 0.134
           },
-          "note": "Fatturazione a token (immagine in output $35,294/1M). Prezzi per immagine = stime indicate da fal con prompt breve e thinking medio.",
-          "verified": "2026-11-13"
+          "note": "Fatturazione a token (immagine in output $35,294/1M). Prezzi per immagine = stime indicate da fal con prompt breve e thinking medio. 2026-12-13: prezzi riconfermati sulla pagina del modello (copia salvata da fal del 26-27 ottobre 2026), nessuna variazione.",
+          "verified": "2026-12-13"
         }
       },
       "nano-banana-2-1-edit": {
@@ -94,8 +94,8 @@
             "2K": 0.063,
             "4K": 0.138
           },
-          "note": "Fatturazione a token; stime fal con due immagini 1K in input (ogni immagine in input ~ $0,002).",
-          "verified": "2026-11-13"
+          "note": "Fatturazione a token; stime fal con due immagini 1K in input (ogni immagine in input ~ $0,002). 2026-12-13: prezzi riconfermati sulla pagina del modello (copia salvata da fal del 26-27 ottobre 2026), nessuna variazione.",
+          "verified": "2026-12-13"
         }
       },
       "flux-3": {
@@ -710,7 +710,7 @@
         },
         "unit_price_per_second_usd": 0.2419,
         "pricing_note": "720p max. A 5s video is ~$1.21.",
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-13",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
@@ -718,7 +718,8 @@
           "by_resolution": {
             "720p": 0.2419
           },
-          "verified": "2026-11-13"
+          "verified": "2026-12-13",
+          "note": "2026-12-13: prezzi riconfermati sulla pagina del modello (copia salvata da fal del 26-27 ottobre 2026), nessuna variazione."
         }
       },
       "kling-v3-pro": {
@@ -729,14 +730,15 @@
         },
         "unit_price_per_second_usd": 0.168,
         "unit_price_per_second_usd_audio_off": 0.112,
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-13",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
           "usd": 0.168,
           "audio_off_usd": 0.112,
-          "verified": "2026-11-13",
-          "voice_control_usd": 0.196
+          "verified": "2026-12-13",
+          "voice_control_usd": 0.196,
+          "note": "2026-12-13: prezzi riconfermati sulla pagina del modello (copia salvata da fal del 26-27 ottobre 2026), nessuna variazione."
         }
       },
       "kling-v3-4k": {
@@ -746,13 +748,14 @@
           "duration": 5
         },
         "unit_price_per_second_usd": 0.42,
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-13",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
           "usd": 0.42,
-          "verified": "2026-11-13",
-          "extras": "Stesso prezzo con o senza audio"
+          "verified": "2026-12-13",
+          "extras": "Stesso prezzo con o senza audio",
+          "note": "2026-12-13: prezzi riconfermati sulla pagina del modello (copia salvata da fal del 26-27 ottobre 2026), nessuna variazione."
         }
       },
       "pixverse-v6-max": {
@@ -1270,6 +1273,26 @@
           "verified": "2026-12-12",
           "note": "Prezzi dalla pagina del modello (copia salvata del 26 ottobre 2026), uguali a quelli standard secondo fal.ai/seedance-2.5; a token: ~$0,0214/1.000 token (480p, 720p), ~$0,0234/1.000 token (1080p). Parametri presunti uguali a seedance-2-5 (la pagina non mostra i nomi API); 4K dichiarato ma senza prezzo sulla pagina US."
         }
+      },
+      "magi-2": {
+        "fal_id": "sand-ai/magi-2/image-to-video",
+        "best_for": "Sand AI Magi-2 (novembre 2026): clip fino a 30 s in un'unica ripresa a 1080p/25 fps con audio sincronizzato (dialoghi con lip sync, effetti, musica), frame finale opzionale e tagli di scena via timestamp nel prompt. Prezzo fisso basso ($0,10/s) anche con audio: utile per clip lunghe; qualità rispetto ai default non verificata.",
+        "default_args": {
+          "duration": 5
+        },
+        "unit_price_per_second_usd": 0.1,
+        "price_last_verified": "2026-12-13",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.1,
+          "by_resolution": {
+            "1080p": 0.1
+          },
+          "extras": "Audio incluso, stesso prezzo con o senza audio; solo 1080p; 4-30 s",
+          "verified": "2026-12-13",
+          "note": "Prezzo dalla pagina del modello letta oggi (\"1080p video costs $0.10 per second\"). Nome del campo immagine image_url dedotto dall'etichetta 'Image Url' del modulo: lo schema API non era leggibile. Durata, aspect_ratio e generate_audio confermati sulla pagina Magi-2, non sullo schema."
+        }
       }
     }
   },
@@ -1560,6 +1583,7 @@
       "fal-ai/kandinsky6-vsr",
       "fal-ai/kandinsky6-vsr/lite",
       "fal-ai/marigold-v2",
+      "fal-ai/recast-pro",
       "fal-ai/rife/exr",
       "fal-ai/vidu/q4/image-to-video",
       "fal-ai/vidu/q4/reference-to-video",
@@ -1665,6 +1689,9 @@
       "recraft/v4.1/flash/v2/text-to-image",
       "recraft/vectorize/pro",
       "rife/exr",
+      "sand-ai/magi-2/image-to-video",
+      "sand-ai/magi-2/reference-to-video",
+      "sand-ai/magi-2/text-to-video",
       "speridlabs/idol/max",
       "speridlabs/idol/max/turbo",
       "speridlabs/iris-z",
@@ -1686,6 +1713,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-12"
+    "last_checked": "2026-12-13"
   }
 }
