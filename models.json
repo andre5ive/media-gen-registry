@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-13",
+  "last_updated": "2026-12-14",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -128,8 +128,8 @@
           "by_resolution": {
             "1K": 0.048
           },
-          "note": "Solo prezzo 1K indicato; nome del campo immagine (image_urls) non confermato dalla pagina.",
-          "verified": "2026-11-13"
+          "note": "Solo prezzo 1K indicato ($0,048 per immagine 1K/1MP; il prezzo varia con la risoluzione). Campo immagine probabilmente image_urls (dedotto dal modulo, non dallo schema).",
+          "verified": "2026-12-14"
         }
       },
       "minimax-h3-image": {
@@ -767,7 +767,7 @@
           "generate_audio_switch": true
         },
         "unit_price_per_second_usd": 0.252,
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-14",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
@@ -779,31 +779,32 @@
             "1080p": 0.252
           },
           "note": "Prezzi con audio; senza audio: 360p $0,054, 540p $0,081, 720p $0,099, 1080p $0,198 al secondo. Multi-clip senza sovrapprezzo.",
-          "verified": "2026-11-13"
+          "verified": "2026-12-14"
         }
       },
       "vidu-q4": {
         "fal_id": "fal-ai/vidu/q4/image-to-video",
-        "best_for": "Vidu Q4: anima un'immagine in clip da 3-16 s con audio nativo (parlato ed effetti) fino a 4K. Adatto a still, prodotti e personaggi con dialoghi; molto economico.",
+        "best_for": "Vidu Q4: anima un'immagine in clip da 3-16 s con audio nativo (parlato ed effetti) fino a 4K. Adatto a still, prodotti e personaggi con dialoghi.",
         "default_args": {
           "duration": 5,
           "resolution": "1080p"
         },
-        "unit_price_per_second_usd": 0.084,
-        "price_last_verified": "2026-11-13",
+        "unit_price_per_second_usd": 0.12,
+        "price_last_verified": "2026-12-14",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
-          "usd": 0.084,
+          "usd": 0.12,
           "by_resolution": {
-            "540p": 0.0315,
-            "720p": 0.0665,
-            "1080p": 0.084,
-            "2K": 0.133,
-            "4K": 0.273
+            "540p": 0.045,
+            "720p": 0.095,
+            "1080p": 0.12,
+            "2K": 0.19,
+            "4K": 0.39
           },
           "extras": "Audio nativo incluso",
-          "verified": "2026-11-13"
+          "note": "Tariffe standard dal 1° dicembre 2026: la promozione -30% (1080p $0,084/s) è scaduta il 30 novembre 2026.",
+          "verified": "2026-12-14"
         }
       },
       "kandinsky6-pro": {
@@ -854,7 +855,7 @@
           "resolution": "720p"
         },
         "unit_price_per_second_usd": 0.03,
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-14",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
@@ -865,7 +866,7 @@
             "1080p": 0.14
           },
           "extras": "+$0,01 per immagine in input",
-          "verified": "2026-11-13"
+          "verified": "2026-12-14"
         }
       },
       "seedance-2-5-flash": {
@@ -1313,7 +1314,7 @@
           "above_1080p": 0.08,
           "note": "Price DOUBLES if output is 60fps. To stay on the cheaper tier, downconvert the source to 30fps before upscaling (the script's --fps flag does this). Gaia 2 output costs half."
         },
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-14",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
@@ -1324,7 +1325,7 @@
             "4K": 0.08
           },
           "note": "Fasce sulla risoluzione di output: fino a 720p, 720p-1080p, oltre 1080p. Il prezzo raddoppia a 60fps; Gaia 2 costa la metà.",
-          "verified": "2026-11-13"
+          "verified": "2026-12-14"
         }
       },
       "ltx-2-5-upscale": {
@@ -1713,6 +1714,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-13"
+    "last_checked": "2026-12-14"
   }
 }

@@ -1,5 +1,25 @@
 # Changelog del registro
 
+## 2026-12-14
+
+Nessun modello nuovo. fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). Anche le sezioni "Recently Added" di fal.ai/models e fal.ai/explore e il carosello in evidenza mostrano solo modelli già visti, e le note di rilascio fal (aggiornate al 12 dicembre) non annunciano modelli nuovi dopo il 10 dicembre.
+
+### Prezzi cambiati
+- `vidu-q4`: la promozione -30% è scaduta il 30 novembre 2026. Nuove tariffe al secondo: 540p $0,045 (era $0,0315), 720p $0,095 (era $0,0665), 1080p $0,12 (era $0,084), 2K $0,19 (era $0,133), 4K $0,39 (era $0,273). Clip 5 s a 1080p: ~$0,60 invece di ~$0,42. Tolto "molto economico" da `best_for`.
+
+### Prezzi ricontrollati (nessuna variazione)
+- `pixverse-v6-max`: con audio $0,081 / $0,099 / $0,135 / $0,252 al secondo (360p-1080p); senza audio $0,054 / $0,081 / $0,099 / $0,198.
+- `grok-imagine-1-5-lite`: $0,02/s (480p), $0,03/s (720p), $0,14/s (1080p), +$0,01 per immagine in input.
+- `topaz-video`: $0,01/s fino a 720p, $0,02/s fino a 1080p, $0,08/s oltre; doppio a 60 fps, Gaia 2 a metà prezzo.
+- `flux-3-edit`: $0,048 per immagine 1K (1 MP); la pagina dice che il prezzo varia con la risoluzione ma non dà le altre fasce. Letta da una copia salvata del 27 ottobre.
+- Restano da ricontrollare le altre voci del 2026-11-13: `minimax-h3-image` e varianti (4), `kandinsky6-pro`, `kandinsky6-lite`, `ltx-2-5-upscale`, `flashvsr-plus`, `kandinsky6-vsr`, `kandinsky6-vsr-lite`.
+
+### Scartati per categoria
+- Nessuno (nessun modello nuovo).
+
+### Proposte
+- Nessuna nuova proposta. Aggiornata la proposta del 2026-11-13 su `vidu-q4`: ora costa $0,12/s a 1080p contro $0,682/s di `seedance-2-pro` e $0,1229/s di `gemini-omni-flash-1-2`, quindi il vantaggio di prezzo su Gemini Omni Flash è quasi sparito.
+
 ## 2026-12-13
 
 fal.ai/explore/recently-added restituisce di nuovo un elenco aggiornato (24 modelli, senza date). Nuovi rispetto a `seen`: i tre endpoint Magi-2 di Sand AI (usciti il 24 novembre 2026). `fal-ai/recast-pro` era già in `seen` come `recast-pro`: aggiunto l'id completo. La pagina 1 conteneva modelli già visti, quindi la pagina 2 non è stata letta.
@@ -339,6 +359,6 @@ Vedi sotto: Nano Banana 2.1 per "image" e Vidu Q4 per "video_image_to_video".
 ## Proposte
 
 - **2026-11-13, image: valutare `nano-banana-2-1` come default al posto di `nano-banana-pro`.** È il modello Google più recente, forte sul testo nelle immagini e sui formati larghi, e costa molto meno: ~$0,059 a 2K contro $0,15 (4K: $0,134 contro $0,30). Da provare prima su qualche prompt realistico, perché la qualità fotografica rispetto al Pro non è verificata.
-- **2026-11-13, video_image_to_video: valutare `vidu-q4` al posto di `seedance-2-pro`.** Audio nativo, fino a 4K e 16 s, a $0,084/s a 1080p contro $0,682/s (circa 8 volte meno: clip 5 s ~$0,42 contro ~$3,41). Da confrontare sulla qualità del movimento prima di cambiare.
+- **2026-11-13, video_image_to_video: valutare `vidu-q4` al posto di `seedance-2-pro`.** Audio nativo, fino a 4K e 16 s, a $0,084/s a 1080p contro $0,682/s (circa 8 volte meno: clip 5 s ~$0,42 contro ~$3,41). Da confrontare sulla qualità del movimento prima di cambiare. *Aggiornamento 2026-12-14: la promozione è finita il 30 novembre; ora costa $0,12/s a 1080p (clip 5 s ~$0,60), sempre circa 5,7 volte meno di `seedance-2-pro` e poco meno di `gemini-omni-flash-1-2` ($0,1229/s).*
 - **2026-12-09, image: valutare `nano-banana-3` come default al posto di `nano-banana-pro`.** È il successore diretto di Nano Banana Pro: output fino a 8K (il Pro arriva a 4K), sfondi trasparenti, controllo di colori e font. Prezzo: il Pro costa $0,15 a immagine ($0,30 a 4K); Nano Banana 3 è a token con lo stesso prezzo dell'output immagine di Nano Banana 2.1 ($35,294/1M), ma fal non pubblica un costo per immagine, quindi va misurato con una generazione di prova a 2K. Prima di cambiare servono anche l'endpoint edit (non ancora nel registro) e i valori ammessi di `aspect_ratio` e `resolution`.
-- **2026-12-10, video_image_to_video: valutare `gemini-omni-flash-1-2` come default al posto di `seedance-2-pro`.** Audio nativo, frame finale opzionale, fino a 4K e 15 s, a $0,1229/s a 1080p contro $0,682/s (circa 5,5 volte meno: clip 5 s ~$0,61 contro ~$3,41). Usa `image_url`, quindi è compatibile con lo script attuale. `vidu-q4` resta più economico ($0,084/s a 1080p). La qualità non è verificata: conviene confrontare i tre sulla stessa immagine prima di cambiare.
+- **2026-12-10, video_image_to_video: valutare `gemini-omni-flash-1-2` come default al posto di `seedance-2-pro`.** Audio nativo, frame finale opzionale, fino a 4K e 15 s, a $0,1229/s a 1080p contro $0,682/s (circa 5,5 volte meno: clip 5 s ~$0,61 contro ~$3,41). Usa `image_url`, quindi è compatibile con lo script attuale. `vidu-q4` resta più economico ($0,084/s a 1080p; dal 2026-12-14 $0,12/s, quasi alla pari). La qualità non è verificata: conviene confrontare i tre sulla stessa immagine prima di cambiare.
