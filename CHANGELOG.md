@@ -1,5 +1,38 @@
 # Changelog del registro
 
+## 2026-12-15
+
+fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). I modelli nuovi vengono dalla sezione "Recently Added" di fal.ai/models: PixVerse V7 (uscito su fal oggi, 15 dicembre) e Kling 4.5 Preview. Dall'elenco Explore della stessa pagina è emerso anche Wan 3.0 Prime, mai entrato nel registro. Gli altri endpoint dell'elenco Explore non ancora in `seen` sono stati aggiunti a `seen` e scartati (elenco sotto).
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**video_image_to_video**
+- `pixverse-v7` (pixverse/v7/image-to-video): $0,03552/s (480p), $0,07104/s (720p), $0,14208/s (1080p), $0,2664/s (2K). Audio incluso senza sovrapprezzo, 3-60 s. Clip 5 s a 1080p ~$0,71. Campo immagine `image_url` dedotto dal modulo; `duration` e `resolution` dedotti da PixVerse V6 (schema non leggibile).
+- `kling-v4-5-preview` (kling/v4.5-preview/image-to-video): $0,049/s in modalità bozza 480p, $0,197/s a 1080p (anche la conversione bozza→1080p costa $0,197/s). 3-45 s, frame iniziale e/o finale. Clip 5 s a 1080p ~$0,985. Audio non menzionato.
+- `wan-3-prime` (alibaba/wan-3.0-prime/image-to-video): $0,068/s (480p), $0,14/s (720p), $0,28/s (1080p), audio generato, frame finale opzionale, 2-30 s. Parametri letti dallo schema.
+
+### Limiti dello script media-gen
+- `kling-v4-5-preview` e `wan-3-prime` usano `start_image_url` come `kling-v4` e gli HappyWan: con `generate.py` l'immagine rischia di essere ignorata. `pixverse-v7` dovrebbe usare `image_url` (compatibile), ma il nome non è confermato dallo schema.
+
+### Prezzi ricontrollati (nessuna variazione)
+- `kandinsky6-pro`: $1,40 a clip 5 s 480p a 50 step (20 step $0,58, 8 step $0,25); upscale 1080p totale $1,58, 4x $1,98.
+- `kandinsky6-lite`: $0,17 a clip 5 s 480p a 10 step.
+- `ltx-2-5-upscale`: $0,08/s (1080p), $0,30/s (4K), $1,20/s (8K) di video in input.
+- `flashvsr-plus`: $0,0005 per megapixel di output × frame; `temporal_compression` 2 raddoppia, 1 quadruplica.
+- `kandinsky6-vsr`: $0,00036 per megapixel × frame a 5 step. Corretti `best_for` e `default_args`: lo schema non ha un campo prompt (non serve), `upscale_factor` 2 / 2,25 (default) / 4, massimo 121 frame.
+- Le pagine lette sono copie salvate da fal (dal 28 novembre al 10 dicembre). Restano da ricontrollare le altre voci del 2026-11-13: `minimax-h3-image` e varianti (4) e `kandinsky6-vsr-lite`.
+
+### Scartati per categoria
+- Text-to-video: pixverse/v7/text-to-video, kling/v4.5-preview/text-to-video, blackforestlabs/flux-3-max/text-to-video, bytedance/seedance-2.5/us/text-to-video.
+- Reference-to-video: pixverse/v7/reference-to-video, minimax/h3-max/reference-to-video, bytedance/seedance-2.5/us/reference-to-video.
+- Video-to-video: kling/v4.5-preview/draft-to-video (bozza 480p → 1080p), minimax/h3-max/extend-video.
+- Lip sync: minimax/h3-max/lip-sync/image-to-video.
+- Realtime / world model: minimax/h3-max/director, minimax/h3-max/reference-director, robbyant/lingbot-world-2, alibaba/abot-world-0.
+- Altro (più fotogrammi chiave): blackforestlabs/flux-3-max/keyframes-to-video.
+
+### Proposte
+- Nessuna nuova proposta. `pixverse-v7` costa $0,142/s a 1080p con audio contro $0,682/s di `seedance-2-pro` (clip 5 s ~$0,71 contro ~$3,41) e arriva a 60 s e 2K; è appena uscito e la qualità non è verificata, quindi conviene aggiungerlo al confronto sulla stessa immagine con `gemini-omni-flash-1-2` ($0,1229/s) e `vidu-q4` ($0,12/s).
+
 ## 2026-12-14
 
 Nessun modello nuovo. fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). Anche le sezioni "Recently Added" di fal.ai/models e fal.ai/explore e il carosello in evidenza mostrano solo modelli già visti, e le note di rilascio fal (aggiornate al 12 dicembre) non annunciano modelli nuovi dopo il 10 dicembre.

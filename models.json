@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-15",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -815,7 +815,7 @@
           "generate_audio": true
         },
         "unit_price_per_second_usd": 0.28,
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-15",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
@@ -824,7 +824,7 @@
             "480p": 0.28
           },
           "note": "Derivato da $1,40 per clip 5 s 480p a 50 step. Con upscale a 1080p $1,58 a clip, upscale 4x $1,98. 20 step $0,58, 8 step $0,25.",
-          "verified": "2026-11-13"
+          "verified": "2026-12-15"
         }
       },
       "kandinsky6-lite": {
@@ -835,7 +835,7 @@
           "generate_audio": true
         },
         "unit_price_per_second_usd": 0.034,
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-15",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
@@ -844,7 +844,7 @@
             "480p": 0.034
           },
           "note": "Derivato da $0,17 per clip 5 s 480p a 10 step. Upscale a 1080p $0,34 a clip, 4x $0,69. Esempio di output nello schema sospetto (png): verificare con una chiamata reale.",
-          "verified": "2026-11-13"
+          "verified": "2026-12-15"
         }
       },
       "grok-imagine-1-5-lite": {
@@ -1294,6 +1294,76 @@
           "verified": "2026-12-13",
           "note": "Prezzo dalla pagina del modello letta oggi (\"1080p video costs $0.10 per second\"). Nome del campo immagine image_url dedotto dall'etichetta 'Image Url' del modulo: lo schema API non era leggibile. Durata, aspect_ratio e generate_audio confermati sulla pagina Magi-2, non sullo schema."
         }
+      },
+      "pixverse-v7": {
+        "fal_id": "pixverse/v7/image-to-video",
+        "best_for": "PixVerse V7 (uscito su fal il 15 dicembre 2026): modello di punta PixVerse, anima un'immagine in clip da 3 a 60 s fino a 2K, con audio generato incluso senza sovrapprezzo e prompt a timeline (dialoghi, movimenti di camera, tagli). Molto economico a 1080p ($0,142/s): utile per clip lunghe con audio; qualità rispetto ai default non verificata.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p"
+        },
+        "unit_price_per_second_usd": 0.14208,
+        "price_last_verified": "2026-12-15",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.14208,
+          "by_resolution": {
+            "480p": 0.03552,
+            "720p": 0.07104,
+            "1080p": 0.14208,
+            "2K": 0.2664
+          },
+          "extras": "Audio incluso senza costi aggiuntivi; 3-60 s",
+          "verified": "2026-12-15",
+          "note": "Prezzi dalla pagina del modello letta oggi (clip 5 s: $0,3552 a 720p, $0,7104 a 1080p). La pagina mostra solo i campi del modulo: nome del campo immagine image_url dedotto dall'etichetta 'Image Url'; duration e resolution dedotti da PixVerse V6, non dallo schema."
+        }
+      },
+      "kling-v4-5-preview": {
+        "fal_id": "kling/v4.5-preview/image-to-video",
+        "best_for": "Kling 4.5 Preview (anteprima, dicembre 2026): anima un frame iniziale e/o finale in clip da 3 a 45 s a 1080p, con modalità bozza a 480p molto economica ($0,049/s) da convertire poi in 1080p con kling/v4.5-preview/draft-to-video. Utile per provare movimenti prima di pagare il 1080p. ATTENZIONE: il campo immagine è start_image_url (non image_url), quindi con lo script attuale l'immagine rischia di essere ignorata.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p"
+        },
+        "unit_price_per_second_usd": 0.197,
+        "price_last_verified": "2026-12-15",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.197,
+          "by_resolution": {
+            "480p": 0.049,
+            "1080p": 0.197
+          },
+          "extras": "480p = modalità bozza (Draft Mode); conversione bozza→1080p $0,197/s",
+          "verified": "2026-12-15",
+          "note": "Prezzi dalla pagina del modello letta oggi (clip 5 s: $0,245 in bozza 480p, $0,985 a 1080p). La pagina non parla di audio. Mostra solo i campi del modulo: duration non confermato come nome di campo; l'output contiene anche draft_id e draft_expires_at."
+        }
+      },
+      "wan-3-prime": {
+        "fal_id": "alibaba/wan-3.0-prime/image-to-video",
+        "best_for": "Wan 3.0 Prime di Alibaba: anima un'immagine mantenendo identità, composizione e atmosfera, con movimenti di camera naturali, audio generato, frame finale opzionale (end_image_url) e clip da 2 a 30 s fino a 1080p. Stesso prezzo di HappyWan Prime. ATTENZIONE: il campo immagine è start_image_url (non image_url), quindi con lo script attuale l'immagine rischia di essere ignorata.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "1080p",
+          "aspect_ratio": "adaptive",
+          "audio": true
+        },
+        "unit_price_per_second_usd": 0.28,
+        "price_last_verified": "2026-12-15",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.28,
+          "by_resolution": {
+            "480p": 0.068,
+            "720p": 0.14,
+            "1080p": 0.28
+          },
+          "verified": "2026-12-15",
+          "note": "Prezzi e parametri dalla pagina e dallo schema llms.txt letti oggi (clip 5 s a 720p: $0,70). La pagina non dice se l'audio cambia il prezzo."
+        }
       }
     }
   },
@@ -1335,7 +1405,7 @@
           "resolution": "4k"
         },
         "unit_price_per_second_usd": 0.3,
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-15",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
@@ -1346,7 +1416,7 @@
             "8k": 1.2
           },
           "note": "Per secondo di video in input, in base alla risoluzione di output.",
-          "verified": "2026-11-13"
+          "verified": "2026-12-15"
         }
       },
       "flashvsr-plus": {
@@ -1357,27 +1427,29 @@
           "model": "turbo"
         },
         "unit_price_per_second_usd": null,
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-15",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
           "usd": null,
           "note": "$0,0005 per megapixel di output × frame. Es.: 1920×1080 con 121 frame ~ $0,13. temporal_compression 2 raddoppia, 1 quadruplica il costo.",
-          "verified": "2026-11-13"
+          "verified": "2026-12-15"
         }
       },
       "kandinsky6-vsr": {
         "fal_id": "fal-ai/kandinsky6-vsr",
-        "best_for": "Kandinsky 6.0 VSR: super-risoluzione video con dettagli più nitidi e fotogrammi stabili senza flicker, su footage generato o reale. Richiede anche un prompt.",
-        "default_args": {},
+        "best_for": "Kandinsky 6.0 VSR: super-risoluzione video con dettagli più nitidi e fotogrammi stabili senza flicker, su footage generato o reale. Richiede solo video_url (niente prompt); upscale_factor 2, 2.25 (default, ~1080p da 480p) o 4. Clip ricampionate a 24 fps e limitate a 121 frame (~5 s).",
+        "default_args": {
+          "upscale_factor": 2.25
+        },
         "unit_price_per_second_usd": null,
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-15",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
           "usd": null,
-          "note": "$0,00036 per megapixel di output × frame a 5 step (5 s 480p→1080p ~ $0,09). Parametri non verificati: pagina API non leggibile.",
-          "verified": "2026-11-13"
+          "note": "$0,00036 per megapixel di output × frame a 5 step (5 s 480p→1080p ~ $0,09). Parametri verificati sullo schema llms.txt il 2026-12-15.",
+          "verified": "2026-12-15"
         }
       },
       "kandinsky6-vsr-lite": {
@@ -1521,6 +1593,7 @@
   "recently_added": {
     "_doc": "Endpoint ids already reviewed from fal.ai/explore/recently-added, so the daily task only looks at new ones.",
     "seen": [
+      "alibaba/abot-world-0",
       "alibaba/happy-wan/edit-video",
       "alibaba/happy-wan/extend-video",
       "alibaba/happy-wan/image-to-video",
@@ -1533,8 +1606,11 @@
       "alibaba/happy-wan/us/prime/image-to-video",
       "alibaba/happy-wan/us/prime/reference-to-video",
       "alibaba/happy-wan/us/prime/text-to-video",
+      "alibaba/wan-3.0-prime/image-to-video",
       "baidu/unlimited-svg",
       "blackforestlabs/flux-3-max/image-to-video",
+      "blackforestlabs/flux-3-max/keyframes-to-video",
+      "blackforestlabs/flux-3-max/text-to-video",
       "blackforestlabs/flux-3.1/edit-image",
       "blackforestlabs/flux-3.1/fast/edit-image",
       "blackforestlabs/flux-3.1/fast/image-to-video",
@@ -1572,6 +1648,8 @@
       "bytedance/seedance-2.5/flash/text-to-video",
       "bytedance/seedance-2.5/image-to-video",
       "bytedance/seedance-2.5/us/image-to-video",
+      "bytedance/seedance-2.5/us/reference-to-video",
+      "bytedance/seedance-2.5/us/text-to-video",
       "bytedance/seedream/v5.5/edit",
       "bytedance/seedream/v5.5/layerize",
       "bytedance/seedream/v5.5/text-to-image",
@@ -1626,6 +1704,9 @@
       "ideogram/vector/text-to-vector",
       "kandinsky/image-sr/v2",
       "kandinsky/video-sr/v2",
+      "kling/v4.5-preview/draft-to-video",
+      "kling/v4.5-preview/image-to-video",
+      "kling/v4.5-preview/text-to-video",
       "kling/v4/flash/image-to-video",
       "kling/v4/image-to-image",
       "kling/v4/image-to-video",
@@ -1667,8 +1748,13 @@
       "minimax/h3-image/highspeed/text-to-image",
       "minimax/h3-image/text-to-image",
       "minimax/h3-max-turbo/extend-video",
+      "minimax/h3-max/director",
+      "minimax/h3-max/extend-video",
       "minimax/h3-max/image-to-video",
+      "minimax/h3-max/lip-sync/image-to-video",
       "minimax/h3-max/recast",
+      "minimax/h3-max/reference-director",
+      "minimax/h3-max/reference-to-video",
       "minimax/h3-max/reframe-video",
       "minimax/h3-max/relight",
       "minimax/h3-max/text-to-video",
@@ -1685,11 +1771,15 @@
       "openimaginglab/flashvsr-plus",
       "pixverse/v6/max/image-to-video",
       "pixverse/v6/max/text-to-video",
+      "pixverse/v7/image-to-video",
+      "pixverse/v7/reference-to-video",
+      "pixverse/v7/text-to-video",
       "recast-pro",
       "recraft/remove-background",
       "recraft/v4.1/flash/v2/text-to-image",
       "recraft/vectorize/pro",
       "rife/exr",
+      "robbyant/lingbot-world-2",
       "sand-ai/magi-2/image-to-video",
       "sand-ai/magi-2/reference-to-video",
       "sand-ai/magi-2/text-to-video",
@@ -1714,6 +1804,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-14"
+    "last_checked": "2026-12-15"
   }
 }
