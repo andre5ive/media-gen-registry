@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-16",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -143,8 +143,8 @@
         "pricing": {
           "unit": "tokens",
           "usd": null,
-          "note": "Fatturazione a token MiniMax: $2,30/1M token testo in input, $1,50/1M token immagine in input, $3,80/1M token immagine in output. Nessun prezzo fisso per immagine.",
-          "verified": "2026-11-13"
+          "note": "Fatturazione a token MiniMax: $2,30/1M token testo in input, $3,80/1M token immagine in output. Nessun prezzo fisso per immagine.",
+          "verified": "2026-12-16"
         }
       },
       "minimax-h3-image-edit": {
@@ -159,7 +159,7 @@
           "unit": "tokens",
           "usd": null,
           "note": "Fatturazione a token MiniMax: $2,30/1M token testo in input, $1,50/1M token immagine in input, $3,80/1M token immagine in output. Nessun prezzo fisso per immagine.",
-          "verified": "2026-11-13"
+          "verified": "2026-12-16"
         }
       },
       "minimax-h3-highspeed": {
@@ -174,7 +174,7 @@
           "unit": "tokens",
           "usd": null,
           "note": "Fatturazione a token: $23/10M token testo in input, $76/10M token immagine in output. Nessun prezzo fisso per immagine.",
-          "verified": "2026-11-13"
+          "verified": "2026-12-16"
         }
       },
       "minimax-h3-highspeed-edit": {
@@ -189,7 +189,7 @@
           "unit": "tokens",
           "usd": null,
           "note": "Fatturazione a token: $23/10M token testo in input, $30/10M token immagine in input, $76/10M token immagine in output. Nessun prezzo fisso per immagine.",
-          "verified": "2026-11-13"
+          "verified": "2026-12-16"
         }
       },
       "ideogram-v4-6": {
@@ -1454,16 +1454,18 @@
       },
       "kandinsky6-vsr-lite": {
         "fal_id": "fal-ai/kandinsky6-vsr/lite",
-        "best_for": "Kandinsky 6.0 VSR Lite: versione veloce ed economica per anteprime e grandi volumi. Richiede anche un prompt.",
-        "default_args": {},
+        "best_for": "Kandinsky 6.0 VSR Lite: variante leggera di kandinsky6-vsr per anteprime e grandi volumi. Richiede solo video_url (niente prompt); upscale_factor 2, 2.25 (default) o 4. Clip ricampionate a 24 fps e limitate a 121 frame (~5 s).",
+        "default_args": {
+          "upscale_factor": 2.25
+        },
         "unit_price_per_second_usd": null,
-        "price_last_verified": "2026-11-13",
+        "price_last_verified": "2026-12-16",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
           "usd": null,
-          "note": "$0,00036 per megapixel di output × frame a 5 step (5 s 480p→1080p ~ $0,09). Parametri non verificati: pagina API non leggibile.",
-          "verified": "2026-11-13"
+          "note": "$0,00036 per megapixel di output × frame a 5 step (5 s 480p→1080p ~ $0,09), stessa tariffa di kandinsky6-vsr. Parametri verificati sullo schema llms.txt il 2026-12-16.",
+          "verified": "2026-12-16"
         }
       },
       "kandinsky-vsr-v2": {
@@ -1499,6 +1501,28 @@
           },
           "note": "Prezzo al secondo di output, dipende da origine e destinazione: 360p→720p e 720p→1080p $0,041; 360p→1080p $0,0819; 720p o 1080p→4K $0,1638. La destinazione deve superare l'origine.",
           "verified": "2026-12-10"
+        }
+      },
+      "topaz-video-generative": {
+        "fal_id": "topaz/upscale/video/generative",
+        "best_for": "Topaz Starlight (diffusione): ricostruisce i dettagli che il video sorgente non ha più. Da usare su footage vecchio, compresso o molto degradato, dove topaz-video non basta; costa circa 6 volte topaz-video a 1080p. 'Starlight Fast 2' costa la metà. Video fino a 5 minuti.",
+        "default_args": {
+          "model": "Starlight Precise 2.6",
+          "upscale_factor": 2,
+          "H264_output": true
+        },
+        "unit_price_per_second_usd": 0.12,
+        "price_last_verified": "2026-12-16",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.12,
+          "by_resolution": {
+            "1080p": 0.12,
+            "4K": 0.26
+          },
+          "note": "Ricavato dagli esempi della pagina (clip 10 s a 30 fps: $1,20 fino a 1080p, $2,60 in 4K con Starlight Precise 2.6/HQ/Mini/Sharp). Starlight Fast 2 costa la metà ($0,06/s e $0,13/s). A 60 fps il prezzo raddoppia circa ($0,24/s e $0,51/s).",
+          "verified": "2026-12-16"
         }
       }
     }
@@ -1634,15 +1658,20 @@
       "blackforestlabs/flux-3/klein/edit-image/lora",
       "blackforestlabs/flux-3/klein/text-to-image/lora",
       "blackforestlabs/flux-3/text-to-image",
+      "bria/background/remove",
       "bria/fibo-2/edit",
       "bria/fibo-2/generate",
       "bria/rmbg-3",
       "bria/upscale/image/exact",
+      "bria/video/background-removal",
+      "bria/video/background-removal/realtime",
       "bytedance/seed-audio-1.5/stem-separation",
       "bytedance/seed-audio-1.5/text-to-audio",
       "bytedance/seed-audio-1.5/video-dubbing",
       "bytedance/seed-audio-1.5/video-translation",
       "bytedance/seed-tts/v3",
+      "bytedance/seed3d/v3",
+      "bytedance/seed3d/v3/texture",
       "bytedance/seedance-2.5/flash/image-to-video",
       "bytedance/seedance-2.5/flash/reference-to-video",
       "bytedance/seedance-2.5/flash/text-to-video",
@@ -1655,6 +1684,7 @@
       "bytedance/seedream/v5.5/text-to-image",
       "bytedance/seedream/v5/pro/us/edit",
       "bytedance/seedream/v5/pro/us/text-to-image",
+      "descript/lipsync/v2.5",
       "fal-ai/kandinsky6-lite/image-to-video",
       "fal-ai/kandinsky6-lite/text-to-video",
       "fal-ai/kandinsky6-pro/image-to-video",
@@ -1722,6 +1752,7 @@
       "lightricks/ltx-2.5/alpha-gen",
       "lightricks/ltx-2.5/compositing",
       "lightricks/ltx-2.5/hdr",
+      "lightricks/ltx-2.5/layout-to-render",
       "lightricks/ltx-2.5/reframe",
       "lightricks/ltx-2.5/shot-edit",
       "lightricks/ltx-2.5/upscale",
@@ -1793,6 +1824,9 @@
       "speridlabs/iris-z/small/text-to-rgbd",
       "speridlabs/iris-z/text-to-image",
       "speridlabs/iris-z/text-to-rgbd",
+      "topaz/bit-depth/video",
+      "topaz/sdr-to-hdr/video",
+      "topaz/upscale/video/generative",
       "tripo3d/h3.5/image-to-3d",
       "tripo3d/h3.5/multiview-to-3d",
       "tripo3d/h3.5/text-to-3d",
@@ -1804,6 +1838,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-15"
+    "last_checked": "2026-12-16"
   }
 }

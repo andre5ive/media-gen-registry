@@ -1,5 +1,32 @@
 # Changelog del registro
 
+## 2026-12-16
+
+fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). I modelli nuovi vengono dalla sezione "Recently Added" di fal.ai/models (5 endpoint mai visti) e dalla coda dell'elenco Explore della stessa pagina (5 endpoint Topaz e Bria mai entrati in `seen`). Tutti e 10 sono stati aggiunti a `seen`.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**upscale_video**
+- `topaz-video-generative` (topaz/upscale/video/generative): upscaler Topaz Starlight a diffusione, per footage vecchio o molto compresso. Circa $0,12/s fino a 1080p e $0,26/s in 4K a 30 fps (Starlight Precise 2.6, HQ, Mini, Sharp); Starlight Fast 2 costa la metà; a 60 fps il prezzo raddoppia circa. I prezzi al secondo sono ricavati dagli esempi a 10 s della pagina, che non dà una tariffa al secondo. Parametri letti dallo schema llms.txt.
+
+### Prezzi ricontrollati (nessuna variazione)
+- `minimax-h3-image`: $2,30/1M token testo in input, $3,80/1M token immagine in output. Tolta dalla nota la tariffa per le immagini in input, che vale solo per l'edit.
+- `minimax-h3-image-edit`: $2,30 / $1,50 / $3,80 per 1M token (testo in input / immagine in input / immagine in output).
+- `minimax-h3-highspeed`: $23/10M token testo in input, $76/10M token immagine in output.
+- `minimax-h3-highspeed-edit`: $23 / $30 / $76 per 10M token.
+- `kandinsky6-vsr-lite`: $0,00036 per megapixel × frame a 5 step, come `kandinsky6-vsr`. Corretti `best_for` e `default_args`: lo schema non ha un campo prompt, `upscale_factor` 2 / 2,25 (default) / 4, massimo 121 frame.
+- Con questo controllo non resta nessun prezzo più vecchio di 30 giorni.
+
+### Scartati per categoria
+- 3D: bytedance/seed3d/v3, bytedance/seed3d/v3/texture.
+- Video-to-video: lightricks/ltx-2.5/layout-to-render (da layout/blockout 3D a video realistico).
+- Lip sync: descript/lipsync/v2.5.
+- Altro (ritocco video, non upscale): topaz/bit-depth/video, topaz/sdr-to-hdr/video.
+- Altro (rimozione sfondo): bria/background/remove, bria/video/background-removal, bria/video/background-removal/realtime.
+
+### Proposte
+- Nessuna nuova proposta. `topaz-video-generative` non sostituisce `topaz-video`: costa circa 6 volte tanto a 1080p ($0,12/s contro $0,02/s) e serve solo quando il sorgente è molto degradato.
+
 ## 2026-12-15
 
 fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). I modelli nuovi vengono dalla sezione "Recently Added" di fal.ai/models: PixVerse V7 (uscito su fal oggi, 15 dicembre) e Kling 4.5 Preview. Dall'elenco Explore della stessa pagina è emerso anche Wan 3.0 Prime, mai entrato nel registro. Gli altri endpoint dell'elenco Explore non ancora in `seen` sono stati aggiunti a `seen` e scartati (elenco sotto).
