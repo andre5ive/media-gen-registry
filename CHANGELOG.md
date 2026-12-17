@@ -1,5 +1,33 @@
 # Changelog del registro
 
+## 2026-12-17
+
+fal.ai/explore/recently-added oggi è aggiornata (non più la copia del 27 ottobre): 24 modelli in pagina 1, di cui 8 mai visti (Muse Video 2 e Muse Image 2 di Meta, più una sessione MiniMax H3 Max Director); gli altri 16 erano già in `seen`, quindi la pagina 2 non è stata letta. Tutti gli 8 sono stati aggiunti a `seen`.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**image**
+- `muse-image-2` (meta/muse-image-2): Muse Image 2 di Meta, text-to-image, $0,01 a immagine (fino a 10 per richiesta). `aspect_ratio` e `num_images` dedotti da Muse Image 1 (schema della v2 non leggibile).
+- `muse-image-2-edit` (meta/muse-image-2/edit): editing con Muse Image 2, da usare con --input-image. **Prezzo non verificato** (`usd: null`): la pagina del modello non è stata leggibile oggi; il text-to-image e l'edit di Muse Image 1 costano $0,01 a immagine. Parametri dedotti da Muse Image 1 Edit.
+
+**video_image_to_video**
+- `muse-video-2` (meta/muse-video-2/image-to-video): Muse Video 2 di Meta, $0,08/s a 720p con audio (clip 5 s $0,40, 10 s $0,80), 4-30 s. Campo immagine `image_url` dedotto dall'etichetta del modulo; nome del campo `duration` non confermato.
+
+### Prezzi cambiati
+- Nessuno. Nessun prezzo nel registro è più vecchio di 30 giorni, quindi oggi non c'era nulla da ricontrollare.
+
+### Scartati per categoria
+- Video-to-video: meta/muse-video-2/video-to-video (editing video), meta/muse-video-2/continue-video (estensione).
+- Reference-to-video: meta/muse-video-2/reference-to-video.
+- Text-to-video: meta/muse-video-2/text-to-video.
+- Realtime / sessioni: minimax/h3-max/director/start-session.
+
+### Da ricontrollare
+- `muse-image-2-edit`: leggere prezzo e schema su fal.ai/models/meta/muse-image-2/edit appena la pagina è accessibile.
+
+### Proposte
+- Nessuna nuova proposta. `muse-image-2` costa $0,01 contro $0,15 di `nano-banana-pro` e `muse-video-2` $0,08/s contro $0,682/s di `seedance-2-pro` a 1080p, ma Muse Video 2 arriva solo a 720p e per entrambi la qualità non è verificata: conviene provarli sulla stessa richiesta prima di valutarli come default.
+
 ## 2026-12-16
 
 fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). I modelli nuovi vengono dalla sezione "Recently Added" di fal.ai/models (5 endpoint mai visti) e dalla coda dell'elenco Explore della stessa pagina (5 endpoint Topaz e Bria mai entrati in `seen`). Tutti e 10 sono stati aggiunti a `seen`.

@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-17",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -671,6 +671,35 @@
           "usd": null,
           "note": "Fatturazione a token: testo $5/1M input, $1,25 cached, $10 output; immagini $8/1M input, $2 cached, $30 output. Nessun prezzo fisso per immagine; `quality` incide molto (default high). Campo immagine mostrato come 'Image URLs' (image_urls, come in Flare Edit).",
           "verified": "2026-12-10"
+        }
+      },
+      "muse-image-2": {
+        "fal_id": "meta/muse-image-2",
+        "best_for": "Muse Image 2 (Meta), text-to-image: foto, illustrazioni, poster, diagrammi e grafiche con testo, fino a 10 immagini per richiesta. Costa $0,01 a immagine, 15 volte meno di nano-banana-pro: ottimo per bozze, varianti in quantità e grafiche con scritte; qualità rispetto ai default non verificata. Solo text-to-image: per modificare immagini usa muse-image-2-edit.",
+        "default_args": {
+          "aspect_ratio": "16:9",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.01,
+          "verified": "2026-12-17",
+          "note": "Prezzo dalla pagina del modello ('$0.01 per generated image'), nessuna variazione per risoluzione indicata. fal_id preso dall'URL e dal link allo schema (la pagina non mostra codice di esempio); output images[0].url dal JSON di esempio. aspect_ratio (formato 'L:A', da 1:16 a 16:1) e num_images (1-10) dedotti da Muse Image 1: lo schema della v2 non è leggibile."
+        }
+      },
+      "muse-image-2-edit": {
+        "fal_id": "meta/muse-image-2/edit",
+        "best_for": "Editing con Muse Image 2 (Meta): modifica o combina immagini di riferimento seguendo il prompt, anche più immagini insieme. Da usare con --input-image (campo image_urls). Alternativa economica agli editor di punta per ritocchi e varianti; qualità non verificata.",
+        "default_args": {
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": null,
+          "verified": "2026-12-17",
+          "note": "Pagina del modello non leggibile oggi: prezzo non verificato. Il text-to-image della v2 e l'edit di Muse Image 1 costano $0,01 a immagine, ma non è confermato per questo endpoint. fal_id dall'elenco Recently Added; campi image_urls (1-10 immagini), aspect_ratio e num_images e output images[0].url dedotti da Muse Image 1 Edit."
         }
       }
     }
@@ -1364,6 +1393,26 @@
           "verified": "2026-12-15",
           "note": "Prezzi e parametri dalla pagina e dallo schema llms.txt letti oggi (clip 5 s a 720p: $0,70). La pagina non dice se l'audio cambia il prezzo."
         }
+      },
+      "muse-video-2": {
+        "fal_id": "meta/muse-video-2/image-to-video",
+        "best_for": "Muse Video 2 (Meta): anima un'immagine seguendo istruzioni di movimento, camera e dialoghi, clip da 4 a 30 s a 720p con audio generato. Molto economico ($0,08/s, clip 5 s $0,40): utile per bozze e clip lunghe con audio quando non serve il 1080p; qualità rispetto ai default non verificata.",
+        "default_args": {
+          "duration": 5
+        },
+        "unit_price_per_second_usd": 0.08,
+        "price_last_verified": "2026-12-17",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.08,
+          "by_resolution": {
+            "720p": 0.08
+          },
+          "extras": "Audio incluso, nessun sovrapprezzo indicato; 4-30 s",
+          "verified": "2026-12-17",
+          "note": "Prezzo dalla pagina del modello ('$0.08 per second of video generated': 5 s $0,40, 10 s $0,80). fal_id dall'URL (nessun codice di esempio); campo immagine image_url dedotto dall'etichetta 'Image Url'; nome del campo duration non confermato (impostazioni avanzate non visibili, schema non leggibile)."
+        }
       }
     }
   },
@@ -1836,8 +1885,16 @@
       "vast/eden-live-5b-video",
       "veed/reframe",
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
-      "xai/grok-imagine-video/v1.5/lite/text-to-video"
+      "xai/grok-imagine-video/v1.5/lite/text-to-video",
+      "meta/muse-video-2/video-to-video",
+      "meta/muse-video-2/continue-video",
+      "meta/muse-video-2/reference-to-video",
+      "meta/muse-video-2/image-to-video",
+      "meta/muse-video-2/text-to-video",
+      "meta/muse-image-2/edit",
+      "meta/muse-image-2",
+      "minimax/h3-max/director/start-session"
     ],
-    "last_checked": "2026-12-16"
+    "last_checked": "2026-12-17"
   }
 }
