@@ -1,5 +1,28 @@
 # Changelog del registro
 
+## 2026-12-18
+
+fal.ai/explore/recently-added: 24 modelli in pagina 1, di cui 3 mai visti (Meshy T3 Preview in due varianti e Pixelcut Expand); gli altri 21 erano già in `seen`, quindi la pagina 2 non è stata letta. Tutti e 3 sono stati aggiunti a `seen`.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**image**
+- `pixelcut-expand` (pixelcut/expand): outpainting di Pixelcut, allarga un'immagine esistente oltre i bordi; da usare con --input-image. **Prezzo non verificato** (`usd: null`): la pagina del modello non era leggibile oggi. Campo `image_url` e output `image.url` dedotti da Pixelcut Background Remover.
+
+### Prezzi cambiati / ricontrollati
+- `muse-image-2-edit`: prezzo ora verificato, **$0,01 a immagine** (prima `null`). Confermati anche i parametri (image_urls 1-10, aspect_ratio, image_size, num_images) e l'output images[0].url.
+- `muse-video-2`: prezzo pieno confermato a $0,08/s. Fino alla mezzanotte PT del 1° gennaio 2027 c'è uno sconto del 50% ($0,04/s), annotato nella nota ma non nel prezzo base. Confermati `duration` (4-30 s), `resolution` (solo 720p) e `aspect_ratio`.
+- Nessun prezzo nel registro è più vecchio di 30 giorni, quindi non c'erano altri controlli da fare.
+
+### Scartati per categoria
+- 3D: meshy/t3-preview/text-to-3d, meshy/t3-preview/image-to-3d.
+
+### Da ricontrollare
+- `pixelcut-expand`: leggere prezzo e schema (parametri di espansione, campo di output) su fal.ai/models/pixelcut/expand appena la pagina è accessibile.
+
+### Proposte
+- Nessuna nuova proposta. Pixelcut Expand fa solo outpainting e non è confrontabile con `nano-banana-pro`.
+
 ## 2026-12-17
 
 fal.ai/explore/recently-added oggi è aggiornata (non più la copia del 27 ottobre): 24 modelli in pagina 1, di cui 8 mai visti (Muse Video 2 e Muse Image 2 di Meta, più una sessione MiniMax H3 Max Director); gli altri 16 erano già in `seen`, quindi la pagina 2 non è stata letta. Tutti gli 8 sono stati aggiunti a `seen`.

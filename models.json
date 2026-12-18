@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-18",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -690,16 +690,28 @@
       },
       "muse-image-2-edit": {
         "fal_id": "meta/muse-image-2/edit",
-        "best_for": "Editing con Muse Image 2 (Meta): modifica o combina immagini di riferimento seguendo il prompt, anche più immagini insieme. Da usare con --input-image (campo image_urls). Alternativa economica agli editor di punta per ritocchi e varianti; qualità non verificata.",
+        "best_for": "Editing con Muse Image 2 (Meta): modifica o combina da 1 a 10 immagini di riferimento seguendo il prompt. Da usare con --input-image (campo image_urls). Costa $0,01 a immagine: alternativa molto economica agli editor di punta per ritocchi e varianti in quantità; qualità rispetto ai default non verificata.",
         "default_args": {
           "num_images": 1
         },
         "output_path": "images[0].url",
         "pricing": {
           "unit": "image",
+          "usd": 0.01,
+          "verified": "2026-12-18",
+          "note": "Prezzo dallo schema llms.txt del modello ('$0.01 per generated image'). Parametri confermati: image_urls (1-10, obbligatorio), aspect_ratio (da 1:4 a 4:1, circa 2,4 MP), image_size (preset o {width,height}, ha la precedenza su aspect_ratio), num_images 1-10, output_format jpeg/png/webp (default webp). Output images[0].url."
+        }
+      },
+      "pixelcut-expand": {
+        "fal_id": "pixelcut/expand",
+        "best_for": "Pixelcut Expand: outpainting, allarga un'immagine esistente generando lo sfondo oltre i bordi originali (per cambiare formato, es. da verticale a orizzontale, o dare più spazio attorno al soggetto). Da usare con --input-image; non genera immagini da zero.",
+        "default_args": {},
+        "output_path": "image.url",
+        "pricing": {
+          "unit": "image",
           "usd": null,
-          "verified": "2026-12-17",
-          "note": "Pagina del modello non leggibile oggi: prezzo non verificato. Il text-to-image della v2 e l'edit di Muse Image 1 costano $0,01 a immagine, ma non è confermato per questo endpoint. fal_id dall'elenco Recently Added; campi image_urls (1-10 immagini), aspect_ratio e num_images e output images[0].url dedotti da Muse Image 1 Edit."
+          "verified": "2026-12-18",
+          "note": "Pagina del modello non leggibile oggi: prezzo non verificato. fal_id dall'elenco Recently Added (categorie image, outpainting, image-to-image). Campo immagine image_url e output image.url dedotti da Pixelcut Background Remover (stessa famiglia, schema letto); parametri di espansione (rapporto/margini) non noti, quindi default_args vuoto."
         }
       }
     }
@@ -1401,7 +1413,7 @@
           "duration": 5
         },
         "unit_price_per_second_usd": 0.08,
-        "price_last_verified": "2026-12-17",
+        "price_last_verified": "2026-12-18",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
@@ -1410,8 +1422,8 @@
             "720p": 0.08
           },
           "extras": "Audio incluso, nessun sovrapprezzo indicato; 4-30 s",
-          "verified": "2026-12-17",
-          "note": "Prezzo dalla pagina del modello ('$0.08 per second of video generated': 5 s $0,40, 10 s $0,80). fal_id dall'URL (nessun codice di esempio); campo immagine image_url dedotto dall'etichetta 'Image Url'; nome del campo duration non confermato (impostazioni avanzate non visibili, schema non leggibile)."
+          "verified": "2026-12-18",
+          "note": "Prezzo pieno dallo schema llms.txt ('$0.08 per second of video generated': 5 s $0,40, 10 s $0,80). Promozione fino alla mezzanotte PT del 1° gennaio 2027: $0,04/s (50% di sconto, da fal.ai/muse-video-2); qui resta il prezzo pieno. Schema confermato: image_url (primo fotogramma), prompt, duration intero 4-30 (default 5), resolution solo 720p, aspect_ratio opzionale (16:9, 9:16, 1:1, 4:3, 3:4, 21:9; se omesso il più vicino all'immagine)."
         }
       }
     }
@@ -1893,8 +1905,11 @@
       "meta/muse-video-2/text-to-video",
       "meta/muse-image-2/edit",
       "meta/muse-image-2",
-      "minimax/h3-max/director/start-session"
+      "minimax/h3-max/director/start-session",
+      "meshy/t3-preview/text-to-3d",
+      "meshy/t3-preview/image-to-3d",
+      "pixelcut/expand"
     ],
-    "last_checked": "2026-12-17"
+    "last_checked": "2026-12-18"
   }
 }
