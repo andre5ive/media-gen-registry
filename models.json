@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-19",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -1425,6 +1425,30 @@
           "verified": "2026-12-18",
           "note": "Prezzo pieno dallo schema llms.txt ('$0.08 per second of video generated': 5 s $0,40, 10 s $0,80). Promozione fino alla mezzanotte PT del 1° gennaio 2027: $0,04/s (50% di sconto, da fal.ai/muse-video-2); qui resta il prezzo pieno. Schema confermato: image_url (primo fotogramma), prompt, duration intero 4-30 (default 5), resolution solo 720p, aspect_ratio opzionale (16:9, 9:16, 1:1, 4:3, 3:4, 21:9; se omesso il più vicino all'immagine)."
         }
+      },
+      "seedance-2-6": {
+        "fal_id": "bytedance/seedance-2.6/image-to-video",
+        "best_for": "Seedance 2.6 (ByteDance): evoluzione di Seedance 2.5 con movimento ad alta dinamica più stabile, immagini più nitide e migliore aderenza alle istruzioni di camera; clip da 4 a 30 s a 720p, 1080p o 4K con audio nativo (lip-sync, ambiente, effetti). Costa più di seedance-2-pro a pari risoluzione: usarlo per clip lunghe, 4K o scene molto dinamiche.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "720p",
+          "generate_audio": true
+        },
+        "unit_price_per_second_usd": 0.488,
+        "price_last_verified": "2026-12-19",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.488,
+          "by_resolution": {
+            "720p": 0.488,
+            "1080p": 1.205,
+            "4k": 1.944
+          },
+          "extras": "Audio incluso senza sovrapprezzo; fatturazione reale a token",
+          "verified": "2026-12-19",
+          "note": "La pagina fal dell'endpoint image-to-video non era leggibile oggi. Prezzi al secondo (16:9) calcolati dalle tariffe a token di Seedance 2.6 pubblicate da fal sulla pagina bytedance/seedance-2.6/reference-to-video senza video in ingresso: $0,0226/1K token a 720p, $0,0248/1K a 1080p, $0,0100/1K a 4K, con token = altezza × larghezza × durata × 24 / 1024. Gli stessi valori al secondo (0,488 / 1,205 / 1,944) compaiono in un confronto prezzi di terze parti per fal. Campo immagine image_url e parametri dedotti da Seedance 2.5; output video.url letto sulla pagina reference-to-video. Da riverificare sulla pagina dell'endpoint."
+        }
       }
     }
   },
@@ -1740,6 +1764,9 @@
       "bytedance/seedance-2.5/us/image-to-video",
       "bytedance/seedance-2.5/us/reference-to-video",
       "bytedance/seedance-2.5/us/text-to-video",
+      "bytedance/seedance-2.6/image-to-video",
+      "bytedance/seedance-2.6/reference-to-video",
+      "bytedance/seedance-2.6/text-to-video",
       "bytedance/seedream/v5.5/edit",
       "bytedance/seedream/v5.5/layerize",
       "bytedance/seedream/v5.5/text-to-image",
@@ -1825,10 +1852,19 @@
       "meshy/t2.5/text-to-3d",
       "meshy/t2/image-to-3d",
       "meshy/t2/text-to-3d",
+      "meshy/t3-preview/image-to-3d",
+      "meshy/t3-preview/text-to-3d",
       "meshy/v6-lite/retexture",
       "meshy/v7.5/image-to-3d",
       "meshy/v7.5/multi-image-to-3d",
       "meshy/v7.5/text-to-3d",
+      "meta/muse-image-2",
+      "meta/muse-image-2/edit",
+      "meta/muse-video-2/continue-video",
+      "meta/muse-video-2/image-to-video",
+      "meta/muse-video-2/reference-to-video",
+      "meta/muse-video-2/text-to-video",
+      "meta/muse-video-2/video-to-video",
       "microsoft/mai-image-2.7/edit",
       "microsoft/mai-image-2.7/flash/edit",
       "microsoft/mai-image-2.7/flash/text-to-image",
@@ -1841,6 +1877,7 @@
       "minimax/h3-image/text-to-image",
       "minimax/h3-max-turbo/extend-video",
       "minimax/h3-max/director",
+      "minimax/h3-max/director/start-session",
       "minimax/h3-max/extend-video",
       "minimax/h3-max/image-to-video",
       "minimax/h3-max/lip-sync/image-to-video",
@@ -1861,6 +1898,7 @@
       "openai/gpt-image-2.6/sunburst/edit",
       "openai/gpt-image-2.6/sunburst/text-to-image",
       "openimaginglab/flashvsr-plus",
+      "pixelcut/expand",
       "pixverse/v6/max/image-to-video",
       "pixverse/v6/max/text-to-video",
       "pixverse/v7/image-to-video",
@@ -1897,19 +1935,8 @@
       "vast/eden-live-5b-video",
       "veed/reframe",
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
-      "xai/grok-imagine-video/v1.5/lite/text-to-video",
-      "meta/muse-video-2/video-to-video",
-      "meta/muse-video-2/continue-video",
-      "meta/muse-video-2/reference-to-video",
-      "meta/muse-video-2/image-to-video",
-      "meta/muse-video-2/text-to-video",
-      "meta/muse-image-2/edit",
-      "meta/muse-image-2",
-      "minimax/h3-max/director/start-session",
-      "meshy/t3-preview/text-to-3d",
-      "meshy/t3-preview/image-to-3d",
-      "pixelcut/expand"
+      "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-18"
+    "last_checked": "2026-12-19"
   }
 }

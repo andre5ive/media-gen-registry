@@ -1,5 +1,28 @@
 # Changelog del registro
 
+## 2026-12-19
+
+fal.ai/explore/recently-added: 24 modelli in pagina 1, di cui 3 mai visti (le tre varianti di Dreamina Seedance 2.6); gli altri 21 erano già in `seen`, quindi la pagina 2 non è stata letta. Tutti e 3 sono stati aggiunti a `seen`.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**video_image_to_video**
+- `seedance-2-6` (bytedance/seedance-2.6/image-to-video): Seedance 2.6 di ByteDance, clip 4-30 s a 720p/1080p/4K con audio nativo. **$0,488/s a 720p**, $1,205/s a 1080p, $1,944/s a 4K (clip 5 s a 720p circa $2,44). La pagina dell'endpoint image-to-video non era leggibile: i prezzi al secondo sono calcolati dalle tariffe a token di Seedance 2.6 pubblicate da fal sulla pagina reference-to-video ($0,0226 / $0,0248 / $0,0100 per 1.000 token) e coincidono con un confronto prezzi di terze parti. Campo immagine `image_url` e parametri dedotti da Seedance 2.5.
+
+### Prezzi cambiati
+- Nessuno. Nessun prezzo nel registro è più vecchio di 30 giorni (il più vecchio è del 30 novembre), quindi non c'era nulla da ricontrollare.
+
+### Scartati per categoria
+- Reference-to-video: bytedance/seedance-2.6/reference-to-video.
+- Text-to-video: bytedance/seedance-2.6/text-to-video.
+
+### Da ricontrollare
+- `seedance-2-6`: leggere prezzo e schema su fal.ai/models/bytedance/seedance-2.6/image-to-video appena la pagina è accessibile.
+- `pixelcut-expand`: prezzo e schema ancora non verificati (pagina non trovata nemmeno oggi).
+
+### Proposte
+- Nessuna nuova proposta. `seedance-2-6` è la versione più recente della famiglia del default `seedance-2-pro` (Seedance 2.0) e aggiunge 4K e clip fino a 30 s, ma a 1080p costa $1,205/s contro $0,682/s (+77%) e la qualità non è stata verificata: conviene provarlo sulla stessa richiesta prima di valutarlo come default.
+
 ## 2026-12-18
 
 fal.ai/explore/recently-added: 24 modelli in pagina 1, di cui 3 mai visti (Meshy T3 Preview in due varianti e Pixelcut Expand); gli altri 21 erano già in `seen`, quindi la pagina 2 non è stata letta. Tutti e 3 sono stati aggiunti a `seen`.
