@@ -1,5 +1,29 @@
 # Changelog del registro
 
+## 2026-12-20
+
+fal.ai/explore/recently-added restituisce di nuovo la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). Anche la sezione "Recently Added" di fal.ai/models mostra gli stessi 8 modelli di ieri. L'unico elenco con modelli mai visti è la pagina fal.ai/explore/models (copia del 26 ottobre): Krea 3 Text to Image ha il badge "New" e non era mai entrato nel registro; la pagina fal.ai/explore/krea elenca anche Krea 3 Edit e la ricerca ha fatto emergere Krea 3 Realtime. Non sono modelli usciti oggi. Tutti e 3 sono stati aggiunti a `seen`.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**image**
+- `krea-3` (krea/v3/text-to-image): Krea 3 text-to-image con espansione del prompt. **$0,03 a immagine a 1K, $0,06 sopra 1K** (il default `image_size: auto` produce circa 2048x2048, quindi $0,06); reasoning high +$0,02. Una immagine per richiesta.
+- `krea-3-edit` (krea/v3/edit): editing e composizione con Krea 3 da 1 a 8 riferimenti, con modifiche per regioni; da usare con --input-image (campo `image_urls`). **$0,03 a 1K, $0,06 sopra 1K** per l'output, più $0,02 / $0,07 per ogni riferimento (un edit con un riferimento a 1K costa $0,05).
+
+### Prezzi cambiati / ricontrollati
+- `pixelcut-expand`: prezzo ora verificato, **$0,02 a immagine** (prima `null`). Schema confermato: `image_url`, `left`/`top`/`right`/`bottom` obbligatori (0-2000 px), output `image.url`. Aggiornato `best_for` per dire che i quattro margini vanno sempre passati.
+- Nessun prezzo nel registro è più vecchio di 30 giorni (il più vecchio è del 30 novembre), quindi non c'erano altri controlli da fare.
+
+### Scartati per categoria
+- Realtime: krea/v3/realtime.
+
+### Da ricontrollare
+- `seedance-2-6`: la pagina bytedance/seedance-2.6/image-to-video non è ancora leggibile; prezzi e schema restano dedotti.
+- `krea-3`: lo schema letto non elenca i valori ammessi di `image_size` oltre ad `auto`; una copia più vecchia della pagina indicava i preset fal standard (square_hd, landscape_16_9, ecc.).
+
+### Proposte
+- Nessuna nuova proposta. Krea 3 costa molto meno di `nano-banana-pro` ($0,06 contro $0,15 a 2K) e Krea 3 Edit meno di `nano-banana-pro-edit`, ma la qualità non è stata verificata e fal non pubblica confronti: conviene provarli sulla stessa richiesta prima di valutarli come default.
+
 ## 2026-12-19
 
 fal.ai/explore/recently-added: 24 modelli in pagina 1, di cui 3 mai visti (le tre varianti di Dreamina Seedance 2.6); gli altri 21 erano già in `seen`, quindi la pagina 2 non è stata letta. Tutti e 3 sono stati aggiunti a `seen`.

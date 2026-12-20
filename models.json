@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-20",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -704,14 +704,52 @@
       },
       "pixelcut-expand": {
         "fal_id": "pixelcut/expand",
-        "best_for": "Pixelcut Expand: outpainting, allarga un'immagine esistente generando lo sfondo oltre i bordi originali (per cambiare formato, es. da verticale a orizzontale, o dare più spazio attorno al soggetto). Da usare con --input-image; non genera immagini da zero.",
+        "best_for": "Pixelcut Expand: outpainting, allarga un'immagine esistente generando lo sfondo oltre i bordi originali (per cambiare formato, es. da verticale a orizzontale, o dare più spazio attorno al soggetto). Da usare con --input-image; vanno sempre passati left, top, right e bottom (pixel da aggiungere per lato, 0-2000, obbligatori). Non genera immagini da zero e non accetta prompt.",
         "default_args": {},
         "output_path": "image.url",
         "pricing": {
           "unit": "image",
-          "usd": null,
-          "verified": "2026-12-18",
-          "note": "Pagina del modello non leggibile oggi: prezzo non verificato. fal_id dall'elenco Recently Added (categorie image, outpainting, image-to-image). Campo immagine image_url e output image.url dedotti da Pixelcut Background Remover (stessa famiglia, schema letto); parametri di espansione (rapporto/margini) non noti, quindi default_args vuoto."
+          "usd": 0.02,
+          "verified": "2026-12-20",
+          "note": "Prezzo dalla pagina API del modello ('$0.02 per successfully expanded image'). Schema confermato: image_url (JPEG/PNG/WebP, 128-6000 px per lato, max 25 MB), left/top/right/bottom obbligatori (0-2000 px, nessun default), output_format jpeg/png (default jpeg). Output image.url."
+        }
+      },
+      "krea-3": {
+        "fal_id": "krea/v3/text-to-image",
+        "best_for": "Krea 3 text-to-image: genera immagini da prompt con espansione automatica del prompt (con image_size \"auto\" sceglie da solo il formato, circa 2048x2048) e reasoning_level medium (veloce) o high (più accurato). Alternativa economica ai modelli di punta per immagini estetiche e illustrative ad alta risoluzione; qualità rispetto al default non verificata.",
+        "default_args": {
+          "image_size": "auto"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image_tier",
+          "usd": 0.03,
+          "by_resolution": {
+            "1K": 0.03,
+            "2K": 0.06
+          },
+          "extras": "reasoning_level high +$0.02 a immagine",
+          "verified": "2026-12-20",
+          "note": "Prezzo dallo schema llms.txt del modello ('$0.03 at 1K and $0.06 above 1K per image. High reasoning adds $0.02 per image'); una copia salvata della pagina di fine ottobre indicava invece $0,025 per megapixel, vale il dato llms.txt. Con image_size auto (circa 2048x2048, default) si paga la fascia sopra 1K, $0,06. Parametri: prompt (max 5.000 caratteri), image_size (preset o {width,height}, max 4.220.160 pixel), reasoning_level medium/high, negative_prompt, seed, output_format png/jpeg. Nessun num_images: una immagine per richiesta."
+        }
+      },
+      "krea-3-edit": {
+        "fal_id": "krea/v3/edit",
+        "best_for": "Krea 3 Edit: modifica e combina da 1 a 8 immagini di riferimento seguendo istruzioni testuali (nel prompt ci si riferisce a <image-N>), con modifiche locali per regioni e conservazione dei pixel fuori dall'area modificata. Da usare con --input-image (campo image_urls). Utile per ritocchi mirati a basso costo; qualità rispetto al default di editing non verificata.",
+        "default_args": {
+          "image_size": "auto"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image_tier",
+          "usd": 0.03,
+          "by_resolution": {
+            "1K": 0.03,
+            "2K": 0.06
+          },
+          "extras": "Ogni immagine di riferimento +$0,02 a 1K / +$0,07 sopra 1K; reasoning high +$0,02; reasoning ultra +$0,20 (output sempre a $0,06, riferimenti $0,07 i primi quattro e $0,02 i successivi)",
+          "verified": "2026-12-20",
+          "note": "Prezzo dallo schema llms.txt del modello (copia del 16 dicembre). Un edit tipico con 1 riferimento a 1K costa $0,05, sopra 1K $0,13. Parametri: image_urls (1-8, obbligatorio), prompt, regions (richiede reasoning high/ultra), regional_edit, image_size (default auto), reasoning_level medium/high/ultra, negative_prompt, seed, output_format png/jpeg. Nessun num_images."
         }
       }
     }
@@ -1833,7 +1871,10 @@
       "kling/v4/text-to-image",
       "kling/v4/text-to-video",
       "kling/v4/video-to-video/edit",
+      "krea/v3/edit",
       "krea/v3/edit/lora",
+      "krea/v3/realtime",
+      "krea/v3/text-to-image",
       "krea/v3/text-to-image/lora",
       "krea/v3/trainer",
       "krea/v3/trainer/edit",
@@ -1937,6 +1978,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-19"
+    "last_checked": "2026-12-20"
   }
 }
