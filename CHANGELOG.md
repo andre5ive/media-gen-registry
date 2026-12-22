@@ -1,5 +1,36 @@
 # Changelog del registro
 
+## 2026-12-22
+
+fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). I modelli nuovi vengono dalla sezione "Recently Added" di fal.ai/models: 8 endpoint mai visti (Iris360 in tre varianti, Seedance 2.6 Flash in tre varianti, MAI Voice 2.1 Flash, MAI Transcribe 2 Streaming). Tutti e 8 sono stati aggiunti a `seen`. Le pagine fal dei modelli nuovi non erano leggibili oggi (permesso di lettura non concesso in un'esecuzione automatica), quindi prezzi e parametri dei nuovi modelli non sono verificati.
+
+### Modelli aggiunti (nessuno è predefinito)
+
+**image**
+- `iris360-pro` (speridlabs/iris360-pro): panorami 360° equirettangolari 2:1 da prompt e/o fino a 10 foto, 2K/3K/4K. **Prezzo non verificato** (`usd: null`; terze parti indicano $0,324 a immagine).
+- `iris360-dev` (speridlabs/iris360-dev): variante open source, 3200x1600, 50 step, fino a 4 foto. **Prezzo non verificato** (`usd: null`; terze parti indicano $0,15).
+- `iris360-dev-fast` (speridlabs/iris360-dev/fast): variante Dev a 8 step, in pochi secondi. **Prezzo non verificato** (`usd: null`; terze parti indicano $0,05).
+- Per tutti e tre: output `images[0].url` dedotto da Iris-Z, `default_args` vuoto. Da usare solo quando serve un panorama 360°.
+
+**video_image_to_video**
+- `seedance-2-6-flash` (bytedance/seedance-2.6/flash/image-to-video): tier veloce di Seedance 2.6, 4-30 s a 720p/1080p con audio nativo, niente 4K. **Prezzo non verificato** (`usd: null`; terze parti indicano circa $0,10-0,16/s a 720p). Parametri e output `video.url` dedotti da Seedance 2.6.
+
+### Prezzi cambiati / ricontrollati
+- `seedance-2-6`: prezzi ora verificati sulla pagina dell'endpoint image-to-video (prima erano dedotti dalla pagina reference-to-video): stessi valori, **$0,488/s a 720p**, $1,205/s a 1080p, $1,944/s a 4K. Schema confermato; `duration` in `default_args` corretto da `5` a `"5"`, perché lo schema fal accetta solo stringhe (`"auto"`, `"4"`-`"30"`).
+- Nessun altro prezzo nel registro è più vecchio di 30 giorni (il più vecchio è del 30 novembre), quindi non c'erano altri controlli da fare.
+
+### Scartati per categoria
+- Reference-to-video: bytedance/seedance-2.6/flash/reference-to-video.
+- Text-to-video: bytedance/seedance-2.6/flash/text-to-video.
+- Audio: microsoft/mai-voice-2.1/flash/text-to-speech (sintesi vocale), microsoft/mai-transcribe-2-streaming/speech-to-text (trascrizione).
+
+### Da ricontrollare
+- `seedance-2-6-flash`, `iris360-pro`, `iris360-dev`, `iris360-dev-fast`: leggere prezzo, schema e campo di output sulle pagine fal appena sono accessibili.
+- Le altre voci Seedance 2.x hanno `duration: 5` numerico: verificare se anche i loro schemi vogliono la stringa.
+
+### Proposte
+- Nessuna nuova proposta. `seedance-2-6-flash` potrebbe essere molto più economico del default `seedance-2-pro` ($0,682/s a 1080p), ma il prezzo su fal non è verificato e la qualità nemmeno. Iris360 è un modello di nicchia (solo panorami 360°) e non è un candidato a default.
+
 ## 2026-12-20
 
 fal.ai/explore/recently-added restituisce di nuovo la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). Anche la sezione "Recently Added" di fal.ai/models mostra gli stessi 8 modelli di ieri. L'unico elenco con modelli mai visti è la pagina fal.ai/explore/models (copia del 26 ottobre): Krea 3 Text to Image ha il badge "New" e non era mai entrato nel registro; la pagina fal.ai/explore/krea elenca anche Krea 3 Edit e la ricerca ha fatto emergere Krea 3 Realtime. Non sono modelli usciti oggi. Tutti e 3 sono stati aggiunti a `seen`.

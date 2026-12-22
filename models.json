@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-21",
-  "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
+  "last_updated": "2026-12-22",
+  "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier | tokens, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
     "models": {
@@ -751,6 +751,42 @@
           "verified": "2026-12-20",
           "note": "Prezzo dallo schema llms.txt del modello (copia del 16 dicembre). Un edit tipico con 1 riferimento a 1K costa $0,05, sopra 1K $0,13. Parametri: image_urls (1-8, obbligatorio), prompt, regions (richiede reasoning high/ultra), regional_edit, image_size (default auto), reasoning_level medium/high/ultra, negative_prompt, seed, output_format png/jpeg. Nessun num_images."
         }
+      },
+      "iris360-pro": {
+        "fal_id": "speridlabs/iris360-pro",
+        "best_for": "Iris360 di Sperid Labs: genera panorami 360° equirettangolari 2:1 (skybox per Unity/Unreal/Godot, tour virtuali) da un prompt, da foto di riferimento dello stesso luogo o da entrambi. Usarlo solo quando serve un panorama 360°, non per immagini normali; le foto di riferimento si passano con --input-image. Versione Pro: qualità massima, output 2K/3K/4K di larghezza, fino a 10 foto di riferimento.",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": null,
+          "verified": "2026-12-22",
+          "note": "La pagina fal del modello non era leggibile oggi: prezzo, parametri e campo di output non verificati. fal_id preso dall'elenco 'Recently Added' di fal.ai/models; output images[0].url dedotto da Iris-Z dello stesso fornitore. Un elenco di terze parti (models.litellm.ai, 'fal list prices', 22/12/2026) indica $0,324 a immagine: non confermato sulla pagina fal."
+        }
+      },
+      "iris360-dev": {
+        "fal_id": "speridlabs/iris360-dev",
+        "best_for": "Iris360 di Sperid Labs: genera panorami 360° equirettangolari 2:1 (skybox per Unity/Unreal/Godot, tour virtuali) da un prompt, da foto di riferimento dello stesso luogo o da entrambi. Usarlo solo quando serve un panorama 360°, non per immagini normali; le foto di riferimento si passano con --input-image. Versione Dev (open source): 3200x1600, 50 step, più dettagliata della Fast; fino a 4 foto di riferimento.",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": null,
+          "verified": "2026-12-22",
+          "note": "La pagina fal del modello non era leggibile oggi: prezzo, parametri e campo di output non verificati. fal_id preso dall'elenco 'Recently Added' di fal.ai/models; output images[0].url dedotto da Iris-Z dello stesso fornitore. Un elenco di terze parti (models.litellm.ai, 'fal list prices', 22/12/2026) indica $0,15 a immagine: non confermato sulla pagina fal."
+        }
+      },
+      "iris360-dev-fast": {
+        "fal_id": "speridlabs/iris360-dev/fast",
+        "best_for": "Iris360 di Sperid Labs: genera panorami 360° equirettangolari 2:1 (skybox per Unity/Unreal/Godot, tour virtuali) da un prompt, da foto di riferimento dello stesso luogo o da entrambi. Usarlo solo quando serve un panorama 360°, non per immagini normali; le foto di riferimento si passano con --input-image. Versione Dev Fast: 8 step, risultato in pochi secondi; per bozze e prove veloci.",
+        "default_args": {},
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": null,
+          "verified": "2026-12-22",
+          "note": "La pagina fal del modello non era leggibile oggi: prezzo, parametri e campo di output non verificati. fal_id preso dall'elenco 'Recently Added' di fal.ai/models; output images[0].url dedotto da Iris-Z dello stesso fornitore. Un elenco di terze parti (models.litellm.ai, 'fal list prices', 22/12/2026) indica $0,05 a immagine: non confermato sulla pagina fal."
+        }
       }
     }
   },
@@ -1468,12 +1504,12 @@
         "fal_id": "bytedance/seedance-2.6/image-to-video",
         "best_for": "Seedance 2.6 (ByteDance): evoluzione di Seedance 2.5 con movimento ad alta dinamica più stabile, immagini più nitide e migliore aderenza alle istruzioni di camera; clip da 4 a 30 s a 720p, 1080p o 4K con audio nativo (lip-sync, ambiente, effetti). Costa più di seedance-2-pro a pari risoluzione: usarlo per clip lunghe, 4K o scene molto dinamiche.",
         "default_args": {
-          "duration": 5,
+          "duration": "5",
           "resolution": "720p",
           "generate_audio": true
         },
         "unit_price_per_second_usd": 0.488,
-        "price_last_verified": "2026-12-19",
+        "price_last_verified": "2026-12-22",
         "output_path": "video.url",
         "pricing": {
           "unit": "second",
@@ -1484,8 +1520,26 @@
             "4k": 1.944
           },
           "extras": "Audio incluso senza sovrapprezzo; fatturazione reale a token",
-          "verified": "2026-12-19",
-          "note": "La pagina fal dell'endpoint image-to-video non era leggibile oggi. Prezzi al secondo (16:9) calcolati dalle tariffe a token di Seedance 2.6 pubblicate da fal sulla pagina bytedance/seedance-2.6/reference-to-video senza video in ingresso: $0,0226/1K token a 720p, $0,0248/1K a 1080p, $0,0100/1K a 4K, con token = altezza × larghezza × durata × 24 / 1024. Gli stessi valori al secondo (0,488 / 1,205 / 1,944) compaiono in un confronto prezzi di terze parti per fal. Campo immagine image_url e parametri dedotti da Seedance 2.5; output video.url letto sulla pagina reference-to-video. Da riverificare sulla pagina dell'endpoint."
+          "verified": "2026-12-22",
+          "note": "Prezzi verificati sulla pagina dell'endpoint (llms.txt di bytedance/seedance-2.6/image-to-video): fatturazione a token, $0,0226/1K token a 720p, $0,0248/1K a 1080p, $0,0100/1K a 4K, token = altezza × larghezza × durata × 24 / 1024; i valori al secondo sono calcolati per 16:9. Schema confermato: image_url obbligatorio, end_image_url opzionale, resolution 720p/1080p/4k (default 720p), duration 'auto' o '4'-'30' come stringa (default auto), aspect_ratio sempre auto, generate_audio (default true), return_last_frame. Output video.url."
+        }
+      },
+      "seedance-2-6-flash": {
+        "fal_id": "bytedance/seedance-2.6/flash/image-to-video",
+        "best_for": "Seedance 2.6 Flash (ByteDance): tier veloce ed economico di Seedance 2.6, image-to-video con audio nativo sincronizzato, clip da 4 a 30 s a 720p o 1080p (niente 4K). Usarlo al posto di seedance-2-6 per bozze, clip lunghe o volumi alti quando il 4K non serve.",
+        "default_args": {
+          "duration": "5",
+          "resolution": "720p",
+          "generate_audio": true
+        },
+        "unit_price_per_second_usd": null,
+        "price_last_verified": "2026-12-22",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": null,
+          "verified": "2026-12-22",
+          "note": "La pagina fal del modello non era leggibile oggi: prezzo non verificato. fal_id dall'elenco 'Recently Added' di fal.ai/models; parametri (image_url, end_image_url, duration come stringa '4'-'30', resolution, generate_audio) e output video.url dedotti da Seedance 2.6 standard. Fonti di terze parti indicano circa $0,10-0,16/s a 720p e $0,20-0,40/s a 1080p sui vari gateway (listino ByteDance da $0,097/s): non confermato per fal."
         }
       }
     }
@@ -1802,6 +1856,9 @@
       "bytedance/seedance-2.5/us/image-to-video",
       "bytedance/seedance-2.5/us/reference-to-video",
       "bytedance/seedance-2.5/us/text-to-video",
+      "bytedance/seedance-2.6/flash/image-to-video",
+      "bytedance/seedance-2.6/flash/reference-to-video",
+      "bytedance/seedance-2.6/flash/text-to-video",
       "bytedance/seedance-2.6/image-to-video",
       "bytedance/seedance-2.6/reference-to-video",
       "bytedance/seedance-2.6/text-to-video",
@@ -1910,6 +1967,8 @@
       "microsoft/mai-image-2.7/flash/edit",
       "microsoft/mai-image-2.7/flash/text-to-image",
       "microsoft/mai-image-2.7/text-to-image",
+      "microsoft/mai-transcribe-2-streaming/speech-to-text",
+      "microsoft/mai-voice-2.1/flash/text-to-speech",
       "microsoft/moge-2",
       "microsoft/moge-3",
       "minimax/h3-image/edit",
@@ -1964,6 +2023,9 @@
       "speridlabs/iris-z/small/text-to-rgbd",
       "speridlabs/iris-z/text-to-image",
       "speridlabs/iris-z/text-to-rgbd",
+      "speridlabs/iris360-dev",
+      "speridlabs/iris360-dev/fast",
+      "speridlabs/iris360-pro",
       "topaz/bit-depth/video",
       "topaz/sdr-to-hdr/video",
       "topaz/upscale/video/generative",
@@ -1978,6 +2040,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-21"
+    "last_checked": "2026-12-22"
   }
 }
