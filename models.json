@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22",
+  "last_updated": "2026-12-23",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier | tokens, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -1794,7 +1794,9 @@
   "recently_added": {
     "_doc": "Endpoint ids already reviewed from fal.ai/explore/recently-added, so the daily task only looks at new ones.",
     "seen": [
+      "ace-music/v1/flash/text-to-music",
       "alibaba/abot-world-0",
+      "alibaba/happy-oyster-1-5",
       "alibaba/happy-wan/edit-video",
       "alibaba/happy-wan/extend-video",
       "alibaba/happy-wan/image-to-video",
@@ -1867,6 +1869,7 @@
       "bytedance/seedream/v5.5/text-to-image",
       "bytedance/seedream/v5/pro/us/edit",
       "bytedance/seedream/v5/pro/us/text-to-image",
+      "comfy-org/tatami/image-to-material",
       "descript/lipsync/v2.5",
       "fal-ai/kandinsky6-lite/image-to-video",
       "fal-ai/kandinsky6-lite/text-to-video",
@@ -1913,6 +1916,7 @@
       "hyper3d/rigging/animations",
       "ideogram/v4.6",
       "ideogram/v4.6/edit",
+      "ideogram/v4.6/layerize",
       "ideogram/vector/image-to-vector",
       "ideogram/vector/text-to-vector",
       "kandinsky/image-sr/v2",
@@ -1988,6 +1992,9 @@
       "minimax/h3-max/relight",
       "minimax/h3-max/text-to-video",
       "minimax/h3/image-to-video",
+      "mirelo-ai/sfx2.1/text-to-audio/mono",
+      "mirelo-ai/sfx2.1/video-to-audio/mono",
+      "mirelo-ai/sfx2.1/video-to-video/mono",
       "mureka/api/generate/instrumental",
       "mureka/api/generate/lyrics",
       "mureka/api/generate/lyrics-video",
@@ -2036,10 +2043,11 @@
       "vast/eden-live-14b-video",
       "vast/eden-live-5b-game",
       "vast/eden-live-5b-video",
+      "veed/fabric-2.0",
       "veed/reframe",
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-22"
+    "last_checked": "2026-12-23"
   }
 }

@@ -1,5 +1,29 @@
 # Changelog del registro
 
+## 2026-12-23
+
+Controllo senza novità per il registro. fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). La sezione "Recently Added" di fal.ai/models mostra 8 endpoint mai visti, tutti fuori dalle categorie del registro: sono stati aggiunti a `seen` e scartati.
+
+### Modelli aggiunti
+- Nessuno.
+
+### Prezzi cambiati
+- Nessuno. Il prezzo verificato più vecchio è del 30 novembre (23 giorni), quindi non c'era nulla da ricontrollare.
+
+### Scartati per categoria
+- 3D / materiali: comfy-org/tatami/image-to-material (materiali PBR da immagine).
+- Audio: ace-music/v1/flash/text-to-music (musica), mirelo-ai/sfx2.1/text-to-audio/mono, mirelo-ai/sfx2.1/video-to-audio/mono (effetti sonori).
+- Video-to-video: mirelo-ai/sfx2.1/video-to-video/mono (aggiunge effetti sonori a un video).
+- Realtime / world model: alibaba/happy-oyster-1-5 (mondo interattivo).
+- Lip sync / avatar parlanti: veed/fabric-2.0 (richiede traccia audio).
+- Altro: ideogram/v4.6/layerize (scomposizione in livelli).
+
+### Da ricontrollare
+- `seedance-2-6-flash`, `iris360-pro`, `iris360-dev`, `iris360-dev-fast`: le pagine fal non erano leggibili nemmeno oggi; prezzi (`usd: null`) e schemi restano da verificare.
+
+### Proposte
+- Nessuna nuova proposta.
+
 ## 2026-12-22
 
 fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). I modelli nuovi vengono dalla sezione "Recently Added" di fal.ai/models: 8 endpoint mai visti (Iris360 in tre varianti, Seedance 2.6 Flash in tre varianti, MAI Voice 2.1 Flash, MAI Transcribe 2 Streaming). Tutti e 8 sono stati aggiunti a `seen`. Le pagine fal dei modelli nuovi non erano leggibili oggi (permesso di lettura non concesso in un'esecuzione automatica), quindi prezzi e parametri dei nuovi modelli non sono verificati.
