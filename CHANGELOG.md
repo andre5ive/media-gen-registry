@@ -1,5 +1,25 @@
 # Changelog del registro
 
+## 2026-12-24
+
+Oggi nessuna novità per il registro. fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre: 24 modelli, tutti già in `seen`. La pagina 2 non è stata letta. Nella sezione "Recently Added" di fal.ai/explore c'era un solo endpoint mai visto, fuori categoria: è stato aggiunto a `seen` e scartato.
+
+### Modelli aggiunti
+- Nessuno.
+
+### Prezzi cambiati
+- Nessuno. Il prezzo verificato più vecchio è del 30 novembre (24 giorni), quindi non c'era nulla da ricontrollare.
+
+### Scartati per categoria
+- Reference-to-video: kling/v4.5-preview/reference-to-video.
+
+### Da valutare
+- Nella lista in evidenza di fal.ai/explore (non in "Recently Added") ci sono endpoint delle categorie del registro che non risultano né in `seen` né nel registro: minimax/h3-max-turbo/image-to-video, xai/grok-imagine-video/v1.5/image-to-video (versione completa; nel registro c'è solo la Lite), lightricks/ltx-2.5/image-to-video/fast e topaz/upscale/image/generative. Non sono stati elaborati né aggiunti a `seen`, così verranno presi in carico se compaiono tra i "Recently Added".
+- `seedance-2-6-flash`, `iris360-pro`, `iris360-dev`, `iris360-dev-fast`: prezzi (`usd: null`) e schemi ancora da verificare.
+
+### Proposte
+- Nessuna nuova proposta.
+
 ## 2026-12-23
 
 Controllo senza novità per il registro. fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre (24 modelli, tutti già in `seen`; pagina 2 non letta). La sezione "Recently Added" di fal.ai/models mostra 8 endpoint mai visti, tutti fuori dalle categorie del registro: sono stati aggiunti a `seen` e scartati.

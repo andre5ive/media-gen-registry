@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-23",
+  "last_updated": "2026-12-24",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier | tokens, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -1923,6 +1923,7 @@
       "kandinsky/video-sr/v2",
       "kling/v4.5-preview/draft-to-video",
       "kling/v4.5-preview/image-to-video",
+      "kling/v4.5-preview/reference-to-video",
       "kling/v4.5-preview/text-to-video",
       "kling/v4/flash/image-to-video",
       "kling/v4/image-to-image",
@@ -2048,6 +2049,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-23"
+    "last_checked": "2026-12-24"
   }
 }
