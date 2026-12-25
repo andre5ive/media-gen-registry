@@ -1,5 +1,25 @@
 # Changelog del registro
 
+## 2026-12-25
+
+Oggi nessuna novità per il registro. fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre: 24 modelli, tutti già in `seen`, quindi la pagina 2 non è stata letta. Nemmeno fal.ai/explore, fal.ai/explore/new-and-noteworthy e la ricerca ordinata per data mostrano endpoint nuovi nella sezione "Recently Added".
+
+### Modelli aggiunti
+- Nessuno.
+
+### Prezzi cambiati
+- Nessuno. Il prezzo verificato più vecchio è del 30 novembre (25 giorni), quindi non c'era nulla da ricontrollare.
+
+### Scartati per categoria
+- Nessuno.
+
+### Da valutare
+- Restano in sospeso, fuori da `seen`: minimax/h3-max-turbo/image-to-video, xai/grok-imagine-video/v1.5/image-to-video, lightricks/ltx-2.5/image-to-video/fast, topaz/upscale/image/generative e alibaba/qwen-image-3/text-to-image (quest'ultimo è in evidenza su fal.ai/explore/new-and-noteworthy).
+- `seedance-2-6-flash`, `iris360-pro`, `iris360-dev`, `iris360-dev-fast`: prezzi (`usd: null`) ancora da verificare. Oggi la pagina fal di Seedance 2.6 Flash non riportava il prezzo.
+
+### Proposte
+- Nessuna nuova proposta.
+
 ## 2026-12-24
 
 Oggi nessuna novità per il registro. fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre: 24 modelli, tutti già in `seen`. La pagina 2 non è stata letta. Nella sezione "Recently Added" di fal.ai/explore c'era un solo endpoint mai visto, fuori categoria: è stato aggiunto a `seen` e scartato.
