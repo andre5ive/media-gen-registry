@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-26",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier | tokens, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -1541,6 +1541,29 @@
           "verified": "2026-12-22",
           "note": "La pagina fal del modello non era leggibile oggi: prezzo non verificato. fal_id dall'elenco 'Recently Added' di fal.ai/models; parametri (image_url, end_image_url, duration come stringa '4'-'30', resolution, generate_audio) e output video.url dedotti da Seedance 2.6 standard. Fonti di terze parti indicano circa $0,10-0,16/s a 720p e $0,20-0,40/s a 1080p sui vari gateway (listino ByteDance da $0,097/s): non confermato per fal."
         }
+      },
+      "minimax-h3-max-loop": {
+        "fal_id": "minimax/h3-max/image-to-video/loop",
+        "best_for": "MiniMax H3 Max in versione loop: crea da un'immagine un video che si ripete senza stacchi (fine e inizio coincidono). Da usare per sfondi animati, cinemagraph, GIF e contenuti social in ripetizione; per i video normali meglio minimax-h3-max o il default.",
+        "default_args": {
+          "duration": 4.25,
+          "resolution": "768P",
+          "prompt_expansion_mode": "balanced"
+        },
+        "unit_price_per_second_usd": 0.08,
+        "price_last_verified": "2026-12-26",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.08,
+          "by_resolution": {
+            "480P": 0.05,
+            "768P": 0.08,
+            "1080P": 0.16
+          },
+          "verified": "2026-12-26",
+          "note": "Dalla pagina fal del modello: promo -35% ($0,0325/$0,052/$0,104 al secondo a 480p/768p/1080p) valida fino al 31 ottobre; dopo, $0,05/$0,08/$0,16 al secondo. Sono riportati i prezzi post-promo. Campo immagine image_url, prompt obbligatorio; nel form durata 4.25 s e 768P; valori ammessi per duration non verificati (la pagina API non era raggiungibile)."
+        }
       }
     }
   },
@@ -1972,8 +1995,11 @@
       "microsoft/mai-image-2.7/flash/edit",
       "microsoft/mai-image-2.7/flash/text-to-image",
       "microsoft/mai-image-2.7/text-to-image",
+      "microsoft/mai-transcribe-2-streaming/realtime",
       "microsoft/mai-transcribe-2-streaming/speech-to-text",
+      "microsoft/mai-transcribe-2/speech-to-text",
       "microsoft/mai-voice-2.1/flash/text-to-speech",
+      "microsoft/mai-voice-2.1/text-to-speech",
       "microsoft/moge-2",
       "microsoft/moge-3",
       "minimax/h3-image/edit",
@@ -1985,6 +2011,7 @@
       "minimax/h3-max/director/start-session",
       "minimax/h3-max/extend-video",
       "minimax/h3-max/image-to-video",
+      "minimax/h3-max/image-to-video/loop",
       "minimax/h3-max/lip-sync/image-to-video",
       "minimax/h3-max/recast",
       "minimax/h3-max/reference-director",
@@ -1992,9 +2019,13 @@
       "minimax/h3-max/reframe-video",
       "minimax/h3-max/relight",
       "minimax/h3-max/text-to-video",
+      "minimax/h3-max/text-to-video/loop",
       "minimax/h3/image-to-video",
+      "mirelo-ai/sfx2.1/text-to-audio",
       "mirelo-ai/sfx2.1/text-to-audio/mono",
+      "mirelo-ai/sfx2.1/video-to-audio",
       "mirelo-ai/sfx2.1/video-to-audio/mono",
+      "mirelo-ai/sfx2.1/video-to-video",
       "mirelo-ai/sfx2.1/video-to-video/mono",
       "mureka/api/generate/instrumental",
       "mureka/api/generate/lyrics",
@@ -2049,6 +2080,6 @@
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
       "xai/grok-imagine-video/v1.5/lite/text-to-video"
     ],
-    "last_checked": "2026-12-25"
+    "last_checked": "2026-12-26"
   }
 }

@@ -1,5 +1,29 @@
 # Changelog del registro
 
+## 2026-12-26
+
+fal.ai/explore/recently-added mostra oggi 24 modelli: 8 sono nuovi, gli altri erano già in `seen`, quindi la pagina 2 non è stata letta. Tutti gli 8 sono stati aggiunti a `seen`.
+
+### Modelli aggiunti
+- `minimax-h3-max-loop` (video_image_to_video), fal_id `minimax/h3-max/image-to-video/loop`: video in loop perfetto da un'immagine. $0,05/s a 480P, $0,08/s a 768P, $0,16/s a 1080P (prezzi dopo la promo -35% scaduta il 31 ottobre, come indicato nella pagina del modello).
+
+### Prezzi cambiati
+- Nessuno. Il prezzo verificato più vecchio è del 30 novembre (26 giorni), quindi non c'era nulla da ricontrollare.
+
+### Scartati per categoria
+- Text-to-video: minimax/h3-max/text-to-video/loop.
+- Video-to-video: mirelo-ai/sfx2.1/video-to-video.
+- Audio: mirelo-ai/sfx2.1/video-to-audio, mirelo-ai/sfx2.1/text-to-audio, microsoft/mai-voice-2.1/text-to-speech, microsoft/mai-transcribe-2/speech-to-text.
+- Realtime: microsoft/mai-transcribe-2-streaming/realtime.
+
+### Da valutare
+- `minimax-h3-max-loop`: valori ammessi per `duration` non verificati (la pagina API non era raggiungibile; nel form compare 4.25 s).
+- Restano in sospeso, fuori da `seen`: minimax/h3-max-turbo/image-to-video, xai/grok-imagine-video/v1.5/image-to-video, lightricks/ltx-2.5/image-to-video/fast, topaz/upscale/image/generative e alibaba/qwen-image-3/text-to-image.
+- `seedance-2-6-flash`, `iris360-pro`, `iris360-dev`, `iris360-dev-fast`: prezzi (`usd: null`) ancora da verificare.
+
+### Proposte
+- Nessuna nuova proposta: il modello loop è specializzato e non sostituisce il default `seedance-2-pro`.
+
 ## 2026-12-25
 
 Oggi nessuna novità per il registro. fal.ai/explore/recently-added restituisce ancora la copia salvata del 27 ottobre: 24 modelli, tutti già in `seen`, quindi la pagina 2 non è stata letta. Nemmeno fal.ai/explore, fal.ai/explore/new-and-noteworthy e la ricerca ordinata per data mostrano endpoint nuovi nella sezione "Recently Added".
