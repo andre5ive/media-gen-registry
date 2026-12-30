@@ -1,6 +1,6 @@
 {
   "last_updated": "2026-12-30",
-  "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from fal.ai/explore/recently-added by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier | tokens, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
+  "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from the public fal API (api.fal.ai/v1/models) or the Recently Added section of fal.ai/models by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier | tokens, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
     "models": {
@@ -786,6 +786,51 @@
           "usd": null,
           "verified": "2026-12-22",
           "note": "La pagina fal del modello non era leggibile oggi: prezzo, parametri e campo di output non verificati. fal_id preso dall'elenco 'Recently Added' di fal.ai/models; output images[0].url dedotto da Iris-Z dello stesso fornitore. Un elenco di terze parti (models.litellm.ai, 'fal list prices', 22/12/2026) indica $0,05 a immagine: non confermato sulla pagina fal."
+        }
+      },
+      "krea-2-large-i2i": {
+        "fal_id": "krea/v2/large/image-to-image",
+        "best_for": "Krea 2 Large image-to-image: trasforma un'immagine di partenza seguendo un prompt, con controllo di strength e creativity e riferimenti di stile opzionali; la variante più curata dei Krea 2. Da usare con --input-image (una sola immagine, campo image_url): adatto a restyling e varianti estetiche, non a composizioni con più riferimenti.",
+        "default_args": {
+          "aspect_ratio": "1:1"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.06,
+          "extras": "Con image_style_references $0,065 a immagine",
+          "verified": "2026-12-30",
+          "note": "Prezzo dalla pagina fal.ai/models/krea/v2/large/image-to-image (letta il 2026-12-30): prezzo fisso a immagine, non dipende dalla risoluzione. Parametri: image_url (una sola immagine, obbligatorio), prompt, aspect_ratio (1:1, 4:3, 3:2, 16:9, 2.35:1, 4:5, 3:4, 2:3, 9:16; default 1:1), strength 0-1 (default 0,99), creativity raw/low/medium/high, intensity/complexity/movement (-100..100), image_style_references (max 10), styles (max 10), moodboards (max 1), seed. Nessun num_images, image_size o image_urls."
+        }
+      },
+      "krea-2-medium-i2i": {
+        "fal_id": "krea/v2/medium/image-to-image",
+        "best_for": "Krea 2 Medium image-to-image: restyling e varianti di un'immagine di partenza guidati dal prompt, con strength, creativity e riferimenti di stile opzionali. Da usare con --input-image (una sola immagine, campo image_url); buon compromesso tra qualità e costo per trasformazioni stilistiche.",
+        "default_args": {
+          "aspect_ratio": "1:1"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.03,
+          "extras": "Con image_style_references $0,035 a immagine",
+          "verified": "2026-12-30",
+          "note": "Prezzo dalla pagina fal.ai/models/krea/v2/medium/image-to-image (letta il 2026-12-30): prezzo fisso a immagine, non dipende dalla risoluzione. Parametri: image_url (una sola immagine, obbligatorio), prompt, aspect_ratio (1:1, 4:3, 3:2, 16:9, 2.35:1, 4:5, 3:4, 2:3, 9:16; default 1:1), strength 0-1 (default 0,99), creativity raw/low/medium/high, intensity/complexity/movement (-100..100), image_style_references (max 10), styles (max 10), moodboards (max 1), seed. Nessun num_images, image_size o image_urls."
+        }
+      },
+      "krea-2-medium-turbo-i2i": {
+        "fal_id": "krea/v2/medium/turbo/image-to-image",
+        "best_for": "Krea 2 Medium Turbo image-to-image: la versione più veloce ed economica dei Krea 2 per trasformare un'immagine con un prompt. Da usare con --input-image (una sola immagine, campo image_url); utile per bozze e molte prove di stile a basso costo.",
+        "default_args": {
+          "aspect_ratio": "1:1"
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.015,
+          "extras": "Con image_style_references $0,0175 a immagine",
+          "verified": "2026-12-30",
+          "note": "Prezzo dalla pagina fal.ai/models/krea/v2/medium/turbo/image-to-image (letta il 2026-12-30): prezzo fisso a immagine, non dipende dalla risoluzione. Parametri: image_url (una sola immagine, obbligatorio), prompt, aspect_ratio (1:1, 4:3, 3:2, 16:9, 2.35:1, 4:5, 3:4, 2:3, 9:16; default 1:1), strength 0-1 (default 0,99), creativity raw/low/medium/high, intensity/complexity/movement (-100..100), image_style_references (max 10), styles (max 10), moodboards (max 1), seed. Nessun num_images, image_size o image_urls."
         }
       }
     }
@@ -1815,7 +1860,7 @@
     }
   },
   "recently_added": {
-    "_doc": "Endpoint ids already reviewed from fal.ai/explore/recently-added, so the daily task only looks at new ones.",
+    "_doc": "Endpoint id già esaminati (dall'API pubblica api.fal.ai/v1/models o, in mancanza, dalla sezione Recently Added di fal.ai/models): l'attività giornaliera guarda solo quelli nuovi.",
     "seen": [
       "ace-music/v1/flash/text-to-music",
       "alibaba/abot-world-0",
@@ -1956,6 +2001,9 @@
       "kling/v4/text-to-image",
       "kling/v4/text-to-video",
       "kling/v4/video-to-video/edit",
+      "krea/v2/large/image-to-image",
+      "krea/v2/medium/image-to-image",
+      "krea/v2/medium/turbo/image-to-image",
       "krea/v3/edit",
       "krea/v3/edit/lora",
       "krea/v3/realtime",
@@ -2032,6 +2080,8 @@
       "mureka/api/generate/lyrics-video",
       "mureka/api/generate/podcast",
       "mureka/api/generate/song",
+      "mureka/v9.6/generate/instrumental",
+      "mureka/v9.6/generate/instrumental/stream",
       "openai/gpt-image-2.6/flare/edit",
       "openai/gpt-image-2.6/flare/text-to-image",
       "openai/gpt-image-2.6/sunburst/edit",
@@ -2065,6 +2115,9 @@
       "speridlabs/iris360-dev",
       "speridlabs/iris360-dev/fast",
       "speridlabs/iris360-pro",
+      "speridlabs/mundus-dev",
+      "speridlabs/mundus-dev/fast",
+      "speridlabs/mundus-pro",
       "topaz/bit-depth/video",
       "topaz/sdr-to-hdr/video",
       "topaz/upscale/video/generative",

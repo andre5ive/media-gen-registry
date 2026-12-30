@@ -2,24 +2,27 @@
 
 ## 2026-12-30
 
-Oggi nessuna novità per il registro. fal.ai/explore/recently-added restituisce di nuovo la copia salvata del 27 ottobre: 24 modelli, tutti già in `seen`, quindi la pagina 2 non è stata letta.
+Questo controllo sostituisce quello fatto stamattina su fal.ai/explore/recently-added, la cui copia è ferma al 27 ottobre. Fonte: l'API pubblica `api.fal.ai/v1/models`, letta via WebFetch perché dalla shell l'host non è raggiungibile. Le pagine dell'elenco arrivano da copie salvate tra il 9 ottobre e il 27 dicembre, quindi le ho confrontate con la sezione Recently Added di fal.ai/models e con le query per singolo `endpoint_id`, che hanno dati del 29 dicembre.
 
 ### Modelli aggiunti
-- Nessuno.
+- `krea-2-large-i2i` (`krea/v2/large/image-to-image`), sezione `image`, editing con una sola immagine (`--input-image`): $0,06 a immagine, $0,065 con `image_style_references`.
+- `krea-2-medium-i2i` (`krea/v2/medium/image-to-image`), sezione `image`: $0,03 a immagine, $0,035 con riferimenti di stile.
+- `krea-2-medium-turbo-i2i` (`krea/v2/medium/turbo/image-to-image`), sezione `image`: $0,015 a immagine, $0,0175 con riferimenti di stile.
 
 ### Prezzi cambiati
 - Nessuno. Il prezzo verificato più vecchio è del 30 novembre (esattamente 30 giorni, non di più), quindi non c'era nulla da ricontrollare.
 
 ### Scartati per categoria
-- Nessuno.
+- 3D: speridlabs/mundus-dev/fast, speridlabs/mundus-dev, speridlabs/mundus-pro.
+- Audio: mureka/v9.6/generate/instrumental, mureka/v9.6/generate/instrumental/stream.
 
 ### Da valutare
-- Restano in sospeso, fuori da `seen`: minimax/h3-max-turbo/image-to-video, xai/grok-imagine-video/v1.5/image-to-video, lightricks/ltx-2.5/image-to-video/fast, topaz/upscale/image/generative e alibaba/qwen-image-3/text-to-image.
-- `seedance-2-6-flash`, `iris360-pro`, `iris360-dev`, `iris360-dev-fast`: prezzi (`usd: null`) ancora da verificare.
-- Dal 31 dicembre i 17 prezzi verificati il 30 novembre supereranno i 30 giorni e verranno ricontrollati (al massimo 5 per giorno).
+- Ho controllato i modelli rimasti in sospeso nei giorni scorsi. minimax/h3-max-turbo/image-to-video (2 settembre), lightricks/ltx-2.5/image-to-video/fast (11 agosto), topaz/upscale/image/generative (11 agosto) e alibaba/qwen-image-3/text-to-image (21 luglio) hanno date oltre la finestra di 60 giorni, quindi non sono modelli nuovi. La scheda di xai/grok-imagine-video/v1.5/image-to-video non si è aperta.
+- Per `seedance-2-6-flash`, `iris360-pro`, `iris360-dev` e `iris360-dev-fast` manca ancora il prezzo (`usd: null`).
+- Dal 31 dicembre i 17 prezzi verificati il 30 novembre supereranno i 30 giorni e verranno ricontrollati, al massimo 5 al giorno.
 
 ### Proposte
-- Nessuna nuova proposta.
+- Nessuna nuova proposta. I Krea 2 image-to-image accettano una sola immagine e servono per restyling e varianti, quindi non sostituiscono `nano-banana-pro` ($0,15), il default per l'editing con più riferimenti.
 
 ## 2026-12-29
 

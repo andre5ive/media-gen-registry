@@ -8,7 +8,7 @@ se il repo non risponde usa l'ultima copia in cache e poi quella inclusa nello s
 
 Un'attività programmata gira ogni mattina:
 
-1. legge https://fal.ai/explore/recently-added;
+1. legge l'elenco dei modelli dall'API pubblica di fal (`api.fal.ai/v1/models`, senza chiave); se non risponde usa la sezione "Recently Added" di https://fal.ai/models;
 2. per ogni modello nuovo di immagini, image-to-video o upscale apre la sua pagina fal e ne
    ricava `fal_id`, parametri, campo di output e prezzo;
 3. lo aggiunge come voce **non predefinita** nella sezione giusta;
