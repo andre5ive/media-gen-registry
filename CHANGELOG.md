@@ -1,5 +1,28 @@
 # Changelog del registro
 
+## 2026-12-31
+
+Fonte: l'API pubblica `api.fal.ai/v1/models`, oggi raggiungibile direttamente dalla shell (text-to-image 2 pagine, image-to-image 4, image-to-video 3, video-to-video 3; 974 endpoint, data più recente 29 dicembre). Prezzi letti dalle pagine fal.ai dei modelli.
+
+### Modelli aggiunti
+- `qwen-image-3-5` (`alibaba/qwen-image-3.5/text-to-image`), sezione `image`: $0,012 a immagine fino a 1K (2,25 MP), $0,024 a 2K.
+- `qwen-image-3-5-edit` (`alibaba/qwen-image-3.5/edit`), sezione `image`, editing con 1-10 riferimenti (`--input-image`): $0,012 a immagine 1K / $0,024 a 2K, più $0,008 per ogni immagine in input.
+- `mischief-1` (`tbc/mischief/mischief-1/image-to-video`), sezione `video_image_to_video`: $0,005/s a 480p, $0,01/s a 720p (clip 3 o 5 s, senza audio).
+- `mischief-2` (`tbc/mischief/mischief-2/image-to-video`), sezione `video_image_to_video`: $0,02/s a 768p, audio incluso (5/10/15 s, 16:9 o 9:16).
+
+### Prezzi cambiati
+- Ricontrollati 5 prezzi verificati il 30 novembre: `ideogram-v4-6`, `recraft-v4-1-flash`, `kling-v4-image`, `kling-v4-image-edit` invariati; `ideogram-v4-6-edit` invariato fino a 2K, aggiunti i prezzi oltre 2K ora indicati dalla pagina (low $0,06, medium $0,20, high $0,60).
+
+### Scartati per categoria
+- Video-to-video: kling/v4/flash/video-to-video, google/gemini-omni-flash/v1.2/extend, alibaba/happy-wan/prime/edit-video, alibaba/happy-wan/prime/extend-video.
+
+### Da valutare
+- Restano 12 prezzi verificati il 30 novembre da ricontrollare nei prossimi giorni (al massimo 5 al giorno).
+- Per `seedance-2-6-flash`, `iris360-pro`, `iris360-dev` e `iris360-dev-fast` manca ancora il prezzo (`usd: null`).
+
+### Proposte
+- Nessuna nuova proposta di default. `qwen-image-3-5-edit` accetta fino a 10 riferimenti a circa un decimo del prezzo di `nano-banana-pro` ($0,02 contro $0,15 con un riferimento a 1K), ma non risulta chiaramente superiore in qualità: è un'alternativa economica, non un sostituto. I Mischief costano molto meno di `seedance-2-pro` ($0,01-0,02/s contro $0,682/s a 1080p) ma a risoluzione più bassa.
+
 ## 2026-12-30
 
 Questo controllo sostituisce quello fatto stamattina su fal.ai/explore/recently-added, la cui copia è ferma al 27 ottobre. Fonte: l'API pubblica `api.fal.ai/v1/models`, letta via WebFetch perché dalla shell l'host non è raggiungibile. Le pagine dell'elenco arrivano da copie salvate tra il 9 ottobre e il 27 dicembre, quindi le ho confrontate con la sezione Recently Added di fal.ai/models e con le query per singolo `endpoint_id`, che hanno dati del 29 dicembre.

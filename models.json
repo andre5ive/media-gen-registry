@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30",
+  "last_updated": "2026-12-31",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from the public fal API (api.fal.ai/v1/models) or the Recently Added section of fal.ai/models by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier | tokens, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -209,7 +209,7 @@
             "4K": 0.12
           },
           "note": "Prezzo per immagine per qualità: fino a 2K very_low $0,008, low $0,03, medium $0,06, high $0,10; oltre 2K low $0,06, medium $0,12, high $0,20 (very_low max 2K).",
-          "verified": "2026-11-30"
+          "verified": "2026-12-31"
         }
       },
       "ideogram-v4-6-edit": {
@@ -225,10 +225,11 @@
           "unit": "image",
           "usd": 0.06,
           "by_resolution": {
-            "2K": 0.06
+            "2K": 0.06,
+            "4K": 0.2
           },
-          "note": "Fino a 2K: very_low $0,008, low $0,03, medium $0,06, high $0,22. Prezzi oltre 2K non letti dalla pagina.",
-          "verified": "2026-11-30"
+          "note": "Fino a 2K: very_low $0,008, low $0,03, medium $0,06, high $0,22. Oltre 2K: low $0,06, medium $0,20, high $0,60 (very_low solo fino a 2K). Riferimenti, maschere e trasparenza gratuiti.",
+          "verified": "2026-12-31"
         }
       },
       "recraft-v4-1-flash": {
@@ -241,7 +242,7 @@
         "pricing": {
           "unit": "image",
           "usd": 0.007,
-          "verified": "2026-11-30"
+          "verified": "2026-12-31"
         }
       },
       "mai-image-2-7": {
@@ -319,7 +320,7 @@
             "4K": 0.094,
             "8K": 0.157
           },
-          "verified": "2026-11-30"
+          "verified": "2026-12-31"
         }
       },
       "kling-v4-image-edit": {
@@ -340,7 +341,7 @@
             "8K": 0.157
           },
           "extras": "+$0,003 per immagine di riferimento o elemento",
-          "verified": "2026-11-30"
+          "verified": "2026-12-31"
         }
       },
       "kling-v4-long-image": {
@@ -831,6 +832,44 @@
           "extras": "Con image_style_references $0,0175 a immagine",
           "verified": "2026-12-30",
           "note": "Prezzo dalla pagina fal.ai/models/krea/v2/medium/turbo/image-to-image (letta il 2026-12-30): prezzo fisso a immagine, non dipende dalla risoluzione. Parametri: image_url (una sola immagine, obbligatorio), prompt, aspect_ratio (1:1, 4:3, 3:2, 16:9, 2.35:1, 4:5, 3:4, 2:3, 9:16; default 1:1), strength 0-1 (default 0,99), creativity raw/low/medium/high, intensity/complexity/movement (-100..100), image_style_references (max 10), styles (max 10), moodboards (max 1), seed. Nessun num_images, image_size o image_urls."
+        }
+      },
+      "qwen-image-3-5": {
+        "fal_id": "alibaba/qwen-image-3.5/text-to-image",
+        "best_for": "Qwen Image 3.5 di Alibaba: text-to-image molto economico fino a 4,2 MP, buono per tipografia e testi nell'immagine, con sfondo trasparente opzionale (background=transparent) e fino a 6 immagini per richiesta. Da usare per bozze, grafiche con testo e volumi alti; per il fotorealismo di punta resta meglio il default.",
+        "default_args": {
+          "image_size": "landscape_16_9",
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.012,
+          "by_resolution": {
+            "1K": 0.012,
+            "2K": 0.024
+          },
+          "verified": "2026-12-31",
+          "note": "Dalla pagina fal.ai/models/alibaba/qwen-image-3.5/text-to-image: $0,012 a immagine fino a 2.250.000 pixel (1K), $0,024 oltre (2K). image_size: preset (square_hd, square, portrait_4_3, portrait_16_9, landscape_4_3, landscape_16_9) o {width,height}, pixel totali tra 512×512 e 2048×2048. Altri parametri: num_images 1-6, background auto/transparent, output_format, seed, enable_prompt_expansion."
+        }
+      },
+      "qwen-image-3-5-edit": {
+        "fal_id": "alibaba/qwen-image-3.5/edit",
+        "best_for": "Qwen Image 3.5 Edit: editing guidato dal testo con da 1 a 10 immagini di riferimento (image_urls, citate nel prompt come 'image 1', 'image 2'...), editing iterativo con consistent_edit e sfondo trasparente. Da usare con --input-image; molto economico per composizioni con più riferimenti e ritocchi a catena.",
+        "default_args": {
+          "num_images": 1
+        },
+        "output_path": "images[0].url",
+        "pricing": {
+          "unit": "image",
+          "usd": 0.012,
+          "by_resolution": {
+            "1K": 0.012,
+            "2K": 0.024
+          },
+          "extras": "+$0,008 per ogni immagine in input",
+          "verified": "2026-12-31",
+          "note": "Dalla pagina fal.ai/models/alibaba/qwen-image-3.5/edit: ogni immagine in input $0,008; ogni immagine generata $0,012 fino a 2.250.000 pixel (1K) o $0,024 oltre (2K). Con un riferimento e output 1K ~$0,02. image_urls obbligatorio (1-10); image_size preset o {width,height} (senza 'auto'; se omesso segue l'input); num_images 1-6; consistent_edit preserva le zone non modificate."
         }
       }
     }
@@ -1609,6 +1648,48 @@
           "verified": "2026-12-26",
           "note": "Dalla pagina fal del modello: promo -35% ($0,0325/$0,052/$0,104 al secondo a 480p/768p/1080p) valida fino al 31 ottobre; dopo, $0,05/$0,08/$0,16 al secondo. Sono riportati i prezzi post-promo. Campo immagine image_url, prompt obbligatorio; nel form durata 4.25 s e 768P; valori ammessi per duration non verificati (la pagina API non era raggiungibile)."
         }
+      },
+      "mischief-1": {
+        "fal_id": "tbc/mischief/mischief-1/image-to-video",
+        "best_for": "TBC Mischief 1: image-to-video velocissimo e tra i più economici (clip da 3 o 5 s, 480p o 720p, 16 fps, senza audio). Da usare per bozze, test di movimento e grandi volumi; per qualità finale meglio il default.",
+        "default_args": {
+          "duration": 5,
+          "resolution": "720p"
+        },
+        "unit_price_per_second_usd": 0.01,
+        "price_last_verified": "2026-12-31",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.01,
+          "by_resolution": {
+            "480p": 0.005,
+            "720p": 0.01
+          },
+          "verified": "2026-12-31",
+          "note": "Dalla pagina fal del modello: $0,005/s a 480p, $0,01/s a 720p (5 s = $0,025 / $0,05). Campo immagine image_url (obbligatorio); duration 3 o 5; resolution 480p/720p (solo orizzontale); prompt_processing original/enhanced."
+        }
+      },
+      "mischief-2": {
+        "fal_id": "tbc/mischief/mischief-2/image-to-video",
+        "best_for": "TBC Mischief 2: video 768p a 24 fps con audio generato, da immagine iniziale (opzionale) e immagine finale (end_image_url), 5/10/15 s, orizzontale o verticale. Da usare per clip economiche con parlato o suoni, anche social 9:16.",
+        "default_args": {
+          "duration": 5,
+          "aspect_ratio": "16:9"
+        },
+        "unit_price_per_second_usd": 0.02,
+        "price_last_verified": "2026-12-31",
+        "output_path": "video.url",
+        "pricing": {
+          "unit": "second",
+          "usd": 0.02,
+          "by_resolution": {
+            "768p": 0.02
+          },
+          "extras": "Audio incluso (stesso prezzo con o senza)",
+          "verified": "2026-12-31",
+          "note": "Dalla pagina fal del modello: $0,02/s a 768p con o senza audio (5 s = $0,10, 10 s = $0,20). Campi image_url ed end_image_url (opzionali), aspect_ratio 16:9 o 9:16, duration 5/10/15, audio true/false."
+        }
       }
     }
   },
@@ -2131,8 +2212,16 @@
       "veed/fabric-2.0",
       "veed/reframe",
       "xai/grok-imagine-video/v1.5/lite/image-to-video",
-      "xai/grok-imagine-video/v1.5/lite/text-to-video"
+      "xai/grok-imagine-video/v1.5/lite/text-to-video",
+      "kling/v4/flash/video-to-video",
+      "google/gemini-omni-flash/v1.2/extend",
+      "alibaba/happy-wan/prime/edit-video",
+      "alibaba/happy-wan/prime/extend-video",
+      "tbc/mischief/mischief-1/image-to-video",
+      "tbc/mischief/mischief-2/image-to-video",
+      "alibaba/qwen-image-3.5/edit",
+      "alibaba/qwen-image-3.5/text-to-image"
     ],
-    "last_checked": "2026-12-30"
+    "last_checked": "2026-12-31"
   }
 }
