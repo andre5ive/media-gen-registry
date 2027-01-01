@@ -1,5 +1,26 @@
 # Changelog del registro
 
+## 2027-01-01
+
+Fonte: l'API pubblica `api.fal.ai/v1/models`, raggiungibile dalla shell (text-to-image 2 pagine, image-to-image 4, image-to-video 3, video-to-video 3; 973 endpoint, data più recente 29 dicembre). Nessun endpoint nuovo negli ultimi 60 giorni oltre a quelli già in `seen`. Prezzi letti dalle pagine `llms.txt` dei modelli su fal.ai (la pagina principale chiedeva un permesso).
+
+### Modelli aggiunti
+- Nessuno.
+
+### Prezzi cambiati
+- Ricontrollati 5 prezzi verificati il 30 novembre. `mai-image-2-7`, `mai-image-2-7-edit`, `mai-image-2-7-flash` e `mai-image-2-7-flash-edit` sono invariati (fatturazione a token; copie delle pagine del 16-30 dicembre).
+- `kling-v4-long-image`: prezzi webpage invariati; aggiunti i prezzi della variante e-commerce (short $0,235/$0,282, medium $0,470/$0,549, long $0,784/$0,862 a 1K/2K) e verificati i parametri sullo schema. La copia della pagina è del 22 novembre, quindi la data `verified` resta al 30 novembre e il prezzo va riconfermato.
+
+### Scartati per categoria
+- Nessuno.
+
+### Da valutare
+- Restano 7 prezzi verificati il 30 novembre o il 1° dicembre da ricontrollare, più `kling-v4-long-image`.
+- Per `seedance-2-6-flash`, `iris360-pro`, `iris360-dev` e `iris360-dev-fast` manca ancora il prezzo (`usd: null`).
+
+### Proposte
+- Nessuna nuova proposta.
+
 ## 2026-12-31
 
 Fonte: l'API pubblica `api.fal.ai/v1/models`, oggi raggiungibile direttamente dalla shell (text-to-image 2 pagine, image-to-image 4, image-to-video 3, video-to-video 3; 974 endpoint, data più recente 29 dicembre). Prezzi letti dalle pagine fal.ai dei modelli.
