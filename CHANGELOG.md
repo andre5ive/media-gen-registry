@@ -1,5 +1,28 @@
 # Changelog del registro
 
+## 2027-01-02
+
+Fonte: l'API pubblica `api.fal.ai/v1/models`, raggiungibile dalla shell (text-to-image 2 pagine, image-to-image 4, image-to-video 3, video-to-video 3; 973 endpoint, data più recente 29 dicembre). Nessun endpoint nuovo negli ultimi 60 giorni oltre a quelli già in `seen`. Prezzi letti dalle pagine `llms.txt` dei modelli su fal.ai (la pagina principale chiedeva un permesso), parametri dallo schema OpenAPI.
+
+### Modelli aggiunti
+- Nessuno.
+
+### Prezzi cambiati
+- `seedream-5-5` e `seedream-5-5-edit`: 2K passa da $0,0405 a $0,0525 a immagine (prezzo base aggiornato); aggiunta la fascia 4K a $0,1185 (fino a 3840×2160, solo con `image_size` personalizzato). 1K/1,5K invariati a $0,03; per l'edit resta +$0,012 per immagine in input. Copie delle pagine del 1° gennaio.
+- `seedream-5-pro-us`: invariato ($0,0675 fino a 1536×1536, $0,135 fino a 2K).
+- `iris-z`: invariato ($0,10 fino a 1 MP, $0,20 oltre); parametri ora verificati sullo schema (`image_size`, niente `num_images`).
+- `iris-z-small`: prezzo uguale ($0,03 / $0,06) ma la copia della pagina è del 17 novembre, quindi la data `verified` resta al 30 novembre; parametri verificati sullo schema.
+
+### Scartati per categoria
+- Nessuno.
+
+### Da valutare
+- Restano da ricontrollare `iris-z-small`, `kling-v4-long-image`, `seedream-5-pro-us-edit`, `seedance-2-5-flash` e i prezzi verificati il 1° dicembre.
+- Per `seedance-2-6-flash`, `iris360-pro`, `iris360-dev` e `iris360-dev-fast` manca ancora il prezzo (`usd: null`).
+
+### Proposte
+- Nessuna nuova proposta.
+
 ## 2027-01-01
 
 Fonte: l'API pubblica `api.fal.ai/v1/models`, raggiungibile dalla shell (text-to-image 2 pagine, image-to-image 4, image-to-video 3, video-to-video 3; 973 endpoint, data più recente 29 dicembre). Nessun endpoint nuovo negli ultimi 60 giorni oltre a quelli già in `seen`. Prezzi letti dalle pagine `llms.txt` dei modelli su fal.ai (la pagina principale chiedeva un permesso).

@@ -1,5 +1,5 @@
 {
-  "last_updated": "2027-01-01",
+  "last_updated": "2027-01-02",
   "notes": "Curated 'current best' registry for Fal.ai, refreshed daily from the public fal API (api.fal.ai/v1/models) or the Recently Added section of fal.ai/models by a scheduled task. Each model has a `pricing` block: unit = image | second | image_tier | tokens, usd = base list price, by_resolution = per-tier price, verified = date checked on fal.ai/models/{fal_id}. Defaults are only changed with the owner's approval. Older video fields (unit_price_per_second_usd) are kept for compatibility.",
   "image": {
     "default": "nano-banana-pro",
@@ -382,7 +382,7 @@
       },
       "seedream-5-5": {
         "fal_id": "bytedance/seedream/v5.5/text-to-image",
-        "best_for": "Seedream 5.5 di ByteDance: text-to-image fino a ~4,6 MP con sfondo trasparente opzionale, economico. Usa image_size (es. auto_2K).",
+        "best_for": "Seedream 5.5 di ByteDance: text-to-image economico fino a 4K (3840×2160) con sfondo trasparente opzionale. Usa image_size (es. auto_2K).",
         "default_args": {
           "image_size": "auto_2K",
           "num_images": 1
@@ -390,13 +390,15 @@
         "output_path": "images[0].url",
         "pricing": {
           "unit": "image",
-          "usd": 0.0405,
+          "usd": 0.0525,
           "by_resolution": {
             "1K": 0.03,
             "1.5K": 0.03,
-            "2K": 0.0405
+            "2K": 0.0525,
+            "4K": 0.1185
           },
-          "verified": "2026-11-30"
+          "verified": "2027-01-02",
+          "note": "4K (fino a 3840×2160) solo con image_size personalizzato {width,height}: i preset arrivano a auto_2K. Fasce a pixel: ≤2.601.123 $0,03, ≤4.624.220 $0,0525, ≤8.294.400 $0,1185."
         }
       },
       "seedream-5-5-edit": {
@@ -409,14 +411,16 @@
         "output_path": "images[0].url",
         "pricing": {
           "unit": "image",
-          "usd": 0.0405,
+          "usd": 0.0525,
           "by_resolution": {
             "1K": 0.03,
             "1.5K": 0.03,
-            "2K": 0.0405
+            "2K": 0.0525,
+            "4K": 0.1185
           },
           "extras": "+$0,012 per immagine in input per output",
-          "verified": "2026-11-30"
+          "verified": "2027-01-02",
+          "note": "4K (fino a 3840×2160) solo con image_size personalizzato {width,height}: i preset arrivano a auto_2K. Fasce a pixel: ≤2.601.123 $0,03, ≤4.624.220 $0,0525, ≤8.294.400 $0,1185."
         }
       },
       "seedream-5-pro-us": {
@@ -435,7 +439,7 @@
             "2K": 0.135
           },
           "note": "$0,0675 fino a 1536×1536, $0,135 oltre e fino a 2048×2048.",
-          "verified": "2026-11-30"
+          "verified": "2027-01-02"
         }
       },
       "seedream-5-pro-us-edit": {
@@ -469,8 +473,8 @@
             "1MP": 0.1,
             "1.31MP": 0.2
           },
-          "note": "Parametri non verificati (nomi non letti dallo schema).",
-          "verified": "2026-11-30"
+          "note": "Fatturazione per megapixel arrotondato in su. Parametri verificati sullo schema: image_size (preset o {width,height}, max 1.310.720 pixel), nessun num_images.",
+          "verified": "2027-01-02"
         }
       },
       "iris-z-small": {
@@ -485,7 +489,7 @@
             "1MP": 0.03,
             "1.31MP": 0.06
           },
-          "note": "Parametri non verificati (nomi non letti dallo schema).",
+          "note": "Fatturazione per megapixel arrotondato in su. Parametri verificati sullo schema: image_size (preset o {width,height}, max 1.310.720 pixel), nessun num_images. Prezzo riletto da una copia della pagina del 17 novembre: da riconfermare.",
           "verified": "2026-11-30"
         }
       },
@@ -2240,6 +2244,6 @@
       "alibaba/qwen-image-3.5/edit",
       "alibaba/qwen-image-3.5/text-to-image"
     ],
-    "last_checked": "2027-01-01"
+    "last_checked": "2027-01-02"
   }
 }
